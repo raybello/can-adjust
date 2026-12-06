@@ -1,0 +1,12 @@
+{
+    "layout": {
+        "vspace": "3mm",
+        "rows": "3"
+    },
+    "tabs": {
+        "fillet": "1mm"
+    },
+    "cuts": {
+        "type": "mousebites"
+    }
+}

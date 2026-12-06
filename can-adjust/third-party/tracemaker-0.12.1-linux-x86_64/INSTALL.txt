@@ -1,0 +1,28 @@
+TraceMaker 0.12.1 (linux x86_64)
+
+This archive holds the command line tools, the live viewer, an example board and the agent skills. Nothing else is needed:
+the programs carry their own C++ runtime, SQLite and zstd. They need glibc 2.38 or newer; `ldd --version` shows yours.
+Tried: Ubuntu 24.04, Debian 13 and the current Fedora run them; Debian 12 (glibc 2.36) does not, and older systems have older glibc still.
+
+  bin/tracemaker          route, check (DRC), inspect, session (for agents) ... : `tracemaker --help`
+  bin/tracemaker-place    placement
+  bin/tracemaker-view     the live viewer on its own, to replay a log
+  share/tracemaker/viewer the viewer's web page (found by the binaries; TM_VIEW_DIR overrides)
+  share/tracemaker/examples/plane_smd   a small board with planes and a BGA
+  share/tracemaker/skills agent skills (Claude Code and similar): copy a folder into your skills directory
+
+Try it:
+
+  export PATH="$PWD/bin:$PATH"
+  tracemaker version
+  tracemaker route share/tracemaker/examples/plane_smd/plane_smd.kicad_pcb -o /tmp/routed.kicad_pcb \
+      --soft-zones --via-in-pad --keep-vias-off-pads --first-nets XIN,XOUT --work 3000000 --variants 4 --no-gpu
+  tracemaker drc /tmp/routed.kicad_pcb
+
+(A board's .kicad_pro, next to the .kicad_pcb, gives the design rules: copy it beside the output.)
+
+The KiCad plugin is the other file of the release, tracemaker-0.12.1-pcm-linux-x86_64.zip: in KiCad 10, enable
+Preferences > Plugins > "Enable KiCad API", then Plugin and Content Manager > Install from File... > choose the zip. It
+carries its own copy of bin/tracemaker.
+
+Licence: GPL-3.0-or-later (share/doc/tracemaker/LICENSE; third-party notices in NOTICE).

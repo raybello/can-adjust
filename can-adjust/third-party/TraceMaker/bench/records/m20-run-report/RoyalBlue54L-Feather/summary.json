@@ -1,0 +1,4367 @@
+{
+ "bundle_conns": 0,
+ "bundle_groups": 0,
+ "bundle_lanes": 0,
+ "bundle_spines": 0,
+ "completion_pct": 69.39,
+ "connections": 147,
+ "copper_layers": 8,
+ "critical_nets": {
+  "nets": [
+   {
+    "detour_mm": 0.0,
+    "length_mm": 5.175,
+    "name": "Net-(U1-P1.01{slash}XL2)",
+    "splits": 0,
+    "tier": 1,
+    "uncovered_mm": 0.0,
+    "unrouted": 0,
+    "vias": 0,
+    "void_crossings": 0,
+    "warnings": [],
+    "why": "Quartz crystal with load capacitors (crystal xin)"
+   },
+   {
+    "detour_mm": 3.203,
+    "length_mm": 16.951,
+    "name": "Net-(U1-P1.00{slash}XL1)",
+    "splits": 0,
+    "tier": 1,
+    "uncovered_mm": 0.0,
+    "unrouted": 0,
+    "vias": 0,
+    "void_crossings": 1,
+    "warnings": [
+     "runs over 1 void of its reference plane (detour 3.20 mm)"
+    ],
+    "why": "Quartz crystal with load capacitors (crystal xin)"
+   },
+   {
+    "detour_mm": 0.0,
+    "length_mm": 5.147,
+    "name": "Net-(U5-XC1)",
+    "splits": 0,
+    "tier": 1,
+    "uncovered_mm": 0.0,
+    "unrouted": 0,
+    "vias": 0,
+    "void_crossings": 0,
+    "warnings": [],
+    "why": "Quartz crystal with load capacitors (crystal xin)"
+   },
+   {
+    "detour_mm": 0.0,
+    "length_mm": 3.959,
+    "name": "Net-(U5-XC2)",
+    "splits": 0,
+    "tier": 1,
+    "uncovered_mm": 0.0,
+    "unrouted": 0,
+    "vias": 0,
+    "void_crossings": 0,
+    "warnings": [],
+    "why": "Quartz crystal with load capacitors (crystal xout)"
+   },
+   {
+    "detour_mm": 8.491,
+    "length_mm": 20.534,
+    "name": "/Debugger/D+",
+    "splits": 0,
+    "tier": 2,
+    "uncovered_mm": 0.0,
+    "unrouted": 0,
+    "vias": 1,
+    "void_crossings": 4,
+    "warnings": [
+     "runs over 4 voids of its reference plane (detour 8.49 mm)"
+    ],
+    "why": "USB 2.0 (Full/High Speed) port (usb2 dp)"
+   },
+   {
+    "detour_mm": 8.591,
+    "length_mm": 24.043,
+    "name": "/Debugger/D-",
+    "splits": 0,
+    "tier": 2,
+    "uncovered_mm": 0.0,
+    "unrouted": 0,
+    "vias": 1,
+    "void_crossings": 4,
+    "warnings": [
+     "runs over 4 voids of its reference plane (detour 8.59 mm)"
+    ],
+    "why": "USB 2.0 (Full/High Speed) port (usb2 dm)"
+   }
+  ],
+  "options": {
+   "first": true,
+   "split_cost": 4.0,
+   "split_hard": false,
+   "via_max": 0,
+   "via_mult": 3.0
+  },
+  "totals": {
+   "nets": 6,
+   "over_via_limit": 0,
+   "vias": 2,
+   "void_crossings": 9
+  }
+ },
+ "drc": {
+  "added_routing_errors": 0,
+  "after": {
+   "errors": 38,
+   "notes": [],
+   "unconnected": 61,
+   "unconnected_items": [
+    {
+     "from": "Pad 1 of C25 [/Debugger/nRF52_VDD]",
+     "to": "Pad 1 of C10 [/Debugger/nRF52_VDD]",
+     "what": "Missing connection in net /Debugger/nRF52_VDD",
+     "x_mm": 153.23,
+     "y_mm": 101.81
+    },
+    {
+     "from": "Pad 2 of C25 [GND]",
+     "to": "Pad 2 of J4 [GND]",
+     "what": "Missing connection in net GND",
+     "x_mm": 154.19,
+     "y_mm": 101.81
+    },
+    {
+     "from": "Pad 2 of J4 [GND]",
+     "to": "Pad A1 of U1 [GND]",
+     "what": "Missing connection in net GND",
+     "x_mm": 135.88,
+     "y_mm": 101.308
+    },
+    {
+     "from": "Pad A1 of U1 [GND]",
+     "to": "Pad A9 of U1 [GND]",
+     "what": "Missing connection in net GND",
+     "x_mm": 168.92,
+     "y_mm": 100.93
+    },
+    {
+     "from": "Pad A9 of U1 [GND]",
+     "to": "Pad 2 of C10 [GND]",
+     "what": "Missing connection in net GND",
+     "x_mm": 161.72,
+     "y_mm": 100.93
+    },
+    {
+     "from": "Pad 2 of C10 [GND]",
+     "to": "Pad 2 of U2 [GND]",
+     "what": "Missing connection in net GND",
+     "x_mm": 140.44,
+     "y_mm": 108.24
+    },
+    {
+     "from": "Pad 2 of U2 [GND]",
+     "to": "Pad 6 of U2 [GND]",
+     "what": "Missing connection in net GND",
+     "x_mm": 146.33,
+     "y_mm": 106.91
+    },
+    {
+     "from": "Pad 6 of U2 [GND]",
+     "to": "Pad 18 of U2 [GND]",
+     "what": "Missing connection in net GND",
+     "x_mm": 148.33,
+     "y_mm": 106.91
+    },
+    {
+     "from": "Pad 18 of U2 [GND]",
+     "to": "Pad 28 of U2 [GND]",
+     "what": "Missing connection in net GND",
+     "x_mm": 148.83,
+     "y_mm": 102.01
+    },
+    {
+     "from": "Pad 28 of U2 [GND]",
+     "to": "Pad 2 of C19 [GND]",
+     "what": "Missing connection in net GND",
+     "x_mm": 145.13,
+     "y_mm": 104.21
+    },
+    {
+     "from": "Pad 2 of C19 [GND]",
+     "to": "Pad A1 of J3 [GND]",
+     "what": "Missing connection in net GND",
+     "x_mm": 140.44,
+     "y_mm": 111.01
+    },
+    {
+     "from": "Pad A1 of J3 [GND]",
+     "to": "Pad 4 of Y2 [GND]",
+     "what": "Missing connection in net GND",
+     "x_mm": 125.405,
+     "y_mm": 101.73
+    },
+    {
+     "from": "Pad 4 of Y2 [GND]",
+     "to": "Pad 2 of C8 [GND]",
+     "what": "Missing connection in net GND",
+     "x_mm": 132.24,
+     "y_mm": 109.5
+    },
+    {
+     "from": "Pad 2 of C8 [GND]",
+     "to": "Pad 2 of C15 [GND]",
+     "what": "Missing connection in net GND",
+     "x_mm": 150.37,
+     "y_mm": 110.155
+    },
+    {
+     "from": "Pad 2 of C15 [GND]",
+     "to": "Pad 3 of U3 [GND]",
+     "what": "Missing connection in net GND",
+     "x_mm": 139.55,
+     "y_mm": 111.69
+    },
+    {
+     "from": "Pad 3 of U3 [GND]",
+     "to": "Pad 2 of C7 [GND]",
+     "what": "Missing connection in net GND",
+     "x_mm": 127.898,
+     "y_mm": 105.473
+    },
+    {
+     "from": "Pad 2 of C7 [GND]",
+     "to": "Pad 2 of C17 [GND]",
+     "what": "Missing connection in net GND",
+     "x_mm": 140.44,
+     "y_mm": 105.46
+    },
+    {
+     "from": "Pad 2 of C17 [GND]",
+     "to": "Pad 2 of C12 [GND]",
+     "what": "Missing connection in net GND",
+     "x_mm": 134.91,
+     "y_mm": 104.4
+    },
+    {
+     "from": "Pad 2 of R5 [/nPM1300/NPM1300.SCL]",
+     "to": "Pad 14 of U2 [/nPM1300/NPM1300.SCL]",
+     "what": "Missing connection in net /nPM1300/NPM1300.SCL",
+     "x_mm": 169.19,
+     "y_mm": 112.07
+    },
+    {
+     "from": "Pad A3 of U1 [/Connectors/UART.RX]",
+     "to": "Pad 14 of U6 [/Connectors/UART.RX]",
+     "what": "Missing connection in net /Connectors/UART.RX",
+     "x_mm": 167.12,
+     "y_mm": 100.93
+    },
+    {
+     "from": "Pad 14 of U6 [/Connectors/UART.RX]",
+     "to": "Pad 14 of J1 [/Connectors/UART.RX]",
+     "what": "Missing connection in net /Connectors/UART.RX",
+     "x_mm": 156.995,
+     "y_mm": 104.17
+    },
+    {
+     "from": "Pad B2 of U1 [/Connectors/UART.TX]",
+     "to": "Pad 13 of U6 [/Connectors/UART.TX]",
+     "what": "Missing connection in net /Connectors/UART.TX",
+     "x_mm": 168.02,
+     "y_mm": 101.83
+    },
+    {
+     "from": "Pad 13 of U6 [/Connectors/UART.TX]",
+     "to": "Pad 15 of J1 [/Connectors/UART.TX]",
+     "what": "Missing connection in net /Connectors/UART.TX",
+     "x_mm": 156.995,
+     "y_mm": 104.67
+    },
+    {
+     "from": "Pad B3 of U1 [/Connectors/I2C.SDA]",
+     "to": "Pad 2 of R3 [/Connectors/I2C.SDA]",
+     "what": "Missing connection in net /Connectors/I2C.SDA",
+     "x_mm": 167.12,
+     "y_mm": 101.83
+    },
+    {
+     "from": "Pad B4 of U1 [/Connectors/ANALOG.A4]",
+     "to": "Pad 9 of J1 [/Connectors/ANALOG.A4]",
+     "what": "Missing connection in net /Connectors/ANALOG.A4",
+     "x_mm": 166.22,
+     "y_mm": 101.83
+    },
+    {
+     "from": "Pad B5 of U1 [/Connectors/ANALOG.A5]",
+     "to": "Pad 10 of J1 [/Connectors/ANALOG.A5]",
+     "what": "Missing connection in net /Connectors/ANALOG.A5",
+     "x_mm": 165.32,
+     "y_mm": 101.83
+    },
+    {
+     "from": "Pad D9 of U1 [Net-(J6-Pin_2)]",
+     "to": "Pad 2 of J6 [Net-(J6-Pin_2)]",
+     "what": "Missing connection in net Net-(J6-Pin_2)",
+     "x_mm": 161.72,
+     "y_mm": 103.63
+    },
+    {
+     "from": "Pad E8 of U1 [Net-(J6-Pin_4)]",
+     "to": "Pad 1 of C13 [Net-(J6-Pin_4)]",
+     "what": "Missing connection in net Net-(J6-Pin_4)",
+     "x_mm": 162.62,
+     "y_mm": 104.53
+    },
+    {
+     "from": "Pad E9 of U1 [/Connectors/ANALOG.A0]",
+     "to": "Pad 5 of J1 [/Connectors/ANALOG.A0]",
+     "what": "Missing connection in net /Connectors/ANALOG.A0",
+     "x_mm": 161.72,
+     "y_mm": 104.53
+    },
+    {
+     "from": "Pad F8 of U1 [/Connectors/ANALOG.A1]",
+     "to": "Pad 6 of J1 [/Connectors/ANALOG.A1]",
+     "what": "Missing connection in net /Connectors/ANALOG.A1",
+     "x_mm": 162.62,
+     "y_mm": 105.43
+    },
+    {
+     "from": "Pad F9 of U1 [/Connectors/ANALOG.A2]",
+     "to": "Pad 7 of J1 [/Connectors/ANALOG.A2]",
+     "what": "Missing connection in net /Connectors/ANALOG.A2",
+     "x_mm": 161.72,
+     "y_mm": 105.43
+    },
+    {
+     "from": "Pad G2 of U1 [/Debugger/SWD_TRG.~{RESET}]",
+     "to": "Pad 1 of J1 [/Debugger/SWD_TRG.~{RESET}]",
+     "what": "Missing connection in net /Debugger/SWD_TRG.~{RESET}",
+     "x_mm": 168.02,
+     "y_mm": 106.33
+    },
+    {
+     "from": "Pad G8 of U1 [/Connectors/I2C.SCL]",
+     "to": "Pad 2 of R2 [/Connectors/I2C.SCL]",
+     "what": "Missing connection in net /Connectors/I2C.SCL",
+     "x_mm": 162.62,
+     "y_mm": 106.33
+    },
+    {
+     "from": "Pad 2 of R2 [/Connectors/I2C.SCL]",
+     "to": "Pad 11 of J2 [/Connectors/I2C.SCL]",
+     "what": "Missing connection in net /Connectors/I2C.SCL",
+     "x_mm": 127.103,
+     "y_mm": 100.335
+    },
+    {
+     "from": "Pad G9 of U1 [/Connectors/ANALOG.A3]",
+     "to": "Pad 8 of J1 [/Connectors/ANALOG.A3]",
+     "what": "Missing connection in net /Connectors/ANALOG.A3",
+     "x_mm": 161.72,
+     "y_mm": 106.33
+    },
+    {
+     "from": "Pad H2 of U1 [/nPM1300/NPM1300.SDA]",
+     "to": "Pad 13 of U2 [/nPM1300/NPM1300.SDA]",
+     "what": "Missing connection in net /nPM1300/NPM1300.SDA",
+     "x_mm": 168.02,
+     "y_mm": 107.23
+    },
+    {
+     "from": "Pad J3 of U1 [/Debugger/SWD_TRG.SWDIO]",
+     "to": "Pad 11 of U6 [/Debugger/SWD_TRG.SWDIO]",
+     "what": "Missing connection in net /Debugger/SWD_TRG.SWDIO",
+     "x_mm": 167.12,
+     "y_mm": 108.13
+    },
+    {
+     "from": "Pad J4 of U1 [/Connectors/DIG.D11]",
+     "to": "Pad 1 of SW2 [/Connectors/DIG.D11]",
+     "what": "Missing connection in net /Connectors/DIG.D11",
+     "x_mm": 166.22,
+     "y_mm": 108.13
+    },
+    {
+     "from": "Pad J5 of U1 [/Connectors/DIG.D12]",
+     "to": "Pad 5 of J2 [/Connectors/DIG.D12]",
+     "what": "Missing connection in net /Connectors/DIG.D12",
+     "x_mm": 165.32,
+     "y_mm": 108.13
+    },
+    {
+     "from": "Pad J6 of U1 [/Connectors/DIG.D13]",
+     "to": "Pad 4 of J2 [/Connectors/DIG.D13]",
+     "what": "Missing connection in net /Connectors/DIG.D13",
+     "x_mm": 164.42,
+     "y_mm": 108.13
+    },
+    {
+     "from": "Pad K2 of U1 [/nPM1300/NPM1300.INT]",
+     "to": "Pad 7 of U2 [/nPM1300/NPM1300.INT]",
+     "what": "Missing connection in net /nPM1300/NPM1300.INT",
+     "x_mm": 168.02,
+     "y_mm": 109.03
+    },
+    {
+     "from": "Pad K3 of U1 [/Debugger/SWD_TRG.SWDCLK]",
+     "to": "Pad 10 of U6 [/Debugger/SWD_TRG.SWDCLK]",
+     "what": "Missing connection in net /Debugger/SWD_TRG.SWDCLK",
+     "x_mm": 167.12,
+     "y_mm": 109.03
+    },
+    {
+     "from": "Pad K4 of U1 [/Connectors/DIG.D6]",
+     "to": "Pad 9 of J2 [/Connectors/DIG.D6]",
+     "what": "Missing connection in net /Connectors/DIG.D6",
+     "x_mm": 166.22,
+     "y_mm": 109.03
+    },
+    {
+     "from": "Pad K5 of U1 [/Connectors/DIG.D9]",
+     "to": "Pad 8 of J2 [/Connectors/DIG.D9]",
+     "what": "Missing connection in net /Connectors/DIG.D9",
+     "x_mm": 165.32,
+     "y_mm": 109.03
+    },
+    {
+     "from": "Pad K6 of U1 [/Connectors/DIG.D10]",
+     "to": "Pad 7 of J2 [/Connectors/DIG.D10]",
+     "what": "Missing connection in net /Connectors/DIG.D10",
+     "x_mm": 164.42,
+     "y_mm": 109.03
+    },
+    {
+     "from": "Pad 8 of U2 [/Connectors/ENABLE]",
+     "to": "Pad 2 of J2 [/Connectors/ENABLE]",
+     "what": "Missing connection in net /Connectors/ENABLE",
+     "x_mm": 149.33,
+     "y_mm": 106.91
+    },
+    {
+     "from": "Pad 15 of U2 [/Connectors/SHPHLD]",
+     "to": "Pad 16 of J1 [/Connectors/SHPHLD]",
+     "what": "Missing connection in net /Connectors/SHPHLD",
+     "x_mm": 150.03,
+     "y_mm": 103.21
+    },
+    {
+     "from": "Pad 21 of U2 [/Debugger/USB.VBUS]",
+     "to": "Pad A4 of J3 [/Debugger/USB.VBUS]",
+     "what": "Missing connection in net /Debugger/USB.VBUS",
+     "x_mm": 147.33,
+     "y_mm": 102.01
+    },
+    {
+     "from": "Pad 23 of U2 [/Debugger/USB.CC1]",
+     "to": "Pad A5 of J3 [/Debugger/USB.CC1]",
+     "what": "Missing connection in net /Debugger/USB.CC1",
+     "x_mm": 146.33,
+     "y_mm": 102.01
+    },
+    {
+     "from": "Pad 24 of U2 [/Debugger/USB.CC2]",
+     "to": "Pad B5 of J3 [/Debugger/USB.CC2]",
+     "what": "Missing connection in net /Debugger/USB.CC2",
+     "x_mm": 145.83,
+     "y_mm": 102.01
+    },
+    {
+     "from": "Pad 1 of C22 [Net-(U5-DEC4)]",
+     "to": "Pad 26 of U5 [Net-(U5-DEC4)]",
+     "what": "Missing connection in net Net-(U5-DEC4)",
+     "x_mm": 133.26,
+     "y_mm": 106.78
+    },
+    {
+     "from": "Pad 26 of U5 [Net-(U5-DEC4)]",
+     "to": "Pad 38 of U5 [Net-(U5-DEC4)]",
+     "what": "Missing connection in net Net-(U5-DEC4)",
+     "x_mm": 134.443,
+     "y_mm": 108.33
+    },
+    {
+     "from": "Pad 2 of R8 [/Debugger/TRG_~{RESET}_NRF52]",
+     "to": "Pad 5 of U6 [/Debugger/TRG_~{RESET}_NRF52]",
+     "what": "Missing connection in net /Debugger/TRG_~{RESET}_NRF52",
+     "x_mm": 143.11,
+     "y_mm": 108.03
+    },
+    {
+     "from": "Pad 5 of U6 [/Debugger/TRG_~{RESET}_NRF52]",
+     "to": "Pad 34 of U5 [/Debugger/TRG_~{RESET}_NRF52]",
+     "what": "Missing connection in net /Debugger/TRG_~{RESET}_NRF52",
+     "x_mm": 153.405,
+     "y_mm": 105.17
+    },
+    {
+     "from": "Pad 3 of U6 [/Debugger/UART_RX_NRF52]",
+     "to": "Pad 36 of U5 [/Debugger/UART_RX_NRF52]",
+     "what": "Missing connection in net /Debugger/UART_RX_NRF52",
+     "x_mm": 153.405,
+     "y_mm": 104.17
+    },
+    {
+     "from": "Pad 4 of U6 [/Debugger/UART_TX_NRF52]",
+     "to": "Pad 35 of U5 [/Debugger/UART_TX_NRF52]",
+     "what": "Missing connection in net /Debugger/UART_TX_NRF52",
+     "x_mm": 153.405,
+     "y_mm": 104.67
+    },
+    {
+     "from": "Pad 6 of U6 [/Debugger/TRG_SWDIO_NRF52]",
+     "to": "Pad 33 of U5 [/Debugger/TRG_SWDIO_NRF52]",
+     "what": "Missing connection in net /Debugger/TRG_SWDIO_NRF52",
+     "x_mm": 153.405,
+     "y_mm": 105.67
+    },
+    {
+     "from": "Pad 7 of U6 [/Debugger/TRG_SWDCLK_NRF52]",
+     "to": "Pad 32 of U5 [/Debugger/TRG_SWDCLK_NRF52]",
+     "what": "Missing connection in net /Debugger/TRG_SWDCLK_NRF52",
+     "x_mm": 153.405,
+     "y_mm": 106.17
+    },
+    {
+     "from": "Pad 16 of U5 [Net-(J8-~{RESET})]",
+     "to": "Pad 1 of TP10 [Net-(J8-~{RESET})]",
+     "what": "Missing connection in net Net-(J8-~{RESET})",
+     "x_mm": 136.68,
+     "y_mm": 105.693
+    },
+    {
+     "from": "Pad 1 of TP10 [Net-(J8-~{RESET})]",
+     "to": "Pad 3 of J8 [Net-(J8-~{RESET})]",
+     "what": "Missing connection in net Net-(J8-~{RESET})",
+     "x_mm": 136.7,
+     "y_mm": 99.98
+    },
+    {
+     "from": "Pad 19 of U5 [Net-(J8-SWDIO)]",
+     "to": "Pad 2 of J8 [Net-(J8-SWDIO)]",
+     "what": "Missing connection in net Net-(J8-SWDIO)",
+     "x_mm": 135.48,
+     "y_mm": 105.693
+    }
+   ],
+   "warnings": 0
+  },
+  "before": {
+   "errors": 38,
+   "notes": [],
+   "unconnected": 146,
+   "warnings": 0
+  },
+  "checker": "tracemaker drc",
+  "removed": 0,
+  "types": [
+   {
+    "added": 0,
+    "after": 10,
+    "before": 10,
+    "routing": true,
+    "severity": "error",
+    "type": "clearance"
+   },
+   {
+    "added": 0,
+    "after": 28,
+    "before": 28,
+    "routing": true,
+    "severity": "error",
+    "type": "copper_edge_clearance"
+   }
+  ],
+  "unconnected_change": -85,
+  "zones_refilled": true
+ },
+ "escape_corridor_mm": 0.0,
+ "escape_corridors": 0,
+ "escape_reclaimed": 0,
+ "expansions": 3042182,
+ "failures": [
+  "Net-(U5-DEC4): C22.1 -> U5.26  (boxed in (target); escapes/neck-down: boxed in (target))",
+  "Net-(D3-GK): D3.3 -> U2.26  (boxed in (target); escapes/neck-down: boxed in (target))",
+  "Net-(U5-DEC4): U5.26 -> U5.38  (boxed in; escapes/neck-down: boxed in)",
+  "Net-(J8-~{RESET}): U5.16 -> TP10.1  (boxed in; escapes/neck-down: boxed in)",
+  "Net-(J8-SWDIO): U5.19 -> J8.2  (boxed in; escapes/neck-down: boxed in)",
+  "/Debugger/TRG_~{RESET}_NRF52: R8.2 -> U5.34  (boxed in (target); escapes/neck-down: boxed in (target))",
+  "Net-(J8-~{RESET}): U5.16 -> J8.3  (boxed in; escapes/neck-down: boxed in)",
+  "/Debugger/SWD_TRG.SWDIO: U1.J3 -> U6.11  (boxed in (target); escapes/neck-down: out of budget)",
+  "/Debugger/SWD_TRG.SWDCLK: U1.K3 -> U6.10  ()",
+  "/Debugger/TRG_~{RESET}_NRF52: R8.2 -> U6.5  ()",
+  "/Connectors/UART.RX: U1.A3 -> U6.14  ()",
+  "/Debugger/nRF52_VDD: U6.2 -> R8.1  ()",
+  "/Connectors/DIG.D11: U1.J4 -> SW2.1  ()",
+  "/Connectors/UART.TX: U1.B2 -> U6.13  ()",
+  "/Connectors/ENABLE: U2.8 -> J2.2  ()",
+  "/Connectors/I2C.SCL: U1.G8 -> J2.11  ()",
+  "/Connectors/UART.TX: U1.B2 -> J1.15  ()",
+  "/Connectors/ANALOG.A3: U1.G9 -> J1.8  ()",
+  "/Connectors/UART.RX: U6.14 -> J1.14  ()",
+  "/Connectors/DIG.D6: U1.K4 -> J2.9  ()",
+  "/Connectors/DIG.D9: U1.K5 -> J2.8  ()",
+  "/Connectors/DIG.D10: U1.K6 -> J2.7  ()",
+  "/Connectors/ANALOG.A2: U1.F9 -> J1.7  ()",
+  "/Connectors/ANALOG.A5: U1.B5 -> J1.10  ()",
+  "/Connectors/DIG.D12: U1.J5 -> J2.5  ()",
+  "/Debugger/UART_RX_NRF52: U6.3 -> U5.36  ()",
+  "/Debugger/UART_TX_NRF52: U6.4 -> U5.35  ()",
+  "/Connectors/ANALOG.A4: U1.B4 -> J1.9  ()",
+  "/Debugger/USB.VBUS: C5.1 -> U3.5  ()",
+  "/Debugger/TRG_SWDIO_NRF52: U6.6 -> U5.33  ()",
+  "/nPM1300/NPM1300.SDA: U1.H2 -> U2.13  ()",
+  "/Debugger/TRG_SWDCLK_NRF52: U6.7 -> U5.32  ()",
+  "/nPM1300/NPM1300.SCL: U1.J2 -> U2.14  ()",
+  "/Connectors/DIG.D13: U1.J6 -> J2.4  ()",
+  "/Connectors/ANALOG.A1: U1.F8 -> J1.6  ()",
+  "/nPM1300/NPM1300.INT: U1.K2 -> U2.7  ()",
+  "/Connectors/ANALOG.A0: U1.E9 -> J1.5  ()",
+  "/Debugger/SWD_TRG.~{RESET}: SW1.2 -> J1.1  ()",
+  "/Debugger/USB.CC2: U2.24 -> J3.B5  ()",
+  "/Debugger/USB.CC1: U2.23 -> J3.A5  ()",
+  "/Connectors/SHPHLD: U2.15 -> J1.16  ()",
+  "Net-(J6-Pin_2): U1.D9 -> C14.1  ()",
+  "Net-(J6-Pin_4): U1.E8 -> C13.1  ()",
+  "/Connectors/I2C.SCL: U1.G8 -> R2.2  ()",
+  "/Connectors/I2C.SDA: U1.B3 -> R3.2  ()"
+ ],
+ "open": 45,
+ "package_pin_edges": 2,
+ "pitch_mm": 0.05,
+ "refill": {
+  "repair": {
+   "connections": 62,
+   "expansions": 3145397,
+   "kept": true,
+   "routed": 1,
+   "tracks": 4,
+   "unconnected": 61,
+   "vias": 0
+  },
+  "starved_thermals": 0,
+  "unconnected": 62,
+  "warnings": [],
+  "zones": 4
+ },
+ "routed": 102,
+ "rules": {
+  "custom_rule_count": 0,
+  "custom_rules": [],
+  "files": {
+   "custom_rules": "unrouted.kicad_dru",
+   "custom_rules_found": false,
+   "project": "unrouted.kicad_pro",
+   "project_found": true
+  },
+  "minimums": {
+   "blind_buried_vias": false,
+   "clearance_mm": 0.076,
+   "copper_edge_clearance_mm": 0.127,
+   "drill_mm": 0.2,
+   "hole_clearance_mm": 0.127,
+   "hole_to_hole_mm": 0.25,
+   "microvias": false,
+   "track_width_mm": 0.076,
+   "via_annular_width_mm": 0.05,
+   "via_diameter_mm": 0.35
+  },
+  "net_classes": [
+   {
+    "clearance_mm": 0.15,
+    "diff_pair_gap_mm": 0.25,
+    "diff_pair_width_mm": 0.2,
+    "name": "Default",
+    "nets": 93,
+    "track_width_mm": 0.25,
+    "via_diameter_mm": 0.8,
+    "via_drill_mm": 0.4
+   },
+   {
+    "clearance_mm": 0.203,
+    "diff_pair_gap_mm": 0.203,
+    "diff_pair_width_mm": 0.125,
+    "name": "USB_DIFF",
+    "nets": 2,
+    "track_width_mm": 0.125,
+    "via_diameter_mm": 0.8,
+    "via_drill_mm": 0.4
+   }
+  ],
+  "not_read": [],
+  "not_read_count": 0
+ },
+ "run": {
+  "board": "unrouted.kicad_pcb",
+  "date": "2026-10-27T22:56:45Z",
+  "input": "build/demos/RoyalBlue54L-Feather/unrouted.kicad_pcb",
+  "options": [
+   {
+    "name": "--output",
+    "value": "build/scratch/d3/RoyalBlue54L-Feather/routed.kicad_pcb"
+   },
+   {
+    "name": "--time",
+    "value": "3600"
+   },
+   {
+    "name": "--work",
+    "value": "3000000"
+   },
+   {
+    "name": "--soft-zones",
+    "value": "true"
+   },
+   {
+    "name": "--threads",
+    "value": "4"
+   },
+   {
+    "name": "--view",
+    "value": "true"
+   },
+   {
+    "name": "--si-rules",
+    "value": "true"
+   },
+   {
+    "name": "--view-port",
+    "value": "8841"
+   },
+   {
+    "name": "--json",
+    "value": "build/scratch/d3/RoyalBlue54L-Feather/summary.json"
+   },
+   {
+    "name": "--report",
+    "value": "build/scratch/d3/RoyalBlue54L-Feather/report.html"
+   }
+  ],
+  "output": "build/scratch/d3/RoyalBlue54L-Feather/routed.kicad_pcb",
+  "seed": 1,
+  "threads": 4,
+  "time_limit_s": 3600.0,
+  "variants": 8,
+  "version": "0.11.0",
+  "work_budget": 3000000
+ },
+ "seconds": 71.651461238,
+ "stuck": {
+  "board": {
+   "copper_layers": [
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu",
+    "In3.Cu",
+    "In4.Cu",
+    "In5.Cu",
+    "In6.Cu",
+    "B.Cu"
+   ],
+   "name": "unrouted.kicad_pcb",
+   "nets": 95,
+   "outline_mm": [
+    119.1,
+    93.55,
+    177.52,
+    116.41
+   ],
+   "pads": 428,
+   "parts": 71
+  },
+  "escape_analysis": [
+   {
+    "already_connected": 11,
+    "cannot_escape": 0,
+    "dead": [],
+    "escapable": 44,
+    "part": "U1",
+    "pins": 44,
+    "pitch_mm": 0.25
+   },
+   {
+    "already_connected": 19,
+    "cannot_escape": 0,
+    "dead": [],
+    "escapable": 20,
+    "part": "U2",
+    "pins": 20,
+    "pitch_mm": 0.5
+   },
+   {
+    "already_connected": 8,
+    "cannot_escape": 0,
+    "dead": [],
+    "escapable": 10,
+    "part": "J3",
+    "pins": 10,
+    "pitch_mm": 0.5
+   },
+   {
+    "already_connected": 2,
+    "cannot_escape": 0,
+    "dead": [],
+    "escapable": 7,
+    "part": "U4",
+    "pins": 7,
+    "pitch_mm": 0.5
+   },
+   {
+    "already_connected": 4,
+    "cannot_escape": 0,
+    "dead": [],
+    "escapable": 13,
+    "part": "U6",
+    "pins": 13,
+    "pitch_mm": 0.5
+   },
+   {
+    "already_connected": 0,
+    "cannot_escape": 0,
+    "dead": [],
+    "escapable": 25,
+    "part": "J2",
+    "pins": 25,
+    "pitch_mm": 1.27
+   },
+   {
+    "already_connected": 20,
+    "cannot_escape": 2,
+    "dead": [
+     {
+      "cause": "no channel at 0.125 mm and no via site within reach",
+      "count": 2,
+      "pads": [
+       "12",
+       "13"
+      ]
+     }
+    ],
+    "escapable": 21,
+    "part": "U5",
+    "pins": 23,
+    "pitch_mm": 0.4
+   },
+   {
+    "already_connected": 4,
+    "cannot_escape": 0,
+    "dead": [],
+    "escapable": 28,
+    "part": "J1",
+    "pins": 28,
+    "pitch_mm": 1.27
+   }
+  ],
+  "parts": [
+   {
+    "kind": "grid_array",
+    "library_id": "nordic-lib-kicad-nrf54-modules:BM15x-LGA-45_15.8x10mm",
+    "pads": 55,
+    "part": "U1",
+    "side": "front",
+    "unrouted_ends": 25,
+    "value": "BM15x",
+    "x_mm": 169.12,
+    "y_mm": 104.98
+   },
+   {
+    "kind": "small_ic",
+    "library_id": "LED_SMD:LED_Wurth_150044M155260",
+    "pads": 4,
+    "part": "D3",
+    "side": "front",
+    "unrouted_ends": 1,
+    "value": "LED_ARGB",
+    "x_mm": 142.88,
+    "y_mm": 104.98
+   },
+   {
+    "kind": "multi_pin",
+    "library_id": "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.6x3.6mm_ThermalVias",
+    "pads": 59,
+    "part": "U2",
+    "side": "front",
+    "unrouted_ends": 8,
+    "value": "nPM1300-QEXX",
+    "x_mm": 147.58,
+    "y_mm": 104.46
+   },
+   {
+    "kind": "passive",
+    "library_id": "Resistor_SMD:R_0402_1005Metric",
+    "pads": 2,
+    "part": "R2",
+    "side": "front",
+    "unrouted_ends": 1,
+    "value": "10kR",
+    "x_mm": 127.103,
+    "y_mm": 100.845
+   },
+   {
+    "kind": "grid_array",
+    "library_id": "marbastlib-various:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+    "pads": 22,
+    "part": "J3",
+    "side": "front",
+    "unrouted_ends": 2,
+    "value": "USB_C_Receptacle_USB2.0_16P",
+    "x_mm": 121.36,
+    "y_mm": 104.98
+   },
+   {
+    "kind": "passive",
+    "library_id": "Capacitor_SMD:C_0402_1005Metric",
+    "pads": 2,
+    "part": "C22",
+    "side": "front",
+    "unrouted_ends": 1,
+    "value": "1uF",
+    "x_mm": 132.78,
+    "y_mm": 106.78
+   },
+   {
+    "kind": "passive",
+    "library_id": "Resistor_SMD:R_0402_1005Metric",
+    "pads": 2,
+    "part": "R8",
+    "side": "front",
+    "unrouted_ends": 3,
+    "value": "100kR",
+    "x_mm": 143.11,
+    "y_mm": 107.52
+   },
+   {
+    "kind": "passive",
+    "library_id": "Capacitor_SMD:C_0402_1005Metric",
+    "pads": 2,
+    "part": "C13",
+    "side": "front",
+    "unrouted_ends": 1,
+    "value": "300pF",
+    "x_mm": 128.79,
+    "y_mm": 111.855
+   },
+   {
+    "kind": "small_ic",
+    "library_id": "Button_Switch_SMD:SW_Push_1P1T_NO_Vertical_Wuerth_434133025816",
+    "pads": 4,
+    "part": "SW1",
+    "side": "front",
+    "unrouted_ends": 1,
+    "value": "SW_Push",
+    "x_mm": 155.76,
+    "y_mm": 110.53
+   },
+   {
+    "kind": "multi_pin",
+    "library_id": "Package_DFN_QFN:Texas_RGY_R-PVQFN-N16_EP2.05x2.55mm",
+    "pads": 21,
+    "part": "U6",
+    "side": "front",
+    "unrouted_ends": 11,
+    "value": "TXB0106RGY",
+    "x_mm": 155.2,
+    "y_mm": 104.92
+   },
+   {
+    "kind": "small_ic",
+    "library_id": "Button_Switch_SMD:SW_Push_1P1T_NO_Vertical_Wuerth_434133025816",
+    "pads": 4,
+    "part": "SW2",
+    "side": "front",
+    "unrouted_ends": 1,
+    "value": "SW_Push",
+    "x_mm": 155.76,
+    "y_mm": 99.43
+   },
+   {
+    "kind": "multi_pin",
+    "library_id": "RoyalBlue54L-Feather-Connector_PinHeader_2.54mm:PinHeader_1x12_P2.54mm_Vertical",
+    "pads": 25,
+    "part": "J2",
+    "side": "front",
+    "unrouted_ends": 7,
+    "value": "Conn_01x12_Pin",
+    "x_mm": 143.23,
+    "y_mm": 94.82
+   },
+   {
+    "kind": "passive",
+    "library_id": "Resistor_SMD:R_0402_1005Metric",
+    "pads": 2,
+    "part": "R3",
+    "side": "front",
+    "unrouted_ends": 1,
+    "value": "10kR",
+    "x_mm": 128.043,
+    "y_mm": 100.845
+   },
+   {
+    "kind": "small_ic",
+    "library_id": "Package_TO_SOT_SMD:SOT-553",
+    "pads": 5,
+    "part": "U3",
+    "side": "front",
+    "unrouted_ends": 1,
+    "value": "TPD3E001DRLR",
+    "x_mm": 128.61,
+    "y_mm": 104.973
+   },
+   {
+    "kind": "passive",
+    "library_id": "Capacitor_SMD:C_0402_1005Metric",
+    "pads": 2,
+    "part": "C14",
+    "side": "front",
+    "unrouted_ends": 1,
+    "value": "300pF",
+    "x_mm": 126.83,
+    "y_mm": 111.855
+   },
+   {
+    "kind": "passive",
+    "library_id": "Capacitor_SMD:C_0603_1608Metric",
+    "pads": 2,
+    "part": "C5",
+    "side": "front",
+    "unrouted_ends": 1,
+    "value": "1uF",
+    "x_mm": 147.01,
+    "y_mm": 98.82
+   },
+   {
+    "kind": "multi_pin",
+    "library_id": "Package_DFN_QFN:QFN-40-1EP_5x5mm_P0.4mm_EP3.6x3.6mm_ThermalVias",
+    "pads": 67,
+    "part": "U5",
+    "side": "front",
+    "unrouted_ends": 11,
+    "value": "nRF52833-QDXX",
+    "x_mm": 136.88,
+    "y_mm": 108.13
+   },
+   {
+    "kind": "multi_pin",
+    "library_id": "RoyalBlue54L-Feather-Connector_PinHeader_2.54mm:PinHeader_1x16_P2.54mm_Vertical",
+    "pads": 32,
+    "part": "J1",
+    "side": "back",
+    "unrouted_ends": 10,
+    "value": "Conn_01x16_Pin",
+    "x_mm": 133.07,
+    "y_mm": 115.14
+   },
+   {
+    "kind": "passive",
+    "library_id": "TestPoint:TestPoint_Pad_D1.5mm",
+    "pads": 1,
+    "part": "TP10",
+    "side": "back",
+    "unrouted_ends": 1,
+    "value": "TestPoint",
+    "x_mm": 136.7,
+    "y_mm": 99.98
+   },
+   {
+    "kind": "multi_pin",
+    "library_id": "Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical",
+    "pads": 9,
+    "part": "J8",
+    "side": "back",
+    "unrouted_ends": 2,
+    "value": "Conn_ARM_SWD_TagConnect_TC2030-NL",
+    "x_mm": 128.61,
+    "y_mm": 104.973
+   }
+  ],
+  "result": {
+   "connections": 147,
+   "routed": 102,
+   "seconds": 15.91,
+   "tracks": 331,
+   "unrouted": 45,
+   "vias": 57
+  },
+  "rules": {
+   "clearance_mm": 0.15,
+   "copper_edge_clearance_mm": 0.127,
+   "min_track_width_mm": 0.076,
+   "track_width_mm": 0.25,
+   "via_diameter_mm": 0.8,
+   "via_drill_mm": 0.4
+  },
+  "unrouted": [
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 19,
+     "other_vias": 1,
+     "routed_copper_by_net": [
+      {
+       "net": "Net-(J8-SWCLK)",
+       "track_mm": 6.65
+      },
+      {
+       "net": "Net-(U5-XC1)",
+       "track_mm": 2.84
+      },
+      {
+       "net": "Net-(U5-DEC3)",
+       "track_mm": 2.073
+      },
+      {
+       "net": "/Debugger/D+",
+       "track_mm": 1.339
+      },
+      {
+       "net": "Net-(U5-XC2)",
+       "track_mm": 1.257
+      },
+      {
+       "net": "/Debugger/nRF52_VDD",
+       "track_mm": 0.825
+      }
+     ]
+    },
+    "fails": 1,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "1",
+     "part": "C22",
+     "x_mm": 133.26,
+     "y_mm": 106.78
+    },
+    "length_mm": 1.95,
+    "net": "Net-(U5-DEC4)",
+    "reason": "boxed_in",
+    "region_mm": [
+     131.76,
+     105.28,
+     135.943,
+     109.83
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "26",
+     "part": "U5",
+     "x_mm": 134.443,
+     "y_mm": 108.33
+    },
+    "why": "boxed in (target); escapes/neck-down: boxed in (target)"
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 15,
+     "other_vias": 1,
+     "routed_copper_by_net": [
+      {
+       "net": "VSYS",
+       "track_mm": 4.679
+      },
+      {
+       "net": "Net-(D3-BK)",
+       "track_mm": 4.388
+      },
+      {
+       "net": "VBUS",
+       "track_mm": 4.045
+      },
+      {
+       "net": "Net-(D3-RK)",
+       "track_mm": 2.894
+      },
+      {
+       "net": "Net-(JP1-A)",
+       "track_mm": 1.959
+      }
+     ]
+    },
+    "fails": 1,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "3",
+     "part": "D3",
+     "x_mm": 143.28,
+     "y_mm": 105.38
+    },
+    "length_mm": 2.852,
+    "net": "Net-(D3-GK)",
+    "reason": "boxed_in",
+    "region_mm": [
+     141.78,
+     101.71,
+     146.63,
+     106.88
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "26",
+     "part": "U2",
+     "x_mm": 145.13,
+     "y_mm": 103.21
+    },
+    "why": "boxed in (target); escapes/neck-down: boxed in (target)"
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 41,
+     "other_vias": 1,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/nRF52_VDD",
+       "track_mm": 10.548
+      },
+      {
+       "net": "Net-(U5-DEC3)",
+       "track_mm": 1.91
+      },
+      {
+       "net": "Net-(U5-XC2)",
+       "track_mm": 1.776
+      },
+      {
+       "net": "Net-(U5-XC1)",
+       "track_mm": 1.657
+      },
+      {
+       "net": "Net-(U5-DEC1)",
+       "track_mm": 0.063
+      }
+     ]
+    },
+    "fails": 1,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "26",
+     "part": "U5",
+     "x_mm": 134.443,
+     "y_mm": 108.33
+    },
+    "length_mm": 4.102,
+    "net": "Net-(U5-DEC4)",
+    "reason": "boxed_in",
+    "region_mm": [
+     132.943,
+     106.83,
+     139.38,
+     112.068
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "38",
+     "part": "U5",
+     "x_mm": 137.88,
+     "y_mm": 110.568
+    },
+    "why": "boxed in; escapes/neck-down: boxed in"
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 13,
+     "other_vias": 3,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/nRF52_VDD",
+       "track_mm": 8.192
+      },
+      {
+       "net": "/Debugger/D+",
+       "track_mm": 3.834
+      },
+      {
+       "net": "Net-(J8-SWCLK)",
+       "track_mm": 3.683
+      },
+      {
+       "net": "/Debugger/D-",
+       "track_mm": 3.662
+      },
+      {
+       "net": "Net-(J8-SWDIO)",
+       "track_mm": 3.48
+      },
+      {
+       "net": "+BATT",
+       "track_mm": 0.022
+      }
+     ]
+    },
+    "fails": 1,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "16",
+     "part": "U5",
+     "x_mm": 136.68,
+     "y_mm": 105.693
+    },
+    "length_mm": 5.713,
+    "net": "Net-(J8-~{RESET})",
+    "reason": "boxed_in",
+    "region_mm": [
+     135.18,
+     98.48,
+     138.2,
+     107.193
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "B.Cu"
+     ],
+     "pad": "1",
+     "part": "TP10",
+     "x_mm": 136.7,
+     "y_mm": 99.98
+    },
+    "why": "boxed in; escapes/neck-down: boxed in"
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 26,
+     "other_vias": 5,
+     "routed_copper_by_net": [
+      {
+       "net": "Net-(J8-SWCLK)",
+       "track_mm": 10.796
+      },
+      {
+       "net": "/Debugger/D+",
+       "track_mm": 7.165
+      },
+      {
+       "net": "/Debugger/D-",
+       "track_mm": 6.186
+      },
+      {
+       "net": "/Debugger/USB.VBUS",
+       "track_mm": 4.617
+      },
+      {
+       "net": "/Debugger/nRF52_VDD",
+       "track_mm": 3.939
+      },
+      {
+       "net": "Net-(U5-DEC3)",
+       "track_mm": 0.214
+      }
+     ]
+    },
+    "fails": 1,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "19",
+     "part": "U5",
+     "x_mm": 135.48,
+     "y_mm": 105.693
+    },
+    "length_mm": 6.259,
+    "net": "Net-(J8-SWDIO)",
+    "reason": "boxed_in",
+    "region_mm": [
+     127.745,
+     104.193,
+     136.98,
+     107.743
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "B.Cu"
+     ],
+     "pad": "2",
+     "part": "J8",
+     "x_mm": 129.245,
+     "y_mm": 106.243
+    },
+    "why": "boxed in; escapes/neck-down: boxed in"
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 43,
+     "other_vias": 1,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/nRF52_VDD",
+       "track_mm": 19.263
+      },
+      {
+       "net": "Net-(U5-DEC1)",
+       "track_mm": 1.172
+      },
+      {
+       "net": "Net-(JP1-A)",
+       "track_mm": 0.938
+      },
+      {
+       "net": "VBUS",
+       "track_mm": 0.2
+      },
+      {
+       "net": "VSYS",
+       "track_mm": 0.184
+      }
+     ]
+    },
+    "fails": 1,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "2",
+     "part": "R8",
+     "x_mm": 143.11,
+     "y_mm": 108.03
+    },
+    "length_mm": 7.286,
+    "net": "/Debugger/TRG_~{RESET}_NRF52",
+    "reason": "boxed_in",
+    "region_mm": [
+     134.78,
+     106.53,
+     144.61,
+     112.068
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "34",
+     "part": "U5",
+     "x_mm": 136.28,
+     "y_mm": 110.568
+    },
+    "why": "boxed in (target); escapes/neck-down: boxed in (target)"
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 27,
+     "other_vias": 7,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/D+",
+       "track_mm": 13.513
+      },
+      {
+       "net": "Net-(J8-SWCLK)",
+       "track_mm": 12.493
+      },
+      {
+       "net": "/Debugger/D-",
+       "track_mm": 10.764
+      },
+      {
+       "net": "/Debugger/nRF52_VDD",
+       "track_mm": 8.233
+      },
+      {
+       "net": "/Debugger/USB.VBUS",
+       "track_mm": 6.537
+      },
+      {
+       "net": "Net-(J8-SWDIO)",
+       "track_mm": 3.727
+      }
+     ]
+    },
+    "fails": 1,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "16",
+     "part": "U5",
+     "x_mm": 136.68,
+     "y_mm": 105.693
+    },
+    "length_mm": 8.735,
+    "net": "Net-(J8-~{RESET})",
+    "reason": "boxed_in",
+    "region_mm": [
+     126.475,
+     103.473,
+     138.18,
+     107.193
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "B.Cu"
+     ],
+     "pad": "3",
+     "part": "J8",
+     "x_mm": 127.975,
+     "y_mm": 104.973
+    },
+    "why": "boxed in; escapes/neck-down: boxed in"
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 49,
+     "other_vias": 14,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/SWD_TRG.~{RESET}",
+       "track_mm": 17.306
+      },
+      {
+       "net": "/Connectors/SPI.MOSI",
+       "track_mm": 9.711
+      },
+      {
+       "net": "/Connectors/SPI.MISO",
+       "track_mm": 7.698
+      },
+      {
+       "net": "/nRF54L15/D2_FLASH",
+       "track_mm": 6.524
+      },
+      {
+       "net": "/Connectors/SPI.SCK",
+       "track_mm": 6.436
+      },
+      {
+       "net": "/nRF54L15/~{CS}_FLASH",
+       "track_mm": 4.921
+      }
+     ]
+    },
+    "fails": 1,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "J3",
+     "part": "U1",
+     "x_mm": 167.12,
+     "y_mm": 108.13
+    },
+    "length_mm": 10.42,
+    "net": "/Debugger/SWD_TRG.SWDIO",
+    "reason": "boxed_in",
+    "region_mm": [
+     155.495,
+     104.17,
+     168.62,
+     109.63
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "11",
+     "part": "U6",
+     "x_mm": 156.995,
+     "y_mm": 105.67
+    },
+    "why": "boxed in (target); escapes/neck-down: out of budget"
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 46,
+     "other_vias": 13,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/SWD_TRG.~{RESET}",
+       "track_mm": 15.892
+      },
+      {
+       "net": "/Connectors/SPI.MOSI",
+       "track_mm": 10.984
+      },
+      {
+       "net": "/Connectors/SPI.MISO",
+       "track_mm": 7.463
+      },
+      {
+       "net": "/Connectors/SPI.SCK",
+       "track_mm": 7.336
+      },
+      {
+       "net": "/nRF54L15/D2_FLASH",
+       "track_mm": 5.23
+      },
+      {
+       "net": "/nRF54L15/~{CS}_FLASH",
+       "track_mm": 4.921
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "K3",
+     "part": "U1",
+     "x_mm": 167.12,
+     "y_mm": 109.03
+    },
+    "length_mm": 10.521,
+    "net": "/Debugger/SWD_TRG.SWDCLK",
+    "reason": "not_attempted",
+    "region_mm": [
+     155.495,
+     104.67,
+     168.62,
+     110.53
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "10",
+     "part": "U6",
+     "x_mm": 156.995,
+     "y_mm": 106.17
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 48,
+     "other_vias": 9,
+     "routed_copper_by_net": [
+      {
+       "net": "VSYS",
+       "track_mm": 9.128
+      },
+      {
+       "net": "Net-(JP1-A)",
+       "track_mm": 8.373
+      },
+      {
+       "net": "/Debugger/nRF52_VDD",
+       "track_mm": 5.951
+      },
+      {
+       "net": "Net-(D3-BK)",
+       "track_mm": 4.388
+      },
+      {
+       "net": "Net-(U2-SW2)",
+       "track_mm": 3.047
+      },
+      {
+       "net": "Net-(D3-GK)",
+       "track_mm": 2.104
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "2",
+     "part": "R8",
+     "x_mm": 143.11,
+     "y_mm": 108.03
+    },
+    "length_mm": 10.685,
+    "net": "/Debugger/TRG_~{RESET}_NRF52",
+    "reason": "not_attempted",
+    "region_mm": [
+     141.61,
+     103.67,
+     154.905,
+     109.53
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "5",
+     "part": "U6",
+     "x_mm": 153.405,
+     "y_mm": 105.17
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 38,
+     "other_vias": 10,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/SWD_TRG.~{RESET}",
+       "track_mm": 14.531
+      },
+      {
+       "net": "Net-(U1-P1.00{slash}XL1)",
+       "track_mm": 7.136
+      },
+      {
+       "net": "/nRF54L15/D2_FLASH",
+       "track_mm": 6.127
+      },
+      {
+       "net": "/Connectors/DIG.D11",
+       "track_mm": 3.86
+      },
+      {
+       "net": "/Connectors/DIG.D5",
+       "track_mm": 3.734
+      },
+      {
+       "net": "Net-(U1-P1.01{slash}XL2)",
+       "track_mm": 3.536
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "A3",
+     "part": "U1",
+     "x_mm": 167.12,
+     "y_mm": 100.93
+    },
+    "length_mm": 10.631,
+    "net": "/Connectors/UART.RX",
+    "reason": "not_attempted",
+    "region_mm": [
+     155.495,
+     99.43,
+     168.62,
+     105.67
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "14",
+     "part": "U6",
+     "x_mm": 156.995,
+     "y_mm": 104.17
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 51,
+     "other_vias": 5,
+     "routed_copper_by_net": [
+      {
+       "net": "VSYS",
+       "track_mm": 8.391
+      },
+      {
+       "net": "Net-(JP1-A)",
+       "track_mm": 5.857
+      },
+      {
+       "net": "Net-(D3-BK)",
+       "track_mm": 4.388
+      },
+      {
+       "net": "VBUS",
+       "track_mm": 3.635
+      },
+      {
+       "net": "Net-(D3-GK)",
+       "track_mm": 3.194
+      },
+      {
+       "net": "Net-(D3-RK)",
+       "track_mm": 2.894
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "2",
+     "part": "U6",
+     "x_mm": 153.405,
+     "y_mm": 103.67
+    },
+    "length_mm": 10.823,
+    "net": "/Debugger/nRF52_VDD",
+    "reason": "not_attempted",
+    "region_mm": [
+     141.61,
+     102.17,
+     154.905,
+     108.51
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "1",
+     "part": "R8",
+     "x_mm": 143.11,
+     "y_mm": 107.01
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 67,
+     "other_vias": 22,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/SWD_TRG.~{RESET}",
+       "track_mm": 20.198
+      },
+      {
+       "net": "/Connectors/SPI.MOSI",
+       "track_mm": 9.711
+      },
+      {
+       "net": "/nRF54L15/D2_FLASH",
+       "track_mm": 9.507
+      },
+      {
+       "net": "/Connectors/SPI.MISO",
+       "track_mm": 7.698
+      },
+      {
+       "net": "/Connectors/SPI.SCK",
+       "track_mm": 6.436
+      },
+      {
+       "net": "Net-(U1-P1.00{slash}XL1)",
+       "track_mm": 5.614
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "J4",
+     "part": "U1",
+     "x_mm": 166.22,
+     "y_mm": 108.13
+    },
+    "length_mm": 11.334,
+    "net": "/Connectors/DIG.D11",
+    "reason": "not_attempted",
+    "region_mm": [
+     156.335,
+     99.005,
+     167.72,
+     109.63
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "1",
+     "part": "SW2",
+     "x_mm": 157.835,
+     "y_mm": 100.505
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 43,
+     "other_vias": 11,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/SWD_TRG.~{RESET}",
+       "track_mm": 15.731
+      },
+      {
+       "net": "Net-(U1-P1.00{slash}XL1)",
+       "track_mm": 9.342
+      },
+      {
+       "net": "/nRF54L15/D2_FLASH",
+       "track_mm": 6.834
+      },
+      {
+       "net": "/Connectors/SPI.MISO",
+       "track_mm": 3.693
+      },
+      {
+       "net": "/Debugger/SWD_TRG.SWDIO",
+       "track_mm": 2.885
+      },
+      {
+       "net": "Net-(U1-P1.01{slash}XL2)",
+       "track_mm": 2.636
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "B2",
+     "part": "U1",
+     "x_mm": 168.02,
+     "y_mm": 101.83
+    },
+    "length_mm": 11.385,
+    "net": "/Connectors/UART.TX",
+    "reason": "not_attempted",
+    "region_mm": [
+     155.495,
+     100.33,
+     169.52,
+     106.17
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "13",
+     "part": "U6",
+     "x_mm": 156.995,
+     "y_mm": 104.67
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 51,
+     "other_vias": 6,
+     "routed_copper_by_net": [
+      {
+       "net": "VSYS",
+       "track_mm": 11.713
+      },
+      {
+       "net": "VBUS",
+       "track_mm": 6.601
+      },
+      {
+       "net": "Net-(JP1-A)",
+       "track_mm": 4.032
+      },
+      {
+       "net": "/Debugger/USB.VBUS",
+       "track_mm": 2.686
+      },
+      {
+       "net": "Net-(D3-BK)",
+       "track_mm": 2.084
+      },
+      {
+       "net": "Net-(U2-SW2)",
+       "track_mm": 1.927
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "8",
+     "part": "U2",
+     "x_mm": 149.33,
+     "y_mm": 106.91
+    },
+    "length_mm": 12.603,
+    "net": "/Connectors/ENABLE",
+    "reason": "not_attempted",
+    "region_mm": [
+     144.27,
+     93.32,
+     150.83,
+     108.41
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "In3.Cu",
+      "In4.Cu",
+      "In5.Cu",
+      "In6.Cu",
+      "B.Cu"
+     ],
+     "pad": "2",
+     "part": "J2",
+     "x_mm": 145.77,
+     "y_mm": 94.82
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 43,
+     "other_vias": 7,
+     "routed_copper_by_net": [
+      {
+       "net": "Net-(U1-P1.00{slash}XL1)",
+       "track_mm": 16.951
+      },
+      {
+       "net": "/Connectors/DIG.D5",
+       "track_mm": 11.614
+      },
+      {
+       "net": "/Debugger/SWD_TRG.~{RESET}",
+       "track_mm": 10.117
+      },
+      {
+       "net": "/Debugger/SWD_TRG.SWDIO",
+       "track_mm": 5.524
+      },
+      {
+       "net": "/nRF54L15/D2_FLASH",
+       "track_mm": 5.14
+      },
+      {
+       "net": "/Connectors/I2C.SDA",
+       "track_mm": 4.341
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "G8",
+     "part": "U1",
+     "x_mm": 162.62,
+     "y_mm": 106.33
+    },
+    "length_mm": 12.985,
+    "net": "/Connectors/I2C.SCL",
+    "reason": "not_attempted",
+    "region_mm": [
+     161.12,
+     93.32,
+     170.13,
+     107.83
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "In3.Cu",
+      "In4.Cu",
+      "In5.Cu",
+      "In6.Cu",
+      "B.Cu"
+     ],
+     "pad": "11",
+     "part": "J2",
+     "x_mm": 168.63,
+     "y_mm": 94.82
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 17,
+     "other_vias": 3,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/SWD_TRG.SWDIO",
+       "track_mm": 5.841
+      },
+      {
+       "net": "Net-(U1-P1.00{slash}XL1)",
+       "track_mm": 4.928
+      },
+      {
+       "net": "/nPM1300/NPM1300.SCL",
+       "track_mm": 4.425
+      },
+      {
+       "net": "/nPM1300/NPM1300.SDA",
+       "track_mm": 4.385
+      },
+      {
+       "net": "/Debugger/SWD_TRG.SWDCLK",
+       "track_mm": 3.645
+      },
+      {
+       "net": "/Debugger/SWD_TRG.~{RESET}",
+       "track_mm": 2.215
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "B2",
+     "part": "U1",
+     "x_mm": 168.02,
+     "y_mm": 101.83
+    },
+    "length_mm": 13.324,
+    "net": "/Connectors/UART.TX",
+    "reason": "not_attempted",
+    "region_mm": [
+     166.52,
+     100.33,
+     170.13,
+     116.64
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "In3.Cu",
+      "In4.Cu",
+      "In5.Cu",
+      "In6.Cu",
+      "B.Cu"
+     ],
+     "pad": "15",
+     "part": "J1",
+     "x_mm": 168.63,
+     "y_mm": 115.14
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 57,
+     "other_vias": 13,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/SWD_TRG.~{RESET}",
+       "track_mm": 15.108
+      },
+      {
+       "net": "/Connectors/SPI.MOSI",
+       "track_mm": 12.496
+      },
+      {
+       "net": "/Connectors/SPI.SCK",
+       "track_mm": 12.253
+      },
+      {
+       "net": "/Connectors/SPI.MISO",
+       "track_mm": 11.624
+      },
+      {
+       "net": "Net-(JP1-A)",
+       "track_mm": 6.724
+      },
+      {
+       "net": "/nRF54L15/~{CS}_FLASH",
+       "track_mm": 4.921
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "G9",
+     "part": "U1",
+     "x_mm": 161.47,
+     "y_mm": 106.33
+    },
+    "length_mm": 13.799,
+    "net": "/Connectors/ANALOG.A3",
+    "reason": "not_attempted",
+    "region_mm": [
+     149.35,
+     104.83,
+     162.97,
+     116.64
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "In3.Cu",
+      "In4.Cu",
+      "In5.Cu",
+      "In6.Cu",
+      "B.Cu"
+     ],
+     "pad": "8",
+     "part": "J1",
+     "x_mm": 150.85,
+     "y_mm": 115.14
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 68,
+     "other_vias": 20,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/SWD_TRG.~{RESET}",
+       "track_mm": 20.379
+      },
+      {
+       "net": "/Connectors/SPI.MOSI",
+       "track_mm": 16.012
+      },
+      {
+       "net": "/Connectors/SPI.MISO",
+       "track_mm": 13.966
+      },
+      {
+       "net": "/Connectors/SPI.SCK",
+       "track_mm": 12.253
+      },
+      {
+       "net": "/nRF54L15/D2_FLASH",
+       "track_mm": 9.507
+      },
+      {
+       "net": "/nRF54L15/~{CS}_FLASH",
+       "track_mm": 4.921
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "14",
+     "part": "U6",
+     "x_mm": 156.995,
+     "y_mm": 104.17
+    },
+    "length_mm": 14.25,
+    "net": "/Connectors/UART.RX",
+    "reason": "not_attempted",
+    "region_mm": [
+     155.495,
+     102.67,
+     167.59,
+     116.64
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "In3.Cu",
+      "In4.Cu",
+      "In5.Cu",
+      "In6.Cu",
+      "B.Cu"
+     ],
+     "pad": "14",
+     "part": "J1",
+     "x_mm": 166.09,
+     "y_mm": 115.14
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 29,
+     "other_vias": 9,
+     "routed_copper_by_net": [
+      {
+       "net": "Net-(U1-P1.00{slash}XL1)",
+       "track_mm": 11.301
+      },
+      {
+       "net": "/Debugger/SWD_TRG.~{RESET}",
+       "track_mm": 8.668
+      },
+      {
+       "net": "/Connectors/DIG.D5",
+       "track_mm": 8.15
+      },
+      {
+       "net": "/Connectors/SPI.MOSI",
+       "track_mm": 6.727
+      },
+      {
+       "net": "/nRF54L15/D2_FLASH",
+       "track_mm": 4.399
+      },
+      {
+       "net": "/Debugger/SWD_TRG.SWDIO",
+       "track_mm": 2.432
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "K4",
+     "part": "U1",
+     "x_mm": 166.22,
+     "y_mm": 109.03
+    },
+    "length_mm": 14.459,
+    "net": "/Connectors/DIG.D6",
+    "reason": "not_attempted",
+    "region_mm": [
+     162.05,
+     93.32,
+     167.72,
+     110.53
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "In3.Cu",
+      "In4.Cu",
+      "In5.Cu",
+      "In6.Cu",
+      "B.Cu"
+     ],
+     "pad": "9",
+     "part": "J2",
+     "x_mm": 163.55,
+     "y_mm": 94.82
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 56,
+     "other_vias": 15,
+     "routed_copper_by_net": [
+      {
+       "net": "/Connectors/DIG.D5",
+       "track_mm": 11.614
+      },
+      {
+       "net": "/Debugger/SWD_TRG.~{RESET}",
+       "track_mm": 9.936
+      },
+      {
+       "net": "/Connectors/SPI.MOSI",
+       "track_mm": 9.309
+      },
+      {
+       "net": "Net-(U1-P1.00{slash}XL1)",
+       "track_mm": 9.194
+      },
+      {
+       "net": "/Connectors/SPI.MISO",
+       "track_mm": 8.598
+      },
+      {
+       "net": "/nRF54L15/D2_FLASH",
+       "track_mm": 7.539
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "K5",
+     "part": "U1",
+     "x_mm": 165.32,
+     "y_mm": 109.03
+    },
+    "length_mm": 14.849,
+    "net": "/Connectors/DIG.D9",
+    "reason": "not_attempted",
+    "region_mm": [
+     159.51,
+     93.32,
+     166.82,
+     110.53
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "In3.Cu",
+      "In4.Cu",
+      "In5.Cu",
+      "In6.Cu",
+      "B.Cu"
+     ],
+     "pad": "8",
+     "part": "J2",
+     "x_mm": 161.01,
+     "y_mm": 94.82
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 69,
+     "other_vias": 20,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/SWD_TRG.~{RESET}",
+       "track_mm": 17.018
+      },
+      {
+       "net": "/Connectors/DIG.D5",
+       "track_mm": 11.374
+      },
+      {
+       "net": "/Connectors/SPI.MOSI",
+       "track_mm": 10.984
+      },
+      {
+       "net": "/nRF54L15/D2_FLASH",
+       "track_mm": 9.507
+      },
+      {
+       "net": "/Connectors/SPI.MISO",
+       "track_mm": 8.598
+      },
+      {
+       "net": "Net-(U1-P1.00{slash}XL1)",
+       "track_mm": 7.394
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "K6",
+     "part": "U1",
+     "x_mm": 164.42,
+     "y_mm": 109.03
+    },
+    "length_mm": 15.405,
+    "net": "/Connectors/DIG.D10",
+    "reason": "not_attempted",
+    "region_mm": [
+     156.97,
+     93.32,
+     165.92,
+     110.53
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "In3.Cu",
+      "In4.Cu",
+      "In5.Cu",
+      "In6.Cu",
+      "B.Cu"
+     ],
+     "pad": "7",
+     "part": "J2",
+     "x_mm": 158.47,
+     "y_mm": 94.82
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 83,
+     "other_vias": 18,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/SWD_TRG.~{RESET}",
+       "track_mm": 15.108
+      },
+      {
+       "net": "/Connectors/SPI.MISO",
+       "track_mm": 13.146
+      },
+      {
+       "net": "/Connectors/SPI.MOSI",
+       "track_mm": 12.496
+      },
+      {
+       "net": "/Connectors/SPI.SCK",
+       "track_mm": 12.253
+      },
+      {
+       "net": "Net-(JP1-A)",
+       "track_mm": 10.2
+      },
+      {
+       "net": "/nRF54L15/~{CS}_FLASH",
+       "track_mm": 4.921
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "F9",
+     "part": "U1",
+     "x_mm": 161.47,
+     "y_mm": 105.43
+    },
+    "length_mm": 16.355,
+    "net": "/Connectors/ANALOG.A2",
+    "reason": "not_attempted",
+    "region_mm": [
+     146.81,
+     103.93,
+     162.97,
+     116.64
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "In3.Cu",
+      "In4.Cu",
+      "In5.Cu",
+      "In6.Cu",
+      "B.Cu"
+     ],
+     "pad": "7",
+     "part": "J1",
+     "x_mm": 148.31,
+     "y_mm": 115.14
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 82,
+     "other_vias": 20,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/SWD_TRG.~{RESET}",
+       "track_mm": 20.831
+      },
+      {
+       "net": "/Connectors/SPI.MOSI",
+       "track_mm": 16.012
+      },
+      {
+       "net": "/Connectors/SPI.MISO",
+       "track_mm": 13.966
+      },
+      {
+       "net": "/Connectors/SPI.SCK",
+       "track_mm": 12.253
+      },
+      {
+       "net": "/nRF54L15/D2_FLASH",
+       "track_mm": 9.507
+      },
+      {
+       "net": "/nRF54L15/~{CS}_FLASH",
+       "track_mm": 4.921
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "B5",
+     "part": "U1",
+     "x_mm": 165.32,
+     "y_mm": 101.83
+    },
+    "length_mm": 16.289,
+    "net": "/Connectors/ANALOG.A5",
+    "reason": "not_attempted",
+    "region_mm": [
+     154.43,
+     100.33,
+     166.82,
+     116.64
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "In3.Cu",
+      "In4.Cu",
+      "In5.Cu",
+      "In6.Cu",
+      "B.Cu"
+     ],
+     "pad": "10",
+     "part": "J1",
+     "x_mm": 155.93,
+     "y_mm": 115.14
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 97,
+     "other_vias": 24,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/SWD_TRG.~{RESET}",
+       "track_mm": 21.551
+      },
+      {
+       "net": "/Connectors/DIG.D5",
+       "track_mm": 11.614
+      },
+      {
+       "net": "/Connectors/DIG.D11",
+       "track_mm": 10.624
+      },
+      {
+       "net": "/Connectors/SPI.MOSI",
+       "track_mm": 9.711
+      },
+      {
+       "net": "/nRF54L15/D2_FLASH",
+       "track_mm": 9.507
+      },
+      {
+       "net": "Net-(U1-P1.00{slash}XL1)",
+       "track_mm": 9.194
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "J5",
+     "part": "U1",
+     "x_mm": 165.32,
+     "y_mm": 108.13
+    },
+    "length_mm": 17.874,
+    "net": "/Connectors/DIG.D12",
+    "reason": "not_attempted",
+    "region_mm": [
+     151.89,
+     93.32,
+     166.82,
+     109.63
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "In3.Cu",
+      "In4.Cu",
+      "In5.Cu",
+      "In6.Cu",
+      "B.Cu"
+     ],
+     "pad": "5",
+     "part": "J2",
+     "x_mm": 153.39,
+     "y_mm": 94.82
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 113,
+     "other_vias": 14,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/nRF52_VDD",
+       "track_mm": 33.521
+      },
+      {
+       "net": "Net-(JP1-A)",
+       "track_mm": 15.858
+      },
+      {
+       "net": "VSYS",
+       "track_mm": 9.128
+      },
+      {
+       "net": "VBUS",
+       "track_mm": 6.652
+      },
+      {
+       "net": "Net-(J8-SWCLK)",
+       "track_mm": 4.986
+      },
+      {
+       "net": "Net-(D3-BK)",
+       "track_mm": 4.388
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "3",
+     "part": "U6",
+     "x_mm": 153.405,
+     "y_mm": 104.17
+    },
+    "length_mm": 17.534,
+    "net": "/Debugger/UART_RX_NRF52",
+    "reason": "not_attempted",
+    "region_mm": [
+     135.58,
+     102.67,
+     154.905,
+     112.068
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "36",
+     "part": "U5",
+     "x_mm": 137.08,
+     "y_mm": 110.568
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 115,
+     "other_vias": 14,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/nRF52_VDD",
+       "track_mm": 32.714
+      },
+      {
+       "net": "Net-(JP1-A)",
+       "track_mm": 15.858
+      },
+      {
+       "net": "VSYS",
+       "track_mm": 9.128
+      },
+      {
+       "net": "VBUS",
+       "track_mm": 5.945
+      },
+      {
+       "net": "Net-(J8-SWCLK)",
+       "track_mm": 4.857
+      },
+      {
+       "net": "/Debugger/D-",
+       "track_mm": 4.488
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "4",
+     "part": "U6",
+     "x_mm": 153.405,
+     "y_mm": 104.67
+    },
+    "length_mm": 17.734,
+    "net": "/Debugger/UART_TX_NRF52",
+    "reason": "not_attempted",
+    "region_mm": [
+     135.18,
+     103.17,
+     154.905,
+     112.068
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "35",
+     "part": "U5",
+     "x_mm": 136.68,
+     "y_mm": 110.568
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 102,
+     "other_vias": 26,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/SWD_TRG.~{RESET}",
+       "track_mm": 22.823
+      },
+      {
+       "net": "/Connectors/SPI.MOSI",
+       "track_mm": 16.012
+      },
+      {
+       "net": "/Connectors/SPI.MISO",
+       "track_mm": 13.966
+      },
+      {
+       "net": "/Connectors/SPI.SCK",
+       "track_mm": 12.253
+      },
+      {
+       "net": "/nRF54L15/D2_FLASH",
+       "track_mm": 9.507
+      },
+      {
+       "net": "/Debugger/nRF52_VDD",
+       "track_mm": 7.583
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "B4",
+     "part": "U1",
+     "x_mm": 166.22,
+     "y_mm": 101.83
+    },
+    "length_mm": 18.487,
+    "net": "/Connectors/ANALOG.A4",
+    "reason": "not_attempted",
+    "region_mm": [
+     151.89,
+     100.33,
+     167.72,
+     116.64
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "In3.Cu",
+      "In4.Cu",
+      "In5.Cu",
+      "In6.Cu",
+      "B.Cu"
+     ],
+     "pad": "9",
+     "part": "J1",
+     "x_mm": 153.39,
+     "y_mm": 115.14
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 58,
+     "other_vias": 10,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/D-",
+       "track_mm": 12.517
+      },
+      {
+       "net": "/Debugger/D+",
+       "track_mm": 12.074
+      },
+      {
+       "net": "Net-(J8-SWCLK)",
+       "track_mm": 11.953
+      },
+      {
+       "net": "VBUS",
+       "track_mm": 11.895
+      },
+      {
+       "net": "/Debugger/nRF52_VDD",
+       "track_mm": 11.577
+      },
+      {
+       "net": "Net-(J8-SWDIO)",
+       "track_mm": 5.001
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "1",
+     "part": "C5",
+     "x_mm": 147.01,
+     "y_mm": 99.595
+    },
+    "length_mm": 18.348,
+    "net": "/Debugger/USB.VBUS",
+    "reason": "not_attempted",
+    "region_mm": [
+     127.823,
+     98.095,
+     148.51,
+     105.973
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "5",
+     "part": "U3",
+     "x_mm": 129.322,
+     "y_mm": 104.473
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 121,
+     "other_vias": 14,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/nRF52_VDD",
+       "track_mm": 32.375
+      },
+      {
+       "net": "Net-(JP1-A)",
+       "track_mm": 15.858
+      },
+      {
+       "net": "VSYS",
+       "track_mm": 9.128
+      },
+      {
+       "net": "Net-(J8-SWCLK)",
+       "track_mm": 5.681
+      },
+      {
+       "net": "VBUS",
+       "track_mm": 4.531
+      },
+      {
+       "net": "Net-(U2-SW2)",
+       "track_mm": 3.659
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "6",
+     "part": "U6",
+     "x_mm": 153.405,
+     "y_mm": 105.67
+    },
+    "length_mm": 18.196,
+    "net": "/Debugger/TRG_SWDIO_NRF52",
+    "reason": "not_attempted",
+    "region_mm": [
+     134.38,
+     104.17,
+     154.905,
+     112.068
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "33",
+     "part": "U5",
+     "x_mm": 135.88,
+     "y_mm": 110.568
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 79,
+     "other_vias": 19,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/SWD_TRG.~{RESET}",
+       "track_mm": 17.888
+      },
+      {
+       "net": "/nRF54L15/D2_FLASH",
+       "track_mm": 9.507
+      },
+      {
+       "net": "/Connectors/SPI.MOSI",
+       "track_mm": 8.438
+      },
+      {
+       "net": "/Debugger/nRF52_VDD",
+       "track_mm": 6.61
+      },
+      {
+       "net": "/Connectors/SPI.MISO",
+       "track_mm": 6.609
+      },
+      {
+       "net": "/Connectors/SPI.SCK",
+       "track_mm": 5.296
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "H2",
+     "part": "U1",
+     "x_mm": 168.02,
+     "y_mm": 107.23
+    },
+    "length_mm": 18.242,
+    "net": "/nPM1300/NPM1300.SDA",
+    "reason": "not_attempted",
+    "region_mm": [
+     148.53,
+     102.71,
+     169.52,
+     108.73
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "13",
+     "part": "U2",
+     "x_mm": 150.03,
+     "y_mm": 104.21
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 107,
+     "other_vias": 14,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/nRF52_VDD",
+       "track_mm": 31.505
+      },
+      {
+       "net": "Net-(JP1-A)",
+       "track_mm": 15.858
+      },
+      {
+       "net": "VSYS",
+       "track_mm": 9.0
+      },
+      {
+       "net": "Net-(J8-SWCLK)",
+       "track_mm": 6.174
+      },
+      {
+       "net": "VBUS",
+       "track_mm": 3.823
+      },
+      {
+       "net": "Net-(U2-SW2)",
+       "track_mm": 3.659
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "7",
+     "part": "U6",
+     "x_mm": 153.405,
+     "y_mm": 106.17
+    },
+    "length_mm": 18.457,
+    "net": "/Debugger/TRG_SWDCLK_NRF52",
+    "reason": "not_attempted",
+    "region_mm": [
+     133.98,
+     104.67,
+     154.905,
+     112.068
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "32",
+     "part": "U5",
+     "x_mm": 135.48,
+     "y_mm": 110.568
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 93,
+     "other_vias": 26,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/SWD_TRG.~{RESET}",
+       "track_mm": 23.342
+      },
+      {
+       "net": "/Connectors/SPI.MOSI",
+       "track_mm": 9.711
+      },
+      {
+       "net": "/nRF54L15/D2_FLASH",
+       "track_mm": 9.507
+      },
+      {
+       "net": "/Connectors/SPI.MISO",
+       "track_mm": 7.698
+      },
+      {
+       "net": "Net-(U1-P1.00{slash}XL1)",
+       "track_mm": 7.242
+      },
+      {
+       "net": "/Debugger/nRF52_VDD",
+       "track_mm": 7.11
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "J2",
+     "part": "U1",
+     "x_mm": 168.02,
+     "y_mm": 108.13
+    },
+    "length_mm": 18.525,
+    "net": "/nPM1300/NPM1300.SCL",
+    "reason": "not_attempted",
+    "region_mm": [
+     148.53,
+     102.21,
+     169.52,
+     109.63
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "14",
+     "part": "U2",
+     "x_mm": 150.03,
+     "y_mm": 103.71
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 109,
+     "other_vias": 27,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/SWD_TRG.~{RESET}",
+       "track_mm": 20.278
+      },
+      {
+       "net": "/Connectors/DIG.D5",
+       "track_mm": 11.374
+      },
+      {
+       "net": "/Connectors/DIG.D11",
+       "track_mm": 10.624
+      },
+      {
+       "net": "/Connectors/SPI.MOSI",
+       "track_mm": 9.711
+      },
+      {
+       "net": "/nRF54L15/D2_FLASH",
+       "track_mm": 9.507
+      },
+      {
+       "net": "/Connectors/SPI.MISO",
+       "track_mm": 7.698
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "J6",
+     "part": "U1",
+     "x_mm": 164.42,
+     "y_mm": 108.13
+    },
+    "length_mm": 19.008,
+    "net": "/Connectors/DIG.D13",
+    "reason": "not_attempted",
+    "region_mm": [
+     149.35,
+     93.32,
+     165.92,
+     109.63
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "In3.Cu",
+      "In4.Cu",
+      "In5.Cu",
+      "In6.Cu",
+      "B.Cu"
+     ],
+     "pad": "4",
+     "part": "J2",
+     "x_mm": 150.85,
+     "y_mm": 94.82
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 102,
+     "other_vias": 23,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/SWD_TRG.~{RESET}",
+       "track_mm": 16.437
+      },
+      {
+       "net": "/Connectors/SPI.MOSI",
+       "track_mm": 16.012
+      },
+      {
+       "net": "Net-(JP1-A)",
+       "track_mm": 15.858
+      },
+      {
+       "net": "/Connectors/SPI.MISO",
+       "track_mm": 13.966
+      },
+      {
+       "net": "/Connectors/SPI.SCK",
+       "track_mm": 12.253
+      },
+      {
+       "net": "/nRF54L15/D2_FLASH",
+       "track_mm": 6.418
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "F8",
+     "part": "U1",
+     "x_mm": 162.62,
+     "y_mm": 105.43
+    },
+    "length_mm": 19.448,
+    "net": "/Connectors/ANALOG.A1",
+    "reason": "not_attempted",
+    "region_mm": [
+     144.27,
+     103.93,
+     164.12,
+     116.64
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "In3.Cu",
+      "In4.Cu",
+      "In5.Cu",
+      "In6.Cu",
+      "B.Cu"
+     ],
+     "pad": "6",
+     "part": "J1",
+     "x_mm": 145.77,
+     "y_mm": 115.14
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 62,
+     "other_vias": 18,
+     "routed_copper_by_net": [
+      {
+       "net": "/Connectors/SPI.MOSI",
+       "track_mm": 10.984
+      },
+      {
+       "net": "/Debugger/SWD_TRG.~{RESET}",
+       "track_mm": 9.438
+      },
+      {
+       "net": "/Connectors/SPI.SCK",
+       "track_mm": 7.336
+      },
+      {
+       "net": "/Connectors/SPI.MISO",
+       "track_mm": 5.98
+      },
+      {
+       "net": "Net-(JP1-A)",
+       "track_mm": 4.808
+      },
+      {
+       "net": "/nRF54L15/~{CS}_FLASH",
+       "track_mm": 4.616
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "K2",
+     "part": "U1",
+     "x_mm": 168.02,
+     "y_mm": 109.03
+    },
+    "length_mm": 19.307,
+    "net": "/nPM1300/NPM1300.INT",
+    "reason": "not_attempted",
+    "region_mm": [
+     147.33,
+     105.41,
+     169.52,
+     110.53
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "7",
+     "part": "U2",
+     "x_mm": 148.83,
+     "y_mm": 106.91
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 117,
+     "other_vias": 24,
+     "routed_copper_by_net": [
+      {
+       "net": "Net-(JP1-A)",
+       "track_mm": 15.858
+      },
+      {
+       "net": "/Debugger/SWD_TRG.~{RESET}",
+       "track_mm": 15.108
+      },
+      {
+       "net": "/Connectors/SPI.MISO",
+       "track_mm": 13.146
+      },
+      {
+       "net": "/Connectors/SPI.MOSI",
+       "track_mm": 12.496
+      },
+      {
+       "net": "/Connectors/SPI.SCK",
+       "track_mm": 12.253
+      },
+      {
+       "net": "VSYS",
+       "track_mm": 9.128
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "E9",
+     "part": "U1",
+     "x_mm": 161.47,
+     "y_mm": 104.53
+    },
+    "length_mm": 21.101,
+    "net": "/Connectors/ANALOG.A0",
+    "reason": "not_attempted",
+    "region_mm": [
+     141.73,
+     103.03,
+     162.97,
+     116.64
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "In3.Cu",
+      "In4.Cu",
+      "In5.Cu",
+      "In6.Cu",
+      "B.Cu"
+     ],
+     "pad": "5",
+     "part": "J1",
+     "x_mm": 143.23,
+     "y_mm": 115.14
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 66,
+     "other_vias": 5,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/nRF52_VDD",
+       "track_mm": 17.762
+      },
+      {
+       "net": "Net-(JP1-A)",
+       "track_mm": 11.341
+      },
+      {
+       "net": "Net-(U5-XC2)",
+       "track_mm": 3.959
+      },
+      {
+       "net": "Net-(U5-XC1)",
+       "track_mm": 3.104
+      },
+      {
+       "net": "Net-(U2-SW2)",
+       "track_mm": 2.314
+      },
+      {
+       "net": "Net-(U5-DEC3)",
+       "track_mm": 1.559
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "2",
+     "part": "SW1",
+     "x_mm": 153.71,
+     "y_mm": 109.455
+    },
+    "length_mm": 21.409,
+    "net": "/Debugger/SWD_TRG.~{RESET}",
+    "reason": "not_attempted",
+    "region_mm": [
+     131.57,
+     107.955,
+     155.21,
+     116.64
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "In3.Cu",
+      "In4.Cu",
+      "In5.Cu",
+      "In6.Cu",
+      "B.Cu"
+     ],
+     "pad": "1",
+     "part": "J1",
+     "x_mm": 133.07,
+     "y_mm": 115.14
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 98,
+     "other_vias": 12,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/nRF52_VDD",
+       "track_mm": 23.876
+      },
+      {
+       "net": "/Debugger/D-",
+       "track_mm": 22.419
+      },
+      {
+       "net": "/Debugger/D+",
+       "track_mm": 18.91
+      },
+      {
+       "net": "/Debugger/USB.VBUS",
+       "track_mm": 14.898
+      },
+      {
+       "net": "Net-(J8-SWCLK)",
+       "track_mm": 14.514
+      },
+      {
+       "net": "VBUS",
+       "track_mm": 12.85
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "24",
+     "part": "U2",
+     "x_mm": 145.83,
+     "y_mm": 102.01
+    },
+    "length_mm": 20.963,
+    "net": "/Debugger/USB.CC2",
+    "reason": "not_attempted",
+    "region_mm": [
+     123.905,
+     100.51,
+     147.33,
+     108.23
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "B5",
+     "part": "J3",
+     "x_mm": 125.405,
+     "y_mm": 106.73
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 44,
+     "other_vias": 8,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/D-",
+       "track_mm": 21.957
+      },
+      {
+       "net": "/Debugger/USB.VBUS",
+       "track_mm": 10.322
+      },
+      {
+       "net": "VBUS",
+       "track_mm": 9.818
+      },
+      {
+       "net": "/Debugger/nRF52_VDD",
+       "track_mm": 9.072
+      },
+      {
+       "net": "/Debugger/D+",
+       "track_mm": 7.461
+      },
+      {
+       "net": "Net-(J8-SWDIO)",
+       "track_mm": 4.539
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "23",
+     "part": "U2",
+     "x_mm": 146.33,
+     "y_mm": 102.01
+    },
+    "length_mm": 20.996,
+    "net": "/Debugger/USB.CC1",
+    "reason": "not_attempted",
+    "region_mm": [
+     123.905,
+     100.51,
+     147.83,
+     105.23
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "A5",
+     "part": "J3",
+     "x_mm": 125.405,
+     "y_mm": 103.73
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 142,
+     "other_vias": 29,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/SWD_TRG.~{RESET}",
+       "track_mm": 23.342
+      },
+      {
+       "net": "/Connectors/SPI.MOSI",
+       "track_mm": 16.012
+      },
+      {
+       "net": "/Connectors/SPI.MISO",
+       "track_mm": 13.966
+      },
+      {
+       "net": "/Connectors/SPI.SCK",
+       "track_mm": 12.253
+      },
+      {
+       "net": "/nRF54L15/D2_FLASH",
+       "track_mm": 9.507
+      },
+      {
+       "net": "Net-(U1-P1.00{slash}XL1)",
+       "track_mm": 7.808
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "15",
+     "part": "U2",
+     "x_mm": 150.03,
+     "y_mm": 103.21
+    },
+    "length_mm": 24.274,
+    "net": "/Connectors/SHPHLD",
+    "reason": "not_attempted",
+    "region_mm": [
+     148.53,
+     101.71,
+     172.67,
+     116.64
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "In3.Cu",
+      "In4.Cu",
+      "In5.Cu",
+      "In6.Cu",
+      "B.Cu"
+     ],
+     "pad": "16",
+     "part": "J1",
+     "x_mm": 171.17,
+     "y_mm": 115.14
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 216,
+     "other_vias": 34,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/nRF52_VDD",
+       "track_mm": 51.425
+      },
+      {
+       "net": "/Debugger/D+",
+       "track_mm": 16.194
+      },
+      {
+       "net": "Net-(JP1-A)",
+       "track_mm": 15.858
+      },
+      {
+       "net": "/Debugger/SWD_TRG.~{RESET}",
+       "track_mm": 15.108
+      },
+      {
+       "net": "/Debugger/D-",
+       "track_mm": 14.829
+      },
+      {
+       "net": "Net-(J8-SWCLK)",
+       "track_mm": 14.514
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "D9",
+     "part": "U1",
+     "x_mm": 161.47,
+     "y_mm": 103.63
+    },
+    "length_mm": 35.136,
+    "net": "Net-(J6-Pin_2)",
+    "reason": "not_attempted",
+    "region_mm": [
+     125.81,
+     102.13,
+     162.97,
+     113.355
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "1",
+     "part": "C14",
+     "x_mm": 127.31,
+     "y_mm": 111.855
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 208,
+     "other_vias": 36,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/nRF52_VDD",
+       "track_mm": 48.07
+      },
+      {
+       "net": "/Debugger/SWD_TRG.~{RESET}",
+       "track_mm": 16.734
+      },
+      {
+       "net": "Net-(JP1-A)",
+       "track_mm": 15.858
+      },
+      {
+       "net": "/Connectors/SPI.MOSI",
+       "track_mm": 14.227
+      },
+      {
+       "net": "Net-(J8-SWCLK)",
+       "track_mm": 13.864
+      },
+      {
+       "net": "/Debugger/D-",
+       "track_mm": 13.804
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "E8",
+     "part": "U1",
+     "x_mm": 162.62,
+     "y_mm": 104.53
+    },
+    "length_mm": 35.083,
+    "net": "Net-(J6-Pin_4)",
+    "reason": "not_attempted",
+    "region_mm": [
+     126.81,
+     103.03,
+     164.12,
+     113.355
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "1",
+     "part": "C13",
+     "x_mm": 128.31,
+     "y_mm": 111.855
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 169,
+     "other_vias": 34,
+     "routed_copper_by_net": [
+      {
+       "net": "/Debugger/nRF52_VDD",
+       "track_mm": 30.763
+      },
+      {
+       "net": "/Debugger/D+",
+       "track_mm": 16.814
+      },
+      {
+       "net": "/Debugger/D-",
+       "track_mm": 15.036
+      },
+      {
+       "net": "Net-(J8-SWCLK)",
+       "track_mm": 14.514
+      },
+      {
+       "net": "VBUS",
+       "track_mm": 14.087
+      },
+      {
+       "net": "/Debugger/USB.VBUS",
+       "track_mm": 13.934
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "G8",
+     "part": "U1",
+     "x_mm": 162.62,
+     "y_mm": 106.33
+    },
+    "length_mm": 36.019,
+    "net": "/Connectors/I2C.SCL",
+    "reason": "not_attempted",
+    "region_mm": [
+     125.603,
+     98.835,
+     164.12,
+     107.83
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "2",
+     "part": "R2",
+     "x_mm": 127.103,
+     "y_mm": 100.335
+    },
+    "why": ""
+   },
+   {
+    "blockers": [],
+    "crowding": {
+     "other_pads": 52,
+     "other_vias": 10,
+     "routed_copper_by_net": [
+      {
+       "net": "VBUS",
+       "track_mm": 8.369
+      },
+      {
+       "net": "Net-(U1-P1.00{slash}XL1)",
+       "track_mm": 7.47
+      },
+      {
+       "net": "/Connectors/DIG.D11",
+       "track_mm": 6.512
+      },
+      {
+       "net": "/Debugger/nRF52_VDD",
+       "track_mm": 5.721
+      },
+      {
+       "net": "/Debugger/USB.VBUS",
+       "track_mm": 4.441
+      },
+      {
+       "net": "/Connectors/DIG.D5",
+       "track_mm": 4.404
+      }
+     ]
+    },
+    "fails": 0,
+    "from": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "B3",
+     "part": "U1",
+     "x_mm": 167.12,
+     "y_mm": 101.83
+    },
+    "length_mm": 39.105,
+    "net": "/Connectors/I2C.SDA",
+    "reason": "not_attempted",
+    "region_mm": [
+     126.543,
+     98.835,
+     168.62,
+     103.33
+    ],
+    "rips": 0,
+    "to": {
+     "layers": [
+      "F.Cu"
+     ],
+     "pad": "2",
+     "part": "R3",
+     "x_mm": 128.043,
+     "y_mm": 100.335
+    },
+    "why": ""
+   }
+  ],
+  "unrouted_by_net": [
+   {
+    "count": 2,
+    "name": "/Connectors/I2C.SCL"
+   },
+   {
+    "count": 2,
+    "name": "/Connectors/UART.RX"
+   },
+   {
+    "count": 2,
+    "name": "/Connectors/UART.TX"
+   },
+   {
+    "count": 2,
+    "name": "/Debugger/TRG_~{RESET}_NRF52"
+   },
+   {
+    "count": 2,
+    "name": "Net-(J8-~{RESET})"
+   },
+   {
+    "count": 2,
+    "name": "Net-(U5-DEC4)"
+   },
+   {
+    "count": 1,
+    "name": "/Connectors/ANALOG.A0"
+   },
+   {
+    "count": 1,
+    "name": "/Connectors/ANALOG.A1"
+   },
+   {
+    "count": 1,
+    "name": "/Connectors/ANALOG.A2"
+   },
+   {
+    "count": 1,
+    "name": "/Connectors/ANALOG.A3"
+   },
+   {
+    "count": 1,
+    "name": "/Connectors/ANALOG.A4"
+   },
+   {
+    "count": 1,
+    "name": "/Connectors/ANALOG.A5"
+   },
+   {
+    "count": 1,
+    "name": "/Connectors/DIG.D10"
+   },
+   {
+    "count": 1,
+    "name": "/Connectors/DIG.D11"
+   },
+   {
+    "count": 1,
+    "name": "/Connectors/DIG.D12"
+   },
+   {
+    "count": 1,
+    "name": "/Connectors/DIG.D13"
+   }
+  ],
+  "unrouted_by_part": [
+   {
+    "count": 25,
+    "name": "U1"
+   },
+   {
+    "count": 11,
+    "name": "U5"
+   },
+   {
+    "count": 11,
+    "name": "U6"
+   },
+   {
+    "count": 10,
+    "name": "J1"
+   },
+   {
+    "count": 8,
+    "name": "U2"
+   },
+   {
+    "count": 7,
+    "name": "J2"
+   },
+   {
+    "count": 3,
+    "name": "R8"
+   },
+   {
+    "count": 2,
+    "name": "J3"
+   },
+   {
+    "count": 2,
+    "name": "J8"
+   },
+   {
+    "count": 1,
+    "name": "C13"
+   },
+   {
+    "count": 1,
+    "name": "C14"
+   },
+   {
+    "count": 1,
+    "name": "C22"
+   },
+   {
+    "count": 1,
+    "name": "C5"
+   },
+   {
+    "count": 1,
+    "name": "D3"
+   },
+   {
+    "count": 1,
+    "name": "R2"
+   },
+   {
+    "count": 1,
+    "name": "R3"
+   }
+  ],
+  "unrouted_by_reason": [
+   {
+    "count": 37,
+    "name": "not_attempted"
+   },
+   {
+    "count": 8,
+    "name": "boxed_in"
+   }
+  ]
+ },
+ "style": {
+  "acute_angles": 0,
+  "arcs": 0,
+  "bends": 127,
+  "bends_per_connection": 0.7175,
+  "connections": 177,
+  "detour_length_mm": 384.385483,
+  "detour_octile_mm": 334.716624,
+  "detour_ratio": 1.1484,
+  "length_mm": 384.385483,
+  "long_detours": 5,
+  "off_angle_segments": 54,
+  "segments": 331,
+  "short_segments": 53,
+  "stair_steps": 0,
+  "vias": 57
+ },
+ "time_limited": false,
+ "tracks": 331,
+ "tunnels": 0,
+ "unconnected_after_refill": 61,
+ "variant": 7,
+ "variant_name": "fast bends, dear vias",
+ "variant_seconds": 15.914836799,
+ "variants": [
+  {
+   "name": "exact bends, shortest first",
+   "routed": 53,
+   "seconds": 7.165164534,
+   "variant": 0
+  },
+  {
+   "name": "fast bends, shortest first",
+   "routed": 102,
+   "seconds": 15.667915406,
+   "variant": 1
+  },
+  {
+   "name": "fast bends, longest first (2x pitch on large boards)",
+   "routed": 25,
+   "seconds": 14.130523264,
+   "variant": 2
+  },
+  {
+   "name": "fast bends, jittered order, escape plan",
+   "routed": 98,
+   "seconds": 19.474761275,
+   "variant": 3
+  },
+  {
+   "name": "exact bends, jittered order",
+   "routed": 58,
+   "seconds": 8.91371513,
+   "variant": 4
+  },
+  {
+   "name": "fast bends, cheap vias (2x pitch on large boards, half pitch on small ones)",
+   "routed": 53,
+   "seconds": 11.811286366,
+   "variant": 5
+  },
+  {
+   "name": "fast bends, cheap crossings, escape plan",
+   "routed": 101,
+   "seconds": 16.027450713,
+   "variant": 6
+  },
+  {
+   "name": "fast bends, dear vias",
+   "routed": 102,
+   "seconds": 15.914836799,
+   "variant": 7
+  }
+ ],
+ "vias": 57,
+ "work": {
+  "cleanup": {
+   "cell_checks": 0,
+   "commits": 0,
+   "expansions": 0,
+   "field_cells": 0,
+   "fields": 0,
+   "fixed_checks": 0,
+   "flood_cells": 0,
+   "rips": 0,
+   "searches": 0
+  },
+  "first_pass": {
+   "cell_checks": 3191434,
+   "commits": 102,
+   "expansions": 3042182,
+   "field_cells": 43187752,
+   "fields": 137,
+   "fixed_checks": 2105906,
+   "flood_cells": 0,
+   "rips": 0,
+   "searches": 161
+  },
+  "negotiation": {
+   "cell_checks": 0,
+   "commits": 0,
+   "expansions": 0,
+   "field_cells": 0,
+   "fields": 0,
+   "fixed_checks": 0,
+   "flood_cells": 0,
+   "rips": 0,
+   "searches": 0
+  },
+  "setup": {
+   "cell_checks": 0,
+   "commits": 0,
+   "expansions": 0,
+   "field_cells": 0,
+   "fields": 0,
+   "fixed_checks": 0,
+   "flood_cells": 0,
+   "rips": 0,
+   "searches": 0
+  },
+  "total": {
+   "cell_checks": 3191434,
+   "commits": 102,
+   "expansions": 3042182,
+   "field_cells": 43187752,
+   "fields": 137,
+   "fixed_checks": 2105906,
+   "flood_cells": 0,
+   "rips": 0,
+   "searches": 161
+  }
+ },
+ "work_all_variants": {
+  "cleanup": {
+   "cell_checks": 0,
+   "commits": 0,
+   "expansions": 0,
+   "field_cells": 0,
+   "fields": 0,
+   "fixed_checks": 0,
+   "flood_cells": 0,
+   "rips": 0,
+   "searches": 0
+  },
+  "first_pass": {
+   "cell_checks": 21791303,
+   "commits": 593,
+   "expansions": 25017730,
+   "field_cells": 372241008,
+   "fields": 704,
+   "fixed_checks": 15278357,
+   "flood_cells": 2278005,
+   "rips": 0,
+   "searches": 872
+  },
+  "negotiation": {
+   "cell_checks": 0,
+   "commits": 0,
+   "expansions": 0,
+   "field_cells": 0,
+   "fields": 0,
+   "fixed_checks": 0,
+   "flood_cells": 0,
+   "rips": 0,
+   "searches": 0
+  },
+  "setup": {
+   "cell_checks": 0,
+   "commits": 0,
+   "expansions": 0,
+   "field_cells": 0,
+   "fields": 0,
+   "fixed_checks": 40,
+   "flood_cells": 0,
+   "rips": 0,
+   "searches": 0
+  },
+  "total": {
+   "cell_checks": 21791303,
+   "commits": 593,
+   "expansions": 25017730,
+   "field_cells": 372241008,
+   "fields": 704,
+   "fixed_checks": 15278397,
+   "flood_cells": 2278005,
+   "rips": 0,
+   "searches": 872
+  }
+ }
+}

@@ -1,0 +1,7 @@
+11-21 23:18:59 com_github_MitjaNemec_ReplicateLayout.action_replicate_layout 473:Plugin executed on: 'win32'
+11-21 23:18:59 com_github_MitjaNemec_ReplicateLayout.action_replicate_layout 474:Plugin executed with python version: '3.11.5 (main, Aug 30 2026, 05:41:23) [MSC v.1951 64 bit (AMD64)]'
+11-21 23:18:59 com_github_MitjaNemec_ReplicateLayout.action_replicate_layout 475:KiCad build version: 10.0.7
+11-21 23:18:59 com_github_MitjaNemec_ReplicateLayout.action_replicate_layout 476:Plugin version: 5.0.1
+11-21 23:18:59 com_github_MitjaNemec_ReplicateLayout.action_replicate_layout 477:Frame repr: <wx._core.Frame object at 0x000001E8A0CD8940>
+11-21 23:18:59 com_github_MitjaNemec_ReplicateLayout.action_replicate_layout 501:Preparing replicator with U4 as a reference
+11-21 23:18:59 com_github_MitjaNemec_ReplicateLayout.replicate_layout 118:getting a list of all footprints on board

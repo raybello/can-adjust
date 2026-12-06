@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "SY8303") (type "KiCad") (uri "${KIPRJMOD}/Kicad Symbols/SY8303.kicad_sym") (options "") (descr ""))
+)

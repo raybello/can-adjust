@@ -1,0 +1,5 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "Kicad Symbols") (type "KiCad") (uri "${KIPRJMOD}/Kicad Symbols") (options "") (descr ""))
+	(lib (name "USBC") (type "KiCad") (uri "${KIPRJMOD}/Kicad Symbols/USBC") (options "") (descr "Project USB-C footprints"))
+)
