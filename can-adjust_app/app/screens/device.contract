@@ -70,6 +70,7 @@ component DeviceScreen
   resource logs = logRows(tick, "") when section == "log" as shape LogRow[] else empty() transient
   mutation did as shape Reply refreshes clients, buses
   mutation updating as shape Reply
+  mutation stagedFw as shape Reply
 
   action pick(s: string)
     section = s
@@ -102,6 +103,12 @@ component DeviceScreen
     send did = setAutoPassOn(b)
   action update(tag: string, how: string)
     send updating = updateFirmware(tag, how)
+  action chooseFw
+    showPicker("fwfiles")
+  action pickFw(files: Picked[])
+    send stagedFw = stageFirmware(files.map(f => f.path))
+  action installFiles(how: string)
+    send updating = installStaged(how)
   action scenario(s: string)
     send did = simScenario(s)
   action fault(f: string)
@@ -218,7 +225,19 @@ component DeviceScreen
                     progress value=ota.pct max=100 aria-label="Update progress"
                     text ota.msg class=Dim testId="ota-msg"
                   if replyText(updating) != ""
-                    text replyText(updating) color=(replyFailed(updating) ? "tint.bad" : "tint.ok") font-size=12
+                    text replyText(updating) color=(replyFailed(updating) ? "tint.bad" : "tint.ok") font-size=12 testId="ota-reply"
+                Card(title="Install from files")
+                  text "For a browser (which cannot read GitHub's downloads) or offline: download manifest.json and can-adjust-<variant>.bin from a release, then pick both. The device checks the SHA-256 and the signature before activating anything." class=Dim
+                  input type="file" id="fwfiles" multiple=true change=pickFw display="none" aria-label="Firmware files"
+                  row gap=8 flex-wrap="wrap"
+                    button press=chooseFw testId="fw-files"
+                      text "Install from files…"
+                    button press=installFiles("push") disabled=(not linkReady(live) or ota.active or replyFailed(stagedFw) or replyText(stagedFw) == "") testId="fw-files-push"
+                      text "Send from this app"
+                    button press=installFiles("pull") disabled=(not linkReady(live) or ota.active or replyFailed(stagedFw) or replyText(stagedFw) == "" or live.profile != "Connected") testId="fw-files-pull"
+                      text "Device downloads"
+                  if replyText(stagedFw) != ""
+                    text replyText(stagedFw) color=(replyFailed(stagedFw) ? "tint.bad" : "tint.ok") font-size=12 testId="fw-staged"
               case "log"
                 Heading(title="Device log", detail="The device's own log, streamed while connected, with this app's messages.")
                 column class=Panel font-family="ui-monospace, Menlo, monospace" font-size=12 gap=0

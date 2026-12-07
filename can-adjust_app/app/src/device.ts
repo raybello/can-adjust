@@ -2,7 +2,7 @@
 // bus configuration and auto-baud, firmware updates (GitHub Releases), the
 // device log, and the simulator panel on sim builds.
 import {
-  Bus, compareVersions, describeRule, firmwareReleases, fromHexString, parseManifest, Profile, RELEASES_API, type Rule, RULE_PRESETS, RuleAction, RuleDir, sha256, toHex,
+  Bus, compareVersions, describeRule, firmwareReleases, fromHexString, type FwManifest, type FwVariant, parseManifest, Profile, RELEASES_API, type Rule, RULE_PRESETS, RuleAction, RuleDir, sha256, toHex,
 } from '../core/index.ts';
 import type { Sources } from '../app.contract.d.ts';
 import { bitrateText, client, hub, log } from './hub.ts';
@@ -13,13 +13,40 @@ export const deviceGrants = ['net.fetch https://api.github.com', 'net.fetch http
 const asRule = (r: Omit<Rule, '$typeName' | '$unknown'>) => r as unknown as Rule;
 let releases: { tag: string; version: string; published: string; manifestUrl: string }[] = [];
 let push = { active: false, pct: 0, msg: '' };
+let staged: { manifest?: FwManifest; image?: Uint8Array } = {};
+
+/** Pull (the device downloads over Wi-Fi) or push (this app sends the image; downloaded when not given). */
+async function install(v: FwVariant, how: string, given: Uint8Array | undefined) {
+  try {
+    if (how === 'pull') {
+      if (hub.conn?.profile !== Profile.CONNECTED) return fail('The device downloads only on the Connected profile with Wi-Fi.');
+      await client().otaPull(v.url, v.size, fromHexString(v.sha256), fromHexString(v.signature), v.version);
+      push = { active: false, pct: 0, msg: `The device is downloading ${v.version}…` };
+      log('I', 'ota', `device downloading ${v.version}`);
+      return ok(`The device is downloading ${v.version} from GitHub. It verifies the image and its signature, then reboots into it.`);
+    }
+    push = { active: true, pct: 0, msg: given ? `Sending ${v.version}…` : `Downloading ${v.version}…` };
+    const image = given ?? new Uint8Array(await (await fetch(v.url, { exactTimeout: 120000 })).arrayBuffer());
+    if (image.length !== v.size || toHex(sha256(image)) !== v.sha256) throw new Error('the image does not match the manifest (size / SHA-256)');
+    push.msg = `Sending ${v.version} to the device…`;
+    const t0 = Date.now();
+    const r = await client().otaPush(image, fromHexString(v.sha256), fromHexString(v.signature), v.version, (pct) => (push.pct = pct));
+    const s = Math.round((Date.now() - t0) / 1000);
+    push = { active: false, pct: 100, msg: `${r.msg || 'Verified'} (${(image.length / 1024).toFixed(0)} KB in ${s} s). The device reboots into ${v.version}.` };
+    log('I', 'ota', `pushed ${v.version} in ${s} s: ${r.msg}`);
+    return ok(push.msg);
+  } catch (e) {
+    push = { active: false, pct: 0, msg: String((e as Error).message ?? e) };
+    return fail(e);
+  }
+}
 
 export const deviceSources: Pick<
   Sources,
   | 'rulesState' | 'applyPreset' | 'setDefaultAction' | 'toggleRule' | 'deleteRule' | 'addRule' | 'rulePresets'
   | 'deviceInfo' | 'pairedClients' | 'revokeClientId' | 'openPairingWindow' | 'rebootDevice' | 'factoryResetDevice' | 'setProfileTo'
   | 'busSettings' | 'applyBus' | 'runAutoBaud' | 'setAutoPassOn'
-  | 'firmwareList' | 'updateFirmware' | 'otaProgress'
+  | 'firmwareList' | 'updateFirmware' | 'otaProgress' | 'stageFirmware' | 'installStaged'
   | 'simInfo' | 'simScenario' | 'simFault'
 > = {
   /* ---------------------------------------------------------------- rules */
@@ -203,28 +230,48 @@ export const deviceSources: Pick<
     const rel = releases.find((x) => x.tag === tag);
     if (!rel) return fail('Refresh the release list first.');
     if (conn.variant === 'host') return fail('The host simulator does not take firmware images.');
+    let m: FwManifest;
     try {
-      const m = parseManifest(await (await fetch(rel.manifestUrl, { exactTimeout: 20000 })).text());
-      const v = m.variants[conn.variant];
-      if (!v) return fail(`Release ${rel.version} has no "${conn.variant}" image.`);
-      if (how === 'pull') {
-        await client().otaPull(v.url, v.size, fromHexString(v.sha256), fromHexString(v.signature), v.version);
-        log('I', 'ota', `device downloading ${v.version}`);
-        return ok(`The device is downloading ${v.version} from GitHub. It verifies the signature, then reboots.`);
-      }
-      push = { active: true, pct: 0, msg: `Downloading ${v.version}…` };
-      const image = new Uint8Array(await (await fetch(v.url, { exactTimeout: 120000 })).arrayBuffer());
-      if (image.length !== v.size || toHex(sha256(image)) !== v.sha256) throw new Error('the download does not match the manifest (size / SHA-256)');
-      push.msg = `Sending ${v.version} to the device…`;
-      const r = await client().otaPush(image, fromHexString(v.sha256), fromHexString(v.signature), v.version, (pct) => (push.pct = pct));
-      push = { active: false, pct: 100, msg: r.msg || 'Verified. The device reboots into the new firmware.' };
-      log('I', 'ota', `pushed ${v.version}: ${r.msg}`);
-      return ok(push.msg);
+      m = parseManifest(await (await fetch(rel.manifestUrl, { exactTimeout: 20000 })).text());
     } catch (e) {
-      push = { active: false, pct: 0, msg: String((e as Error).message ?? e) };
+      return fail(`Couldn't download the release manifest (${(e as Error).message ?? e}). In a browser GitHub's downloads are not readable by web pages: download manifest.json (and the .bin to send it from here) from the release page and use “Install from files…”.`);
+    }
+    const v = m.variants[conn.variant];
+    if (!v) return fail(`Release ${rel.version} has no "${conn.variant}" image.`);
+    return install(v, how, undefined);
+  },
+
+  stageFirmware: async ([paths], _store, storage) => {
+    staged = {};
+    try {
+      for (const path of paths) {
+        const bytes = new Uint8Array(await storage.fs.readFile(path));
+        if (bytes[0] === 0x7b) {
+          const text = new TextDecoder().decode(bytes);
+          if (text.includes('canadjust-fw/1')) staged.manifest = parseManifest(text);
+        } else staged.image = bytes;
+      }
+      const conn = hub.conn;
+      const v = staged.manifest && conn ? staged.manifest.variants[conn.variant] : undefined;
+      if (!staged.manifest) return fail('Pick the release’s manifest.json (and its .bin to send it from this app).');
+      if (!v) return fail(`That release has no image for this device (${conn?.variant ?? 'not connected'}).`);
+      if (staged.image && (staged.image.length !== v.size || toHex(sha256(staged.image)) !== v.sha256))
+        return fail(`The .bin is not the ${conn!.variant} image of ${v.version} (size or SHA-256 differ). Pick can-adjust-${conn!.variant}.bin.`);
+      return ok(`${v.version} for ${conn!.variant}${staged.image ? ', image verified against the manifest' : ''}.`);
+    } catch (e) {
       return fail(e);
     }
   },
+
+  installStaged: async ([how]) => {
+    const conn = hub.conn;
+    if (!conn || conn.link !== 'ready') return fail('Connect the device first.');
+    const v = staged.manifest?.variants[conn.variant];
+    if (!v) return fail('Pick the release files first.');
+    if (how === 'push' && !staged.image) return fail('Pick the .bin too to send it from this app.');
+    return install(v, how, staged.image);
+  },
+
   otaProgress: () => ({ active: push.active || hub.ota.active, pct: push.active ? push.pct : hub.ota.progress, msg: push.active ? push.msg : hub.ota.msg || hub.ota.state || push.msg }),
 
   /* ---------------------------------------------------------------- simulator */
