@@ -31110,7 +31110,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Kicad Symbols:CAN_WirePads_1x02_P2.54mm"
+	(footprint "CAN_Pads:CAN_WirePads_1x02_P2.54mm"
 		(layer "B.Cu")
 		(uuid "540f224a-0e04-4ea9-9c0e-77f00f25fa39")
 		(transform
@@ -31121,7 +31121,7 @@
 		(descr "Two SMD wire solder pads, 2.5x1.0mm roundrect, 2.54mm pitch (same pad as Harwin M20-89009xx pin), for CAN_H/CAN_L harness wires")
 		(tags "wire solder pad CAN")
 		(property "Reference" "J10"
-			(at 98.275 137.525 90)
+			(at -2.25 -1.27 90)
 			(layer "B.SilkS")
 			(uuid "8df518ac-2644-4816-b201-4434624ca01f")
 			(effects
@@ -31133,7 +31133,7 @@
 			)
 		)
 		(property "Value" "CAN1_BUS"
-			(at 92.175 137.525 90)
+			(at -2.25 -1.27 90)
 			(layer "B.Fab")
 			(uuid "b5588067-d993-41d7-81b2-35ddb07358af")
 			(effects
@@ -31145,7 +31145,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 96.475 137.525 90)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "1a678617-fa05-47e7-badb-f1803561b621")
@@ -31158,7 +31158,7 @@
 			)
 		)
 		(property "Description" "CAN1 harness solder pads (back side): 1=CAN_H, 2=CAN_L"
-			(at 96.475 137.525 90)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "22da1319-934f-4559-9723-42f500176fe0")
@@ -31225,7 +31225,7 @@
 			(uuid "33406dcb-1d85-4476-b15d-941c184da7d7")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 -1.27 0)
+			(at 0 -1.27 270)
 			(layer "B.Fab")
 			(uuid "9ef41f14-11cd-44ad-b051-f9d14a2f70aa")
 			(effects
@@ -32074,7 +32074,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Kicad Symbols:CAN_WirePads_1x02_P2.54mm"
+	(footprint "CAN_Pads:CAN_WirePads_1x02_P2.54mm"
 		(layer "B.Cu")
 		(uuid "fcc49a26-10c7-454f-9b8d-da914321b6c3")
 		(transform
@@ -32085,7 +32085,7 @@
 		(descr "Two SMD wire solder pads, 2.5x1.0mm roundrect, 2.54mm pitch (same pad as Harwin M20-89009xx pin), for CAN_H/CAN_L harness wires")
 		(tags "wire solder pad CAN")
 		(property "Reference" "J11"
-			(at 78.575 156.275 90)
+			(at 0 2 90)
 			(layer "B.SilkS")
 			(uuid "8dffe892-69c9-4b42-905e-a609feaa9726")
 			(effects
@@ -32097,7 +32097,7 @@
 			)
 		)
 		(property "Value" "CAN2_BUS"
-			(at 72.475 156.275 90)
+			(at 2.5 -1.27 90)
 			(layer "B.Fab")
 			(uuid "71792513-5b7d-4f54-9e59-4ad96cbccd6f")
 			(effects
@@ -32109,7 +32109,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 76.775 156.275 90)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "3fececb1-1415-4081-8bd1-02567c826d12")
@@ -32122,7 +32122,7 @@
 			)
 		)
 		(property "Description" "CAN2 harness solder pads (back side): 1=CAN_H, 2=CAN_L"
-			(at 76.775 156.275 90)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "d0cbf322-2f37-4822-b607-5de27b936226")
@@ -32189,7 +32189,7 @@
 			(uuid "ac770bb5-3e48-439c-aa12-3c8acbe7cb84")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 -1.27 0)
+			(at 0 -1.27 270)
 			(layer "B.Fab")
 			(uuid "49af1861-8de9-47ce-b983-228105c1354e")
 			(effects
