@@ -18,7 +18,8 @@ jobs:
         working-directory: can-adjust_fw
         run: cmake -S host -B build-host -G Ninja -DCA_SANITIZE=OFF && cmake --build build-host --target can-adjust-sim
       - working-directory: can-adjust_app
-        run: bun install --frozen-lockfile
+        # core only: the app's @exact/* packages come from an Exact checkout (the exact job)
+        run: bun install --frozen-lockfile --filter @canadjust/core
       - working-directory: can-adjust_app/packages/core
         run: bun run typecheck
       - working-directory: can-adjust_app/packages/core
