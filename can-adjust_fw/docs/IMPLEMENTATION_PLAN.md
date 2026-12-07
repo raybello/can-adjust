@@ -10,10 +10,10 @@
 > | 1.3 vbus, sim vehicle/tool, scenarios, auto-baud | done | 8 sim tests; auto-baud finds 500k, 250k, 500k/2M FD |
 > | 1.4 bridge, modes, rules (ISO-TP aware), latency | done | p99 bridge processing < 1 ms in sim |
 > | 1.5 ISO-TP, OBD-II, UDS, module discovery | done | 27 ISO-TP/parser tests; scanner tests incl. 29-bit and FD |
-> | 1.6 protocol, security, transports, pairing, conn_mgr, encrypted Wi-Fi creds | done; on target: USB serial + BLE verified | Freenove N8R8 (2026-12-07): boots, NVS encrypted, 5/5 target tests pass (serial + BLE pair/auth, scanner, streaming, bridge + learn). Wi-Fi join not yet tried |
+> | 1.6 protocol, security, transports, pairing, conn_mgr, encrypted Wi-Fi creds | done; on target: USB serial + BLE verified | Freenove N8R8 (2026-12-07): boots, NVS encrypted, 5/5 target tests pass (serial + BLE pair/auth, scanner, streaming, bridge + learn). Wi-Fi: joins from encrypted credentials, rejoins after reboot, mDNS advertised, Wi-Fi loss falls back to BLE without dropping the BLE link. WebSocket-over-Wi-Fi client check pending (macOS Local Network permission blocked the test host) |
 > | 1.7 streams (frames, id stats, PID polling, drops) | done | BLE on target (MTU 247, 30 ms interval): full sim bus ~1.4k frames/s, 0 drops; id stats ~410 updates/s |
 > | 1.8 learn, RTN1 + VM + storage, compiler (TS) | done | learn → compile → upload → replay of brake bleed in e2e; 0x27 gate; TS fixture runs in C |
-> | 1.9 OTA push/pull, signing, rollback | done (host-verified) | signature accept/reject tests; release workflow + `tools/sign_firmware.py`; rollback self-test in `app_main` — **needs on-target run** |
+> | 1.9 OTA push/pull, signing, rollback | done, verified on target | releases fw-v0.1.0..0.1.6 built + signed by CI (production key in `OTA_SIGNING_KEY`); on the board: tampered image rejected (BLE), push over BLE (2 min 39 s for 1.44 MB) and USB serial (42 s), device-side pull from GitHub Releases over Wi-Fi (~41 s), self-test cancels rollback. Fixed on the way: Wi-Fi hooks bound after the platform copy, HTTP buffers too small for GitHub redirects, mbedTLS out of internal RAM (now PSRAM) |
 > | 1.10 hardening | partial | fuzz targets + CI job (not run locally: no libFuzzer on Apple clang); 24 h soak and stack audit **pending hardware** |
 >
 > Also delivered: `@canadjust/core` (TS client, crypto, transports, OBD decoders, analyzer/compiler, `.cadj` packages,
