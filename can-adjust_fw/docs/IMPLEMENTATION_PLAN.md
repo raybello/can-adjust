@@ -1,5 +1,25 @@
 # can-adjust — Implementation Plan & Technical Specification
 
+> ## Status — 2026-12-07: Phase 2 (apps) implemented on web; native Apple runs pending
+>
+> Exact pinned at `7fda4e5a750ffbb2923437c8bae5670cbfdffac2` (`can-adjust_app/app/EXACT_COMMIT`); Xcode 27.2.
+>
+> | Milestone | State | Evidence |
+> |---|---|---|
+> | 2.0 spike (go/no-go) | **go** | WS to the sim through `@canadjust/core` in an Exact data module; full sim bus (~1.4k frames/s) + synthetic 2.4k frames/s through AES-GCM + decode + model: ~3.75k frames/s, pump < 1 ms/tick, 0 drops (web). Canvas heat map with 300–400 IDs drawn from module state in < 1 ms/frame. CoreBluetooth module compiles and links into the macOS app. Exact constraints and how they were met: no ambient timers/callbacks in data modules → `QueuedTransport` + `pump()` inside the 10 Hz `liveState` answer, `DeviceClient.tick()` deadlines; randomness only at an answer's start → pairing/auth draw it up front |
+> | 2.1 core: proto, crypto, transports, models | done | `link.ts` (queued transport for BLE/WS/serial framing), `live.ts` (frame ring, per-ID rate/jitter/bit flips/history, signal series, logs), `draw.ts`, `signals.ts` (DBC, manual), `services.ts` (UDS trace decode, rule presets, releases, vPIC, catalog, log export with gaps); 52 core tests; CI e2e against the sim |
+> | 2.2 onboarding, pairing, profile, Wi-Fi, device settings | done | Connect screen (BLE scan, mDNS, address, simulator, USB), pair + profile choice, device-side Wi-Fi scan/add/forget; Device screen (identity, pairing window, clients/revoke, profile, reboot, factory reset) |
+> | 2.3 heat map, trace, ID detail | done | Canvas heat map (recency = brightness, rate = hue, changed-byte pulses, bus filter, sort, search, tap → detail: rate/jitter/count, history, bit-flip view, signals, graph byte, define signal, block rule); virtualized trace with filters, pause, ISO-TP/UDS decoded view |
+> | 2.4 signals, dashboard, graphs | done | OBD PIDs, DBC import, manual signals; dashboard widgets (gauge, number, sparkline, bar) bound to any signal; multi-signal plot with window, pause/follow, cursor readout |
+> | 2.5 logging + exports | done | app-side sessions with name/vehicle/notes and filters, gaps marked; candump / CSV / Vector ASC / SavvyCAN export + share |
+> | 2.6 scanner | done | VIN (+ NHTSA vPIC), readiness, module scan, per-module stored/pending/permanent DTCs with the bundled library (`can-adjust_app/assets/dtc.json`, 3,745 codes) + user definitions, freeze frame, clear with confirmation, live PIDs → dashboard |
+> | 2.7 learn, routines, packages | done | record → analyze (27 steps from the sim's brake bleed) → edit → compile → upload; Functions by system (ECU…OTHER) with flags up front, run/prompt/abort, 0x27 explanation; `.cadj` sign/verify/import/export/share; catalog browse + install |
+> | 2.8 MITM rules | done | presets (pass, read-only scanner, OBD-II only, isolate tool), custom rules, live hit counters (read-only preset verified blocking the sim tool's clear-codes) |
+> | 2.9 OTA UI | done (sim); real push/pull not yet run from the app | releases from GitHub, push from the app (pipelined) or device pull, progress |
+> | 2.10 platform rollout | partial | **web**: all screens, 5 contract tests in CI against the sim. **Real board over Wi-Fi from the app**: pair, stream 1.26k frames/s / 0 drops, VIN, DTCs. **macOS**: builds and signs, but XProtect on the dev Mac blocks any Exact-built app (also a plain Exact starter app) — not app-specific. **iOS**: builds; on-device run waits for a development profile. **Android**: Kotlin BLE module written, not built. **Linux/Windows**: btleplug BLE library + std-only shim written, not attached (Exact admits only prebuilt libraries in shims) — Wi-Fi/USB work |
+>
+> Found and fixed on the way: the firmware's WebSocket transport never answered on ESP-IDF 5.5 (the handshake callback is not delivered, so no link was attached; `wifi.c` now attaches on the first frame). Phase 1 had not exercised WS on hardware.
+
 > ## Status — 2026-12-07: Phase 1 (firmware) implemented
 >
 > | Milestone | State | Evidence |
