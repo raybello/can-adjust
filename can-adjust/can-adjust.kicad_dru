@@ -1,0 +1,6 @@
+(version 2)
+
+(rule "fine_pitch_pads_same_footprint"
+	(condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent")
+	(constraint clearance (min 0.15mm))
+)
