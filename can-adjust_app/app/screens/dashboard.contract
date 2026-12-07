@@ -1,0 +1,124 @@
+// Home: connection, mode, per-bus cards and the person's own widgets.
+use Live, Reply, Opt, replyText, replyFailed, transportLabel, linkReady from "../shapes.contract"
+use Card, Chip, Heading, Empty, Dim, Mono, Panel from "../parts.contract"
+
+shape Widget
+  id: string
+  kind: string
+  title: string
+  value: string
+  unit: string
+  key: string
+  live: bool
+
+component DashboardScreen
+  props
+    live: Live
+    tick: number
+    connect: action
+  state kind = "gauge"
+  state key = ""
+  state title = ""
+  resource widgets = widgets(floor(tick / 3)) as shape Widget[] else empty() transient
+  resource options = signalOptions(floor(tick / 20)) as shape Opt[] else empty() transient
+  mutation added as shape Reply refreshes widgets
+  mutation removed as shape Reply refreshes widgets
+  mutation moded as shape Reply
+
+  action setMode(m: string)
+    send moded = setDeviceMode(m)
+  action pickKind(k: string)
+    kind = k
+  action pickKey(k: string)
+    key = k
+  action editTitle(v: string)
+    title = v
+  action add
+    send added = addWidget(kind, key, title)
+    title = ""
+  action remove(id: string)
+    send removed = removeWidget(id)
+
+  view
+    scroll flex=1 min-height=0 testId="screen-dash"
+      column gap=12 padding=16
+        row gap=12 align-items="flex-end" flex-wrap="wrap"
+          Heading(title="Dashboard", detail=(linkReady(live) ? `${live.deviceId} over ${transportLabel(live.transport)}${live.vin != "" ? ` · ${live.vin}` : ""}` : "No device connected"))
+          row flex=1
+          if linkReady(live)
+            row role="radiogroup" aria-label="Device mode" testId="mode-switch"
+              for m in ["idle", "pass", "scanner"] key=m
+                button role="radio" aria-checked=(live.mode == m) press=setMode(m) testId=`mode-${m}`
+                  text (m == "idle" ? "Idle" : m == "pass" ? "Pass-through" : "Scanner")
+        if replyFailed(moded)
+          text replyText(moded) color="tint.bad"
+        if not linkReady(live)
+          Empty(title="Connect a device", message="Pair with a can-adjust device over Bluetooth, Wi-Fi or USB, or start the simulator on this computer.")
+            button press=connect buttonStyle="filled" testId="dash-connect"
+              text "Connect"
+        else
+          row gap=12 flex-wrap="wrap"
+            for b in live.buses key=b.bus
+              column class=Panel flex="1 1 260px" min-width=0 testId=`bus-${b.bus}`
+                row gap=6 align-items="center"
+                  text b.name font-weight=600 flex=1
+                  Chip(label=b.bitrate, tone="")
+                  if b.fd
+                    Chip(label="FD", tone="info")
+                  Chip(label=b.state, tone=(b.state == "error-active" ? "ok" : "bad"))
+                row gap=16 align-items="baseline"
+                  text `${b.load.toFixed(1)}%` font-size=26 font-weight=600 class=Mono font-variant-numeric="tabular-nums"
+                  text "bus load" class=Dim
+                row gap=12 class=Dim
+                  text `RX ${b.rxFps}/s`
+                  text `TX ${b.txFps}/s`
+                  text `errors ${b.errors}`
+                  text `blocked ${b.blocked}`
+            column class=Panel flex="1 1 220px" min-width=0
+              text "Bridge" font-weight=600
+              row gap=16 align-items="baseline"
+                text `${live.latencyUs} µs` font-size=26 font-weight=600 class=Mono
+                text "p99 latency" class=Dim
+              row gap=12 class=Dim
+                text `${live.fps} frames/s to this app`
+                text `${live.ids} IDs`
+                if live.toolActive
+                  Chip(label="scan tool active", tone="warn")
+          row gap=8 align-items="center"
+            text "Widgets" font-weight=600 font-size=15 flex=1
+            button commandfor="add-widget" command="show-modal" testId="widget-add-open"
+              image "symbol:add"
+              text "Add widget"
+          if widgets.length == 0
+            text "No widgets yet. Add a gauge, number, sparkline or bar for any OBD PID or decoded signal. PIDs fill in while the Scanner polls them." class=Dim
+          row gap=12 flex-wrap="wrap"
+            for w in widgets key=w.id
+              column class=Panel flex="1 1 220px" min-width=0 max-width="24rem" testId=`widget-${w.id}`
+                row gap=6 align-items="center"
+                  text w.title font-weight=600 flex=1 min-width=0 overflow="hidden" text-overflow="ellipsis" white-space="nowrap"
+                  button press=remove(w.id) aria-label=`Remove ${w.title}` testId=`widget-remove-${w.id}`
+                    image "symbol:close"
+                row gap=4 align-items="baseline"
+                  text w.value font-size=(w.kind == "number" ? 40 : 22) font-weight=600 class=Mono testId=`widget-value-${w.id}`
+                  text w.unit class=Dim
+                if w.kind != "number"
+                  canvas surface=widget(w.id, w.kind) height=(w.kind == "gauge" ? 90 : 60) width="100%"
+                if not w.live
+                  text "waiting for data" class=Dim
+      dialog id="add-widget" aria-label="Add widget" testId="widget-sheet"
+        column gap=10 padding=16 min-width="20rem"
+          text "Add widget" font-weight=600 font-size=15 role="heading"
+          select value=key change=pickKey aria-label="Signal" testId="widget-signal"
+            option "Choose a signal" value=""
+            for o in options key=o.value
+              option o.label value=o.value
+          row role="radiogroup" aria-label="Widget type"
+            for k in ["gauge", "number", "spark", "bar"] key=k
+              button role="radio" aria-checked=(kind == k) press=pickKind(k) testId=`widget-kind-${k}`
+                text (k == "gauge" ? "Gauge" : k == "number" ? "Number" : k == "spark" ? "Sparkline" : "Bar")
+          input value=title input=editTitle placeholder="Title (optional)" aria-label="Widget title" testId="widget-title"
+          row gap=8 justify-content="flex-end"
+            button commandfor="add-widget" command="close"
+              text "Cancel"
+            button press=add disabled=(key == "") buttonStyle="filled" commandfor="add-widget" command="close" testId="widget-add"
+              text "Add"

@@ -1,0 +1,200 @@
+// Live → Heat map: every CAN ID per bus. Brightness is recency, hue is rate,
+// changed bytes pulse along each cell's bottom edge. Tap a cell for its detail.
+use Live, Reply, Kv, replyText, replyFailed, linkReady from "../shapes.contract"
+use Card, Chip, Heading, Empty, KvList, Dim, Mono, Panel from "../parts.contract"
+
+shape HeatInfo
+  count: number
+  height: number
+
+shape HistoryRow
+  id: string
+  time: string
+  data: string
+
+shape SigValue
+  key: string
+  name: string
+  value: string
+  graphed: bool
+
+shape IdDetail
+  found: bool
+  key: string
+  title: string
+  ext: bool
+  fd: bool
+  bus: string
+  tx: bool
+  blocked: number
+  bytes: number
+  stats: Kv[]
+  history: HistoryRow[]
+  signals: SigValue[]
+
+component LiveScreen
+  props
+    live: Live
+    tick: number
+  state bus = -1
+  state sort = "id"
+  state search = ""
+  state selected = ""
+  state sigName = ""
+  state sigStart = "0"
+  state sigLen = "8"
+  state sigLe = true
+  state sigSigned = false
+  state sigFactor = "1"
+  state sigOffset = "0"
+  state sigUnit = ""
+  resource info = heatInfo(bus, sort, search, floor(tick / 5)) as shape HeatInfo else empty() transient
+  resource detail = idDetail(selected, floor(tick / 3)) when selected != "" as shape IdDetail else empty() transient
+  mutation picked as shape string then afterPick
+  mutation acted as shape Reply refreshes detail
+
+  action pickBus(b: number)
+    bus = b
+  action pickSort(s: string)
+    sort = s
+  action editSearch(v: string)
+    search = v
+  action tapHeat(e: PointerEvent)
+    send picked = pickId(e.offsetX, e.offsetY)
+  action afterPick
+    match picked
+      case some(k)
+        if k != ""
+          selected = k
+      case none
+  action close
+    selected = ""
+  action graphByte(i: number)
+    send acted = graphByte(selected, i)
+  action block
+    send acted = blockId(selected)
+  action editName(v: string)
+    sigName = v
+  action editStart(v: string)
+    sigStart = v
+  action editLen(v: string)
+    sigLen = v
+  action setLe(b: bool)
+    sigLe = b
+  action setSigned(b: bool)
+    sigSigned = b
+  action editFactor(v: string)
+    sigFactor = v
+  action editOffset(v: string)
+    sigOffset = v
+  action editUnit(v: string)
+    sigUnit = v
+  action define
+    send acted = defineSignal(selected, sigName, (match parseNumber(sigStart) { case some(n) => n, case none => 0 }), (match parseNumber(sigLen) { case some(n) => n, case none => 8 }), sigLe, sigSigned, (match parseNumber(sigFactor) { case some(n) => n, case none => 1 }), (match parseNumber(sigOffset) { case some(n) => n, case none => 0 }), sigUnit)
+
+  view
+    row flex=1 min-height=0 testId="screen-live"
+      column flex=1 min-width=0 min-height=0
+        row gap=8 align-items="center" padding="8px 12px" border-bottom="1px solid line" flex-wrap="wrap"
+          text "Heat map" font-weight=600 font-size=15
+          row role="radiogroup" aria-label="Bus"
+            for b in [-1, 0, 1] key=b
+              button role="radio" aria-checked=(bus == b) press=pickBus(b) testId=`heat-bus-${b}`
+                text (b == -1 ? "Both" : b == 0 ? "Vehicle" : "Tool")
+          row role="radiogroup" aria-label="Sort"
+            for s in ["id", "rate", "recent"] key=s
+              button role="radio" aria-checked=(sort == s) press=pickSort(s) testId=`heat-sort-${s}`
+                text (s == "id" ? "ID" : s == "rate" ? "Rate" : "Last seen")
+          input type="search" value=search input=editSearch placeholder="Find ID" aria-label="Find ID" testId="heat-search" width=120
+          text `${info.count} IDs` class=Dim testId="heat-count"
+        if not linkReady(live) and info.count == 0
+          Empty(title="No live data", message="Connect a device and turn on streaming to see every CAN ID on both buses.")
+        else
+          scroll flex=1 min-height=0
+            canvas surface=heat(bus, sort, search, selected) height=info.height width="100%" pointerdown=tapHeat testId="heat" aria-label="CAN ID heat map"
+        row gap=12 padding="4px 12px" class=Dim border-top="1px solid line"
+          text "Brightness: recency"
+          text "Hue: rate (blue slow → red fast)"
+          text "Ticks: changed bytes"
+      if selected != ""
+        column class=Detail testId="id-detail"
+          row gap=6 align-items="center"
+            text `ID ${detail.title}` font-size=16 font-weight=600 class=Mono testId="detail-id"
+            row flex=1
+            button press=close aria-label="Close detail" testId="detail-close"
+              image "symbol:close"
+          if not detail.found
+            text "Waiting for this ID…" class=Dim
+          else
+            row gap=4 flex-wrap="wrap"
+              Chip(label=detail.bus, tone="")
+              Chip(label=(detail.ext ? "29-bit" : "11-bit"), tone="")
+              if detail.fd
+                Chip(label="FD", tone="info")
+              if detail.tx
+                Chip(label="sent by device", tone="info")
+              if detail.blocked > 0
+                Chip(label=`blocked ${detail.blocked}`, tone="bad")
+            KvList(rows=detail.stats)
+            text "Bit flips (bright = flips often)" font-weight=600 font-size=12
+            canvas surface=bits(selected) height=(detail.bytes > 0 ? min(8, detail.bytes) * 22 : 22) width="100%" testId="bits"
+            row gap=4 flex-wrap="wrap"
+              for i in range(min(8, detail.bytes)) key=i
+                button press=graphByte(i) testId=`graph-byte-${i}` font-size=11
+                  text `Graph [${i}]`
+            text "Payload history" font-weight=600 font-size=12
+            column testId="history"
+              for h in detail.history key=h.id
+                row gap=8 class=Mono
+                  text h.data color="text.mono" flex=1
+                  text h.time color="text.dim"
+            text "Decoded signals" font-weight=600 font-size=12
+            if detail.signals.length == 0
+              text "None defined. Define one below or import a DBC on the Graphs screen." class=Dim
+            for s in detail.signals key=s.key
+              row gap=8 class=Mono
+                text s.name flex=1
+                text s.value color="text.mono"
+            row gap=8 flex-wrap="wrap"
+              button commandfor="define-signal" command="show-modal" testId="define-open"
+                text "Define signal"
+              button press=block destructive=true testId="block-id"
+                text "Block rule"
+            if replyText(acted) != ""
+              text replyText(acted) color=(replyFailed(acted) ? "tint.bad" : "tint.ok") font-size=12 testId="detail-reply"
+      dialog id="define-signal" aria-label="Define signal" testId="define-sheet"
+        column gap=8 padding=16 min-width="20rem"
+          text `Define a signal on ${detail.title}` font-weight=600 role="heading"
+          input value=sigName input=editName placeholder="Name, e.g. Wheel speed FL" aria-label="Signal name" testId="sig-name"
+          row gap=8
+            input value=sigStart input=editStart inputmode="numeric" aria-label="Start bit" placeholder="Start bit" testId="sig-start" flex=1 min-width=0
+            input value=sigLen input=editLen inputmode="numeric" aria-label="Length in bits" placeholder="Length" testId="sig-len" flex=1 min-width=0
+          row gap=12 align-items="center"
+            input type="checkbox" switch checked=sigLe change=setLe aria-label="Little-endian (Intel)"
+            text "Little-endian (Intel)"
+            input type="checkbox" switch checked=sigSigned change=setSigned aria-label="Signed"
+            text "Signed"
+          row gap=8
+            input value=sigFactor input=editFactor inputmode="decimal" aria-label="Factor" placeholder="Factor" flex=1 min-width=0
+            input value=sigOffset input=editOffset inputmode="decimal" aria-label="Offset" placeholder="Offset" flex=1 min-width=0
+            input value=sigUnit input=editUnit aria-label="Unit" placeholder="Unit" flex=1 min-width=0
+          text "value = raw × factor + offset. Start bit is the LSB (Intel) or MSB (Motorola), DBC numbering." class=Dim
+          row gap=8 justify-content="flex-end"
+            button commandfor="define-signal" command="close"
+              text "Cancel"
+            button press=define buttonStyle="filled" commandfor="define-signal" command="close" disabled=(sigName.trim() == "") testId="sig-save"
+              text "Define and graph"
+
+style Detail
+  display="flex"
+  flex-direction="column"
+  gap=8
+  width=340
+  padding=12
+  overflow-y="auto"
+  background-color="surface.panel"
+  border-left="1px solid line"
+  @media (max-width: 700px)
+    position="absolute"
+    inset=0
+    width="auto"

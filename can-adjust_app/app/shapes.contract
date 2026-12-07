@@ -1,0 +1,106 @@
+// Shapes shared by the shell and the screens. app.ts answers them.
+
+shape BusCard
+  bus: number
+  name: string
+  bitrate: string
+  fd: bool
+  load: number
+  state: string
+  rxFps: number
+  txFps: number
+  errors: number
+  blocked: number
+  up: bool
+  active: bool
+
+shape RoutineState
+  active: bool
+  state: string
+  step: number
+  progress: number
+  text: string
+  choices: string[]
+  result: string
+  ok: bool
+
+shape OtaState
+  active: bool
+  state: string
+  progress: number
+  msg: string
+
+shape Live
+  seq: number
+  attempt: number
+  link: string
+  transport: string
+  target: string
+  error: string
+  deviceId: string
+  fw: string
+  variant: string
+  sim: bool
+  paired: bool
+  pairingOpen: bool
+  profile: string
+  mode: string
+  fps: number
+  frames: number
+  dropped: number
+  ids: number
+  latencyUs: number
+  uptime: number
+  heapKb: number
+  toolActive: bool
+  vin: string
+  wifi: string
+  buses: BusCard[]
+  routine: RoutineState
+  ota: OtaState
+  streaming: bool
+  logs: number
+  logging: bool
+  logFrames: number
+
+shape Feed
+  status: string
+  error: string
+
+shape Reply
+  ok: bool
+  error: string
+  text: string
+
+shape LogRow
+  id: string
+  time: string
+  level: string
+  tag: string
+  msg: string
+
+shape Kv
+  k: string
+  v: string
+
+shape Opt
+  value: string
+  label: string
+
+fn linkReady(l: Live): bool = l.link == "ready"
+fn modeLabel(m: string): string = match m {
+  case "idle" => "Idle",
+  case "pass" => "Pass-through",
+  case "learn" => "Learn",
+  case "scanner" => "Scanner",
+  case "routine" => "Routine",
+  else => "—"
+}
+fn transportLabel(t: string): string = match t {
+  case "ble" => "Bluetooth",
+  case "ws" => "Wi-Fi",
+  case "serial" => "USB",
+  else => "Not connected"
+}
+fn replyText(r: option<Reply>): string = match r { case some(x) => (x.ok ? x.text : x.error), case none => "" }
+fn replyFailed(r: option<Reply>): bool = match r { case some(x) => not x.ok, case none => false }

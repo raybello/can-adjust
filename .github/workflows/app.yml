@@ -18,8 +18,57 @@ jobs:
         working-directory: can-adjust_fw
         run: cmake -S host -B build-host -G Ninja -DCA_SANITIZE=OFF && cmake --build build-host --target can-adjust-sim
       - working-directory: can-adjust_app
-        run: bun install --frozen-lockfile
+        # core only: the app's @exact/* packages come from an Exact checkout (the exact job)
+        run: bun install --frozen-lockfile --filter @canadjust/core
       - working-directory: can-adjust_app/packages/core
         run: bun run typecheck
       - working-directory: can-adjust_app/packages/core
         run: bun test --timeout 180000
+
+  exact:
+    # The Exact app (can-adjust_app/app) against the pinned Exact checkout
+    # (can-adjust_app/app/EXACT_COMMIT): Contract build + TypeScript check,
+    # then the contract tests on the web host against can-adjust-sim.
+    name: "Exact app: contract build + web tests vs can-adjust-sim"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      EXACT: ${{ github.workspace }}/../exact
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.4.2 }
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - name: Exact checkout (pinned)
+        run: |
+          git clone --filter=blob:none https://github.com/expo/exact.git "$EXACT"
+          git -C "$EXACT" checkout "$(cat can-adjust_app/app/EXACT_COMMIT)"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/exact
+            ~/.cargo/registry
+            ../exact/target
+          key: exact-web-${{ hashFiles('can-adjust_app/app/EXACT_COMMIT') }}
+      - name: Exact setup (web)
+        working-directory: can-adjust_app/app
+        run: |
+          bun "$EXACT/scripts/exact.mjs" setup --platform web
+          bun exact.mjs --help > /dev/null
+      - working-directory: can-adjust_app
+        run: bun install
+      - name: build the simulator
+        working-directory: can-adjust_fw
+        run: cmake -S host -B build-host -G Ninja -DCA_SANITIZE=OFF && cmake --build build-host --target can-adjust-sim
+      - name: contract build + type check
+        working-directory: can-adjust_app/app
+        run: |
+          out=$(bun exact.mjs contract build app.contract --json --errors-only)
+          echo "$out"
+          test "$out" = "[]"
+      - name: contract tests (web) against the simulator
+        working-directory: can-adjust_app/app
+        run: |
+          tools/sim.sh drive_cycle > sim.log 2>&1 &
+          sleep 1
+          bun exact.mjs test web

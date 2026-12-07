@@ -1,0 +1,94 @@
+// can-adjust app tests. The first test needs no device; the rest run against
+// the host simulator at ws://127.0.0.1:8730/v1 (tools/sim.sh, which keeps its
+// pairing window open because every test starts with empty storage).
+
+test "every section opens without a device"
+  size 1400x900
+  expect tree has "rail"
+  expect tree has "screen-dash"
+  expect tree has "dash-connect"
+  tap "nav-live"
+  expect tree has "screen-live"
+  tap "nav-trace"
+  expect tree has "screen-trace"
+  tap "nav-graphs"
+  expect tree has "screen-graphs"
+  tap "nav-logs"
+  expect tree has "screen-logs"
+  tap "nav-scanner"
+  expect tree has "screen-scanner"
+  tap "nav-functions"
+  expect tree has "screen-functions"
+  tap "nav-learn"
+  expect tree has "screen-learn"
+  tap "nav-rules"
+  expect tree has "screen-rules"
+  tap "nav-device"
+  expect tree has "screen-device"
+  tap "device-select"
+  expect tree has "screen-connect"
+  expect text "status-pill" == "Status: offline"
+
+test "a phone gets tabs instead of the rail"
+  size 390x844
+  expect tree has "phone-tabs"
+  tap "tab-scanner"
+  expect tree has "screen-scanner"
+
+test "pair with the simulator and stream"
+  size 1400x900
+  tap "device-select"
+  tap "connect-sim"
+  clock +1500 real
+  expect state live.link == "unpaired"
+  tap "pair"
+  clock +2500 real
+  expect state live.link == "ready"
+  expect state live.sim == true
+  expect state live.streaming == true
+  clock +1500 real
+  expect state live.fps >= 500
+  expect state live.ids >= 20
+  tap "nav-dash"
+  expect tree has "bus-0"
+  tap "nav-live"
+  clock +500 real
+  tap "heat" at 30 30
+  clock +800 real
+  expect tree has "id-detail"
+  tap "nav-trace"
+  clock +500 real
+  expect tree has "trace-list"
+
+test "scanner reads the VIN and the stored codes"
+  size 1400x1000
+  tap "device-select"
+  tap "connect-sim"
+  clock +1500 real
+  tap "pair"
+  clock +2500 real
+  tap "nav-scanner"
+  tap "read-vin"
+  clock +2000 real
+  expect text "vin" == "1HGCM82633ASIM001"
+  tap "ecu-obd"
+  clock +2000 real
+  expect tree has "dtc-P0301"
+  expect tree has "dtc-P0420"
+
+test "the read-only preset installs its rules"
+  size 1400x1000
+  tap "device-select"
+  tap "connect-sim"
+  clock +1500 real
+  tap "pair"
+  clock +2500 real
+  tap "nav-rules"
+  clock +1000 real
+  tap "preset-apply-read-only"
+  clock +2000 real
+  expect text "rules-reply" == "\"Read-only scanner\" is active."
+  expect tree has "rule-22"
+  tap "preset-apply-pass-all"
+  clock +1500 real
+  expect tree missing "rule-1"

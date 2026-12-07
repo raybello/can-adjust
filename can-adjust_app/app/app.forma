@@ -1,0 +1,19 @@
+forma canadjust
+
+theme
+  AccentColor = light-dark(#0969da, #2f81f7)
+  surface.app = light-dark(#f6f8fa, #0b0e13)
+  surface.panel = light-dark(#ffffff, #12161c)
+  surface.raised = light-dark(#f0f2f5, #1a1f27)
+  surface.rail = light-dark(#eaeef2, #0f1318)
+  surface.chip = light-dark(#eaeef2, #222831)
+  surface.log = light-dark(#f6f8fa, #07090c)
+  line = light-dark(#d0d7de, #2a313b)
+  text.main = light-dark(#1f2328, #e6edf3)
+  text.dim = light-dark(#57606a, #8b949e)  pair=surface.panel
+  text.mono = light-dark(#0550ae, #79c0ff)  pair=surface.panel
+  tint.ok = light-dark(#1a7f37, #3fb950)
+  tint.warn = light-dark(#9a6700, #d29922)
+  tint.bad = light-dark(#cf222e, #f85149)
+  tint.info = light-dark(#0969da, #58a6ff)
+  tint.violet = light-dark(#8250df, #a371f7)

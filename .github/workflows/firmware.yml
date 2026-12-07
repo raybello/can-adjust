@@ -49,7 +49,7 @@ jobs:
       - run: ./tools/gen_proto.sh
       - run: tools/.venv/bin/python -m grpc_tools.protoc -I proto --python_out=tools/canadjust proto/canadjust.proto
       - run: python3 tools/gen_pubkey_c.py keys/ota_public.pem components/ca_core/src/ota_pubkey.c
-      - run: cd ../can-adjust_app && bun install --frozen-lockfile && bun run gen
+      - run: cd ../can-adjust_app && bun install --frozen-lockfile --filter @canadjust/core && bun run gen
       - run: git diff --exit-code
 
   esp-idf:

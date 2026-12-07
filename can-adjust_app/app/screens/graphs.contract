@@ -1,0 +1,103 @@
+// Graphs: several signals on one time axis; follow live or pause and move a cursor.
+use Live, Reply, Opt, replyText, replyFailed from "../shapes.contract"
+use Heading, Chip, Dim, Mono, Panel from "../parts.contract"
+
+shape GraphSeries
+  key: string
+  label: string
+  color: number
+  value: string
+
+fn seriesColor(i: number): string = match ["#2f81f7", "#3fb950", "#d29922", "#f85149", "#a371f7", "#39c5cf", "#db61a2", "#e3b341"].at(i % 8) { case some(c) => c, case none => "#2f81f7" }
+
+component GraphsScreen
+  props
+    live: Live
+    tick: number
+  state windowS = 30
+  state paused = false
+  state adding = ""
+  state dbcBus = -1
+  resource series = graphSeries(floor(tick / 5)) as shape GraphSeries[] else empty() transient
+  resource options = signalOptions(floor(tick / 20)) as shape Opt[] else empty() transient
+  resource readout = plotReadout(tick) as shape string else empty() transient
+  mutation changed as shape Reply refreshes series
+  mutation cursor as shape Reply
+  mutation imported as shape Reply refreshes options
+
+  action pickWindow(s: number)
+    windowS = s
+  action togglePause
+    paused = not paused
+  action pickAdd(k: string)
+    adding = k
+  action add
+    if adding != ""
+      send changed = setGraphKeys(series.map(s => s.key).concat([adding]))
+      adding = ""
+  action remove(k: string)
+    send changed = setGraphKeys(series.map(s => s.key).filter(x => x != k))
+  action move(e: PointerEvent)
+    send cursor = plotCursor(e.offsetX)
+  action leave(hovered: bool)
+    if not hovered
+      send cursor = plotCursor(-1)
+  action pickBus(b: number)
+    dbcBus = b
+  action pickDbc(files: Picked[])
+    match first(files)
+      case some(f)
+        send imported = importDbcFile(f.path, dbcBus)
+      case none
+  action chooseDbc
+    showPicker("dbc")
+
+  view
+    column flex=1 min-height=0 gap=8 padding=12 testId="screen-graphs"
+      row gap=8 align-items="center" flex-wrap="wrap"
+        text "Graphs" font-weight=600 font-size=15
+        row role="radiogroup" aria-label="Time window"
+          for s in [10, 30, 60, 300] key=s
+            button role="radio" aria-checked=(windowS == s) press=pickWindow(s) testId=`graph-window-${s}`
+              text (s < 60 ? `${s} s` : `${s / 60} min`)
+        button press=togglePause testId="graph-pause"
+          image (paused ? "symbol:play" : "symbol:pause")
+          text (paused ? "Follow live" : "Pause")
+        row flex=1
+        select value=adding change=pickAdd aria-label="Add a signal" testId="graph-add-signal" max-width="18rem"
+          option "Add a signal…" value=""
+          for o in options key=o.value
+            option o.label value=o.value
+        button press=add disabled=(adding == "") testId="graph-add"
+          text "Add"
+      row gap=6 flex-wrap="wrap"
+        for s in series key=s.key
+          row class=SeriesChip testId=`series-${s.key}`
+            view width=10 height=10 border-radius=5 background-color=seriesColor(s.color)
+            text s.label font-size=12
+            text s.value class=Mono color="text.mono"
+            button press=remove(s.key) aria-label=`Remove ${s.label}`
+              image "symbol:close"
+      canvas surface=plot(series.map(s => s.key), windowS, paused) flex=1 min-height=220 width="100%" pointermove=move hover=leave testId="plot" aria-label="Signal plot"
+      text (readout == "" ? "Move over the plot for a cursor readout." : readout) class=Mono color="text.dim" testId="plot-readout"
+      row class=Panel flex-direction="row" align-items="center" gap=8 flex-wrap="wrap"
+        text "DBC import" font-weight=600
+        text "Signals from a .dbc file decode live frames; graph them or put them on the dashboard." class=Dim flex="1 1 16rem"
+        row role="radiogroup" aria-label="Bus for imported signals"
+          for b in [-1, 0, 1] key=b
+            button role="radio" aria-checked=(dbcBus == b) press=pickBus(b)
+              text (b == -1 ? "Either bus" : b == 0 ? "Vehicle" : "Tool")
+        input type="file" id="dbc" change=pickDbc display="none" aria-label="DBC file"
+        button press=chooseDbc testId="dbc-import"
+          text "Import .dbc…"
+        if replyText(imported) != ""
+          text replyText(imported) color=(replyFailed(imported) ? "tint.bad" : "tint.ok") font-size=12
+
+style SeriesChip
+  display="flex"
+  align-items="center"
+  gap=6
+  padding="2px 4px 2px 8px"
+  border="1px solid line"
+  border-radius=6
+  background-color="surface.panel"

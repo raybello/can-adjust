@@ -1,0 +1,241 @@
+// Onboarding and pairing: find a device (Bluetooth, the local network, USB or
+// an address), pair it (hold BOOT for 3 s), choose its connectivity profile and
+// optionally give it a Wi-Fi network. Pairing is always possible over any link;
+// the device decides whether its pairing window is open.
+use Live, Reply, replyText, replyFailed, transportLabel from "../shapes.contract"
+use Card, Chip, Heading, Empty, Dim, Mono, Panel from "../parts.contract"
+use browseServices, LocalServices, localNetworkStatus, LocalNetworkStatus from "@exact/local-network"
+use serialStatus, SerialStatus, attachedPorts, getPorts, requestPort, SerialPortRecord, open as openSerial, SerialOpened from "@exact/serial"
+
+shape BleDevice
+  id: string
+  name: string
+  rssi: number
+
+shape BleScan
+  adapter: string
+  devices: BleDevice[]
+
+shape Known
+  deviceId: string
+  name: string
+  transport: string
+  target: string
+  when: string
+
+shape WifiNet
+  ssid: string
+  rssi: number
+  secure: bool
+  priority: number
+
+component ConnectScreen
+  props
+    live: Live
+    tick: number
+  state scanning = false
+  state url = "ws://127.0.0.1:8730/v1"
+  state profile = "connected"
+  state ssid = ""
+  state psk = ""
+  state port = ""
+  resource ble = bleScan(scanning, tick) when scanning as shape BleScan else empty() transient
+  resource known = knownDevices(live.attempt, live.link) as shape Known[] else empty()
+  resource lan = localNetworkStatus() as shape LocalNetworkStatus else empty()
+  resource found = browseServices(type="_canadjust._tcp") when lan.available as shape LocalServices else empty()
+  resource serial = serialStatus() as shape SerialStatus else empty()
+  resource ports = serialPorts(serial.attachedList, serial.available) as shape SerialPortRecord[] else empty()
+  resource nets = wifiNetworks(live.link, live.deviceId) when live.link == "ready" and live.profile == "Connected" as shape WifiNet[] else empty()
+  mutation connected as shape Reply
+  mutation paired as shape Reply
+  mutation forgotten as shape Reply refreshes known
+  mutation scannedWifi as shape WifiNet[]
+  mutation wifiAdded as shape Reply refreshes nets
+  mutation wifiForgot as shape Reply refreshes nets
+  mutation chosenPort as shape SerialPortRecord
+  mutation serialOpened as shape SerialOpened then attachSerial
+  derive wifiScan = match scannedWifi { case some(w) => w, case none => [] }
+  derive serialError = match failure(serialOpened) { case some(f) => f.message, case none => "" }
+
+  action toggleScan
+    scanning = not scanning
+  action editUrl(v: string)
+    url = v
+  action connectUrl
+    send connected = connectTo("ws", url.trim(), url.trim())
+  action connectSim
+    url = "ws://127.0.0.1:8730/v1"
+    send connected = connectTo("ws", "ws://127.0.0.1:8730/v1", "Simulator")
+  action connectBle(id: string, name: string)
+    scanning = false
+    send connected = connectTo("ble", id, name)
+  action connectLan(name: string)
+    send connected = connectLanService(name)
+  action reconnect(transport: string, target: string, name: string)
+    send connected = connectTo(transport, target, name)
+  action forget(id: string)
+    send forgotten = forgetDevice(id)
+  action disconnect
+    send connected = disconnectNow()
+  action pickProfile(p: string)
+    profile = p
+  action pair
+    send paired = pairDevice(profile)
+  action scanWifi
+    send scannedWifi = scanWifiNets()
+  action pickSsid(s: string)
+    ssid = s
+  action editSsid(v: string)
+    ssid = v
+  action editPsk(v: string)
+    psk = v
+  action addWifi
+    if ssid.trim() != ""
+      send wifiAdded = addWifiNet(ssid.trim(), psk, 0)
+      psk = ""
+  action forgetWifi(s: string)
+    send wifiForgot = forgetWifiNet(s)
+  action pickPort(id: string)
+    port = id
+  action choosePort
+    send chosenPort = requestPort()
+  action afterChoose
+    port = port
+  action openPort
+    send serialOpened = openSerial(port=(port != "" ? port : match chosenPort { case some(p) => p.id, case none => "" }), baudRate=115200)
+  action attachSerial
+    match serialOpened
+      case some(o)
+        send connected = connectTo("serial", o.connection, o.port.name)
+      case none
+
+  view
+    scroll flex=1 min-height=0 testId="screen-connect"
+      column gap=12 padding=16 max-width=980
+        Heading(title="Connect", detail="Pair with a can-adjust device over Bluetooth, Wi-Fi or USB. The same encrypted protocol runs on all three.")
+        if replyText(connected) != ""
+          text replyText(connected) color=(replyFailed(connected) ? "tint.bad" : "tint.ok") testId="connect-reply"
+
+        // ------------------------------------------------ current link
+        if live.link != "idle" and live.link != ""
+          Card(title="This device")
+            row gap=8 align-items="center" flex-wrap="wrap"
+              text (live.deviceId == "" ? live.target : live.deviceId) class=Mono font-size=14 testId="cur-device"
+              Chip(label=transportLabel(live.transport), tone="info")
+              Chip(label=live.link, tone=(live.link == "ready" ? "ok" : live.link == "closed" ? "bad" : "warn"))
+              if live.sim
+                Chip(label="Simulator", tone="info")
+              row flex=1
+              button press=disconnect testId="disconnect"
+                text "Disconnect"
+            if live.error != ""
+              text live.error color="tint.bad" font-size=12 testId="link-error"
+
+        // ------------------------------------------------ pairing
+        if live.link == "unpaired"
+          Card(title="Pair this device")
+            text `This app has no key for ${live.deviceId}. Hold the BOOT button on the device for 3 seconds to open its pairing window (or use a phone that is already paired: Device → Pairing), then press Pair.` class=Dim
+            row gap=8 align-items="center"
+              Chip(label=(live.pairingOpen ? "Pairing window open" : "Pairing window closed"), tone=(live.pairingOpen ? "ok" : "warn"))
+            text "Connectivity profile" font-weight=600 font-size=12
+            row role="radiogroup" aria-label="Connectivity profile"
+              button role="radio" aria-checked=(profile == "connected") press=pickProfile("connected") testId="profile-connected" flex=1
+                text "Connected (Wi-Fi + OTA)"
+              button role="radio" aria-checked=(profile == "bt-only") press=pickProfile("bt-only") testId="profile-bt" flex=1
+                text "Bluetooth only"
+            text (profile == "connected" ? "The device may join your Wi-Fi network and download firmware updates itself. Bluetooth stays available." : "The Wi-Fi radio never starts. Firmware updates are pushed from this app over Bluetooth.") class=Dim
+            row gap=8
+              button press=pair buttonStyle="filled" disabled=pending(paired) testId="pair"
+                text (pending(paired) ? "Pairing…" : "Pair")
+            if replyText(paired) != ""
+              text replyText(paired) color=(replyFailed(paired) ? "tint.bad" : "tint.ok") testId="pair-reply"
+
+        // ------------------------------------------------ Wi-Fi setup for a connected device
+        if live.link == "ready" and live.profile == "Connected"
+          Card(title="Wi-Fi networks on the device")
+            text "The device joins the highest-priority network in range. The password travels inside the encrypted session and is stored encrypted on the device; it is never shown again." class=Dim
+            for n in nets key=n.ssid
+              row gap=8 align-items="center" padding="4px 0" border-bottom="1px solid line"
+                text n.ssid flex=1 testId=`wifi-${n.ssid}`
+                text `priority ${n.priority}` class=Dim
+                button press=forgetWifi(n.ssid) aria-label=`Forget ${n.ssid}` destructive=true
+                  text "Forget"
+            if nets.length == 0
+              text "No networks configured." class=Dim
+            row gap=8 align-items="center" flex-wrap="wrap"
+              button press=scanWifi disabled=pending(scannedWifi) testId="wifi-scan"
+                text (pending(scannedWifi) ? "Scanning…" : "Scan from the device")
+              for w in wifiScan key=w.ssid
+                button press=pickSsid(w.ssid) class=Mono
+                  text `${w.ssid} ${w.rssi} dBm${w.secure ? " 🔒" : ""}`
+            row gap=8 flex-wrap="wrap"
+              input value=ssid input=editSsid placeholder="Network name (SSID)" aria-label="SSID" testId="wifi-ssid" flex="1 1 12rem" min-width=0
+              input type="password" value=psk input=editPsk placeholder="Password" aria-label="Wi-Fi password" testId="wifi-psk" flex="1 1 12rem" min-width=0 autocomplete="off"
+              button press=addWifi disabled=(ssid.trim() == "") testId="wifi-add"
+                text "Add network"
+            if replyText(wifiAdded) != ""
+              text replyText(wifiAdded) color=(replyFailed(wifiAdded) ? "tint.bad" : "tint.ok")
+
+        // ------------------------------------------------ discovery
+        row flex-wrap="wrap" gap=12 align-items="flex-start"
+          column flex="1 1 280px" min-width=0
+            Card(title="Bluetooth")
+              row gap=8 align-items="center"
+                button press=toggleScan testId="ble-scan"
+                  text (scanning ? "Stop scanning" : "Scan")
+                if scanning
+                  text (ble.adapter == "on" ? "Looking for can-adjust devices…" : ble.adapter == "unavailable" ? "Bluetooth is not available on this platform build." : `Bluetooth is ${ble.adapter}.`) class=Dim testId="ble-status"
+              for d in ble.devices key=d.id
+                row gap=8 align-items="center" padding="4px 0" border-bottom="1px solid line"
+                  text d.name class=Mono flex=1
+                  text `${d.rssi} dBm` class=Dim
+                  button press=connectBle(d.id, d.name) testId=`ble-${d.name}`
+                    text "Connect"
+          column flex="1 1 280px" min-width=0
+            Card(title="Wi-Fi / network")
+              for s in found.services key=s.name
+                row gap=8 align-items="center" padding="4px 0" border-bottom="1px solid line"
+                  text s.name class=Mono flex=1
+                  button press=connectLan(s.name) testId=`lan-${s.name}`
+                    text "Connect"
+              if not lan.available
+                text "Network discovery isn't available here; enter the device's address (shown in Device → Connectivity, or ca-xxxxxx.local)." class=Dim
+              else if lan.state == "denied"
+                text "Local Network access is off for this app. Turn it on in System Settings → Privacy & Security → Local Network, or enter an address." color="tint.warn" font-size=12
+              row gap=8
+                input value=url input=editUrl submit=connectUrl placeholder="ws://ca-xxxxxx.local:8730/v1" aria-label="Device address" testId="ws-url" flex=1 min-width=0 class=Mono
+                button press=connectUrl testId="ws-connect"
+                  text "Connect"
+              button press=connectSim testId="connect-sim"
+                text "Simulator on this computer"
+          column flex="1 1 280px" min-width=0
+            Card(title="USB")
+              if not serial.available
+                text "USB serial isn't available on this platform." class=Dim
+              else
+                if serial.attachedList
+                  select value=port change=pickPort aria-label="Serial port" testId="serial-port"
+                    option "Choose a port" value=""
+                    for p in ports key=p.id
+                      option p.name value=p.id
+                else
+                  button press=choosePort testId="serial-choose"
+                    text "Choose port…"
+                button press=openPort testId="serial-open"
+                  text "Connect over USB"
+                if serialError != ""
+                  text serialError color="tint.bad" font-size=12
+
+        // ------------------------------------------------ known devices
+        Card(title="Paired devices")
+          if known.length == 0
+            text "No paired devices yet." class=Dim
+          for k in known key=k.deviceId
+            row gap=8 align-items="center" padding="4px 0" border-bottom="1px solid line" flex-wrap="wrap"
+              text k.deviceId class=Mono testId=`known-${k.deviceId}`
+              Chip(label=transportLabel(k.transport), tone="")
+              text k.when class=Dim flex=1
+              button press=reconnect(k.transport, k.target, k.name) disabled=(k.transport == "serial") testId=`reconnect-${k.deviceId}`
+                text "Connect"
+              button press=forget(k.deviceId) destructive=true testId=`forget-${k.deviceId}`
+                text "Forget"

@@ -1,7 +1,10 @@
 {
   "name": "can-adjust-app",
   "private": true,
-  "workspaces": ["packages/*"],
+  "workspaces": [
+    "packages/*",
+    "app"
+  ],
   "scripts": {
     "gen": "bun run --cwd packages/core gen",
     "test": "bun run --cwd packages/core test",

@@ -1,0 +1,98 @@
+// Live → Trace: the frame stream, newest last, with filters, pause and an
+// ISO-TP / UDS decoded view of diagnostic traffic.
+use Live, Reply, linkReady from "../shapes.contract"
+use Heading, Empty, Chip, Dim, Mono from "../parts.contract"
+
+shape TraceRow
+  key: string
+  t: string
+  bus: string
+  dir: string
+  id: string
+  len: number
+  data: string
+  note: string
+
+shape TracePage
+  total: number
+  paused: bool
+  rows: TraceRow[]
+
+component TraceScreen
+  props
+    live: Live
+    tick: number
+  state bus = -1
+  state ids = ""
+  state text = ""
+  state decoded = false
+  state paused = false
+  resource page = traceRows(bus, ids, text, decoded, (paused ? 0 : floor(tick / 3))) as shape TracePage else empty() transient
+  mutation pausedReply as shape Reply refreshes page
+
+  action pickBus(b: number)
+    bus = b
+  action editIds(v: string)
+    ids = v
+  action editText(v: string)
+    text = v
+  action setDecoded(b: bool)
+    decoded = b
+  action togglePause
+    paused = not paused
+    send pausedReply = tracePause(not paused)
+
+  view
+    column flex=1 min-height=0 testId="screen-trace"
+      row gap=8 align-items="center" padding="8px 12px" border-bottom="1px solid line" flex-wrap="wrap"
+        text "Trace" font-weight=600 font-size=15
+        row role="radiogroup" aria-label="Bus"
+          for b in [-1, 0, 1] key=b
+            button role="radio" aria-checked=(bus == b) press=pickBus(b) testId=`trace-bus-${b}`
+              text (b == -1 ? "Both" : b == 0 ? "Vehicle" : "Tool")
+        input value=ids input=editIds placeholder="IDs: 7E0,7E8 or 700-7FF" aria-label="ID filter" testId="trace-ids" width=180 class=Mono
+        input value=text input=editText placeholder="Payload contains" aria-label="Payload filter" testId="trace-text" width=150 class=Mono
+        row gap=6 align-items="center"
+          input type="checkbox" switch checked=decoded change=setDecoded aria-label="Decoded ISO-TP / UDS view" testId="trace-decoded"
+          text "Decoded UDS"
+        button press=togglePause testId="trace-pause"
+          image (paused ? "symbol:play" : "symbol:pause")
+          text (paused ? "Resume" : "Pause")
+        row flex=1
+        text (decoded ? `${page.rows.length} messages` : `${page.total} frames`) class=Dim testId="trace-count"
+      row gap=0 class=Head
+        text "time s" width=96
+        text "bus" width=52
+        text "dir" width=34
+        text "ID" width=86
+        text "len" width=36
+        text (decoded ? "payload · meaning" : "payload") flex=1
+      if page.rows.length == 0
+        Empty(title=(linkReady(live) ? "No frames match" : "No live data"), message=(linkReady(live) ? "Change the filters, or turn on streaming in the top bar." : "Connect a device and turn on streaming."))
+      else
+        list virtualized=true flex=1 min-height=0 testId="trace-list" appearance="none"
+          for r in page.rows key=r.key
+            row gap=0 class=Line testId=`tr-${r.key}`
+              text r.t width=96 color="text.dim"
+              text r.bus width=52
+              text r.dir width=34 color=(r.dir == "TX" ? "tint.violet" : "text.dim")
+              text r.id width=86 color="text.mono"
+              text r.len.toString() width=36
+              column flex=1 min-width=0
+                text r.data overflow-wrap="anywhere"
+                if r.note != ""
+                  text r.note color=(r.note == "blocked" ? "tint.bad" : "tint.ok")
+
+style Head
+  display="flex"
+  padding="4px 12px"
+  font-size=11
+  color="text.dim"
+  border-bottom="1px solid line"
+  font-family="ui-monospace, Menlo, monospace"
+
+style Line
+  display="flex"
+  padding="1px 12px"
+  font-size=12
+  font-family="ui-monospace, Menlo, monospace"

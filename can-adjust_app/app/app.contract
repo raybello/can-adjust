@@ -1,0 +1,376 @@
+// can-adjust: the shell. A narrow left rail of sections, a top bar with the
+// device selector and the streaming switch, the working area (one route per
+// screen), an inspector with tabs, a docked developer log and a status bar.
+// Phones keep the screens and the look, with a bottom tab bar instead of the
+// rail and no inspector. app.ts answers every source (src/*.ts).
+use Live, Feed, LogRow, Kv, Reply, BusCard, modeLabel, transportLabel, linkReady from "./shapes.contract"
+use Card, KvList, Chip, Mono, Dim from "./parts.contract"
+use ConnectScreen from "./screens/connect.contract"
+use DashboardScreen from "./screens/dashboard.contract"
+use LiveScreen from "./screens/live.contract"
+use TraceScreen from "./screens/trace.contract"
+use GraphsScreen from "./screens/graphs.contract"
+use LogsScreen from "./screens/logs.contract"
+use ScannerScreen from "./screens/scanner.contract"
+use FunctionsScreen from "./screens/functions.contract"
+use LearnScreen from "./screens/learn.contract"
+use RulesScreen from "./screens/rules.contract"
+use DeviceScreen from "./screens/device.contract"
+
+routes nav
+  dash "/"
+  live "/live"
+  trace "/trace"
+  graphs "/graphs"
+  logs "/logs"
+  scanner "/scanner"
+  functions "/functions"
+  learn "/learn"
+  rules "/rules"
+  device "/device"
+  connect "/connect"
+
+shape NavItem
+  name: string
+  path: string
+  label: string
+  symbol: string
+
+fn navItems(): NavItem[] = [
+  NavItem(name="dash", path="/", label="Dashboard", symbol="symbol:home"),
+  NavItem(name="live", path="/live", label="Heat map", symbol="symbol:activity"),
+  NavItem(name="trace", path="/trace", label="Trace", symbol="symbol:list"),
+  NavItem(name="graphs", path="/graphs", label="Graphs", symbol="symbol:chart"),
+  NavItem(name="logs", path="/logs", label="Logging", symbol="symbol:document"),
+  NavItem(name="scanner", path="/scanner", label="Scanner", symbol="symbol:search"),
+  NavItem(name="functions", path="/functions", label="Functions", symbol="symbol:adjust"),
+  NavItem(name="learn", path="/learn", label="Learn", symbol="symbol:history"),
+  NavItem(name="rules", path="/rules", label="Rules", symbol="symbol:filter"),
+  NavItem(name="device", path="/device", label="Device", symbol="symbol:settings")
+]
+fn phoneTabs(): NavItem[] = [
+  NavItem(name="dash", path="/", label="Home", symbol="symbol:home"),
+  NavItem(name="live", path="/live", label="Live", symbol="symbol:activity"),
+  NavItem(name="scanner", path="/scanner", label="Scanner", symbol="symbol:search"),
+  NavItem(name="functions", path="/functions", label="Functions", symbol="symbol:adjust"),
+  NavItem(name="device", path="/device", label="More", symbol="symbol:menu")
+]
+fn levelTone(l: string): string = l == "E" ? "tint.bad" : l == "W" ? "tint.warn" : l == "I" ? "tint.ok" : "text.dim"
+fn infoRows(l: Live): Kv[] = [
+  Kv(k="Device", v=(l.deviceId == "" ? "—" : l.deviceId)),
+  Kv(k="Firmware", v=(l.fw == "" ? "—" : l.fw)),
+  Kv(k="Variant", v=(l.variant == "" ? "—" : l.variant)),
+  Kv(k="Link", v=`${transportLabel(l.transport)} · ${l.link}`),
+  Kv(k="Mode", v=modeLabel(l.mode)),
+  Kv(k="Profile", v=(l.profile == "" ? "—" : l.profile)),
+  Kv(k="Wi-Fi", v=(l.wifi == "" ? "—" : l.wifi)),
+  Kv(k="VIN", v=(l.vin == "" ? "—" : l.vin)),
+  Kv(k="Uptime", v=`${l.uptime} s`),
+  Kv(k="Heap free", v=`${l.heapKb} KB`)
+]
+fn busRows(b: BusCard): Kv[] = [
+  Kv(k="Bitrate", v=b.bitrate),
+  Kv(k="Load", v=`${b.load.toFixed(1)} %`),
+  Kv(k="State", v=b.state),
+  Kv(k="RX / TX", v=`${b.rxFps} / ${b.txFps} fps`),
+  Kv(k="Errors", v=b.errors.toString()),
+  Kv(k="Blocked", v=b.blocked.toString())
+]
+
+component App
+  state tick = 0
+  state logOpen = true persist
+  state inspectorOpen = true persist
+  state inspectorTab = "info" persist
+  state logFilter = ""
+  resource live = liveState(tick) as shape Live else empty() transient
+  // The link itself: a WebSocket stream, the BLE module's notifications, or the serial port.
+  resource wsFeed = wsLink(live.target, live.attempt) when live.transport == "ws" and live.link != "idle" as shape Feed else empty() transient
+  resource bleFeed = bleLink(live.target, live.attempt) when live.transport == "ble" and live.link != "idle" as shape Feed else empty() transient
+  resource serialFeed = serialLink(live.target, live.attempt, tick) when live.transport == "serial" and live.link != "idle" and live.link != "closed" as shape Feed else empty() transient
+  resource logs = logRows(tick, logFilter) when logOpen as shape LogRow[] else empty() transient
+  mutation toggled as shape Reply
+  mutation cleared as shape Reply
+  derive here = top(nav).name
+
+  task pumpTask mount
+    every(100, step)
+
+  action step
+    tick = tick + 1
+  action go(path: string)
+    nav = replace(nav, path)
+  action back
+    nav = back(nav)
+  action follow(url: string)
+    nav = go(nav, url)
+  action openConnect
+    nav = replace(nav, "/connect")
+  action toggleStream(on: bool)
+    send toggled = setStreaming(on)
+  action toggleLog
+    logOpen = not logOpen
+  action toggleInspector
+    inspectorOpen = not inspectorOpen
+  action pickTab(t: string)
+    inspectorTab = t
+  action editLogFilter(v: string)
+    logFilter = v
+  action clearLog
+    send cleared = clearLogs()
+
+  view
+    column testId="app" color-scheme="dark" background-color="surface.app" color="text.main" width="100%" height="100%" display="flex" flex-direction="column" font-size=13
+      // ---------------------------------------------------------------- top bar
+      row class=TopBar testId="topbar"
+        row gap=8 align-items="center" min-width=0
+          image "symbol:activity" color="AccentColor" aria-label="can-adjust"
+          text "can-adjust" font-weight=600 class=Wide
+        row flex=1 justify-content="center" min-width=0
+          button press=openConnect testId="device-select" aria-label="Select a device" class=Selector
+            image "symbol:smartphone"
+            text (live.deviceId == "" ? "Select a device to connect" : `${live.deviceId} · ${transportLabel(live.transport)}`) overflow="hidden" text-overflow="ellipsis" white-space="nowrap"
+            image "symbol:chooser"
+        row gap=8 align-items="center"
+          row class=Pill testId="status-pill"
+            text (live.streaming ? "Status: Streaming" : linkReady(live) ? "Status: Stopped" : `Status: ${live.link == "" or live.link == "idle" ? "offline" : live.link}`) font-size=12
+            input type="checkbox" switch checked=live.streaming change=toggleStream disabled=(not linkReady(live)) aria-label="Stream live data" testId="stream-switch"
+          button press=toggleInspector aria-label="Inspector" testId="toggle-inspector" class=Wide
+            image "symbol:info"
+      // ---------------------------------------------------------------- body
+      row flex=1 min-height=0
+        nav class=Rail testId="rail"
+          for it in navItems() key=it.name
+            button press=go(it.path) aria-label=it.label title=it.label testId=`nav-${it.name}` class=RailButton
+              background-color=(here == it.name ? "surface.chip" : "transparent") color=(here == it.name ? "AccentColor" : "text.dim")
+              image it.symbol
+        main flex=1 min-width=0 display="flex" flex-direction="column" min-height=0 testId="main"
+          match here
+            case "dash"
+              DashboardScreen(live=live, tick=tick, connect=openConnect)
+            case "live"
+              LiveScreen(live=live, tick=tick)
+            case "trace"
+              TraceScreen(live=live, tick=tick)
+            case "graphs"
+              GraphsScreen(live=live, tick=tick)
+            case "logs"
+              LogsScreen(live=live, tick=tick)
+            case "scanner"
+              ScannerScreen(live=live, tick=tick)
+            case "functions"
+              FunctionsScreen(live=live, tick=tick)
+            case "learn"
+              LearnScreen(live=live, tick=tick)
+            case "rules"
+              RulesScreen(live=live, tick=tick)
+            case "device"
+              DeviceScreen(live=live, tick=tick)
+            case "connect"
+              ConnectScreen(live=live, tick=tick)
+        if inspectorOpen
+          aside class=Inspector testId="inspector"
+            row role="tablist" aria-label="Inspector" gap=2 padding=4 border-bottom="1px solid line"
+              for t in ["info", "bus", "signals", "rules"] key=t
+                button role="tab" aria-selected=(inspectorTab == t) press=pickTab(t) testId=`itab-${t}` flex=1 class=TabButton
+                  background-color=(inspectorTab == t ? "surface.chip" : "transparent")
+                  text (t == "info" ? "Info" : t == "bus" ? "Bus" : t == "signals" ? "Signals" : "Rules")
+            scroll flex=1 min-height=0 padding=8
+              column gap=8
+                match inspectorTab
+                  case "info"
+                    Card(title="Device")
+                      KvList(rows=infoRows(live))
+                      row gap=4 flex-wrap="wrap"
+                        if live.sim
+                          Chip(label="SIM", tone="info")
+                        if live.toolActive
+                          Chip(label="Scan tool active", tone="warn")
+                        if live.pairingOpen
+                          Chip(label="Pairing open", tone="warn")
+                  case "bus"
+                    for b in live.buses key=b.bus
+                      Card(title=b.name)
+                        row gap=4 flex-wrap="wrap"
+                          Chip(label=b.bitrate, tone="")
+                          if b.fd
+                            Chip(label="FD", tone="info")
+                          Chip(label=(b.up ? "up" : "down"), tone=(b.up ? "ok" : "bad"))
+                        KvList(rows=busRows(b))
+                    if live.buses.length == 0
+                      text "No bus data. Connect a device." class=Dim
+                  case "signals"
+                    InspectorSignals(tick=tick)
+                  case "rules"
+                    InspectorRules(tick=tick)
+      // ---------------------------------------------------------------- developer log
+      if logOpen
+        column class=LogDock testId="log-panel"
+          row gap=8 align-items="center" padding="4px 8px" border-bottom="1px solid line"
+            text "Developer log" font-weight=600 font-size=12
+            input type="search" value=logFilter input=editLogFilter placeholder="Filter" aria-label="Filter log" testId="log-filter" width=180 font-size=12
+            row flex=1
+            button press=clearLog aria-label="Clear log" testId="log-clear"
+              image "symbol:delete"
+            button press=toggleLog aria-label="Hide log" testId="log-hide"
+              image "symbol:close"
+          scroll flex=1 min-height=0 padding="4px 8px"
+            column
+              for r in logs key=r.id
+                row gap=8 class=Mono align-items="baseline"
+                  text r.time color="tint.ok" white-space="nowrap"
+                  text `[${r.level}]` color=levelTone(r.level)
+                  text r.tag color="text.dim"
+                  text r.msg flex=1 min-width=0 overflow-wrap="anywhere"
+              if logs.length == 0
+                text "No log lines yet." class=Dim
+      // ---------------------------------------------------------------- status bar
+      row class=StatusBar testId="statusbar"
+        text "can-adjust 0.2.0" font-weight=600
+        text transportLabel(live.transport) testId="sb-transport"
+        row flex=1
+        if not logOpen
+          button press=toggleLog testId="log-show" class=Small
+            text "Log"
+        for b in live.buses key=b.bus
+          text `${b.name} ${b.load.toFixed(1)}%` class=Mono
+        text `${live.fps} fps` class=Mono testId="sb-fps"
+        text `drop ${live.dropped}` class=MonoWide
+        text `lat p99 ${live.latencyUs} µs` class=MonoWide
+      // ---------------------------------------------------------------- phone tabs
+      nav class=PhoneTabs testId="phone-tabs"
+        for it in phoneTabs() key=it.name
+          button press=go(it.path) aria-label=it.label testId=`tab-${it.name}` flex=1 class=PhoneTab
+            color=(here == it.name ? "AccentColor" : "text.dim")
+            image it.symbol
+            text it.label font-size=10
+
+component InspectorSignals
+  props
+    tick: number
+  resource sigs = latestSignals(tick) as shape Kv[] else empty() transient
+  view
+    Card(title="Signals")
+      if sigs.length == 0
+        text "No signals yet. Poll PIDs in the Scanner or define a signal on the heat map." class=Dim
+      KvList(rows=sigs)
+
+component InspectorRules
+  props
+    tick: number
+  resource hits = ruleHits(tick) as shape Kv[] else empty() transient
+  view
+    Card(title="Rule hits")
+      if hits.length == 0
+        text "No rules active." class=Dim
+      KvList(rows=hits)
+
+style TopBar
+  display="flex"
+  align-items="center"
+  gap=12
+  padding="6px 12px 6px 20px"
+  background-color="surface.rail"
+  border-bottom="1px solid line"
+  min-height=40
+
+style Selector
+  display="flex"
+  align-items="center"
+  gap=8
+  max-width=460
+  width="100%"
+  justify-content="center"
+
+style Pill
+  display="flex"
+  align-items="center"
+  gap=8
+  padding="2px 4px 2px 10px"
+  border="1px solid line"
+  border-radius=6
+  background-color="surface.panel"
+
+style Rail
+  display="flex"
+  flex-direction="column"
+  align-items="center"
+  gap=6
+  padding="10px 0"
+  width=56
+  flex-shrink=0
+  background-color="surface.rail"
+  border-right="1px solid line"
+  @media (max-width: 700px)
+    display="none"
+
+style RailButton
+  display="flex"
+  align-items="center"
+  justify-content="center"
+  width=40
+  height=40
+  padding=0
+  border-radius=8
+  font-size=18
+
+style Inspector
+  display="flex"
+  flex-direction="column"
+  width=300
+  background-color="surface.rail"
+  border-left="1px solid line"
+  @media (max-width: 1000px)
+    display="none"
+
+style TabButton
+  border-radius=4
+  font-size=12
+
+style LogDock
+  display="flex"
+  flex-direction="column"
+  height=150
+  background-color="surface.log"
+  border-top="1px solid line"
+  @media (max-width: 700px)
+    display="none"
+
+style StatusBar
+  display="flex"
+  align-items="center"
+  gap=12
+  padding="3px 10px"
+  font-size=11
+  color="text.dim"
+  background-color="surface.rail"
+  border-top="1px solid line"
+  @media (max-width: 700px)
+    display="none"
+
+style MonoWide
+  font-family="ui-monospace, Menlo, monospace"
+  font-size=11
+  @media (max-width: 700px)
+    display="none"
+
+style Small
+  font-size=11
+
+style Wide
+  @media (max-width: 700px)
+    display="none"
+
+style PhoneTabs
+  display="none"
+  @media (max-width: 700px)
+    display="flex"
+    border-top="1px solid line"
+    background-color="surface.rail"
+    padding="4px 0"
+
+style PhoneTab
+  display="flex"
+  flex-direction="column"
+  align-items="center"
+  gap=2
