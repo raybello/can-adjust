@@ -5,6 +5,17 @@
     "": {
       "name": "can-adjust-app",
     },
+    "app": {
+      "name": "@canadjust/app",
+      "dependencies": {
+        "@bufbuild/protobuf": "2",
+        "@exact/local-network": "file:.exact/checkout/packages/local-network",
+        "@exact/serial": "file:.exact/checkout/packages/serial",
+        "@noble/ciphers": "^2.4.0",
+        "@noble/curves": "^2.5.0",
+        "@noble/hashes": "^2.5.0",
+      },
+    },
     "packages/core": {
       "name": "@canadjust/core",
       "version": "0.1.0",
@@ -47,6 +58,8 @@
     "@bufbuild/protoc-gen-es": ["@bufbuild/protoc-gen-es@2.17.0", "", { "dependencies": { "@bufbuild/protobuf": "2.17.0", "@bufbuild/protoplugin": "2.17.0" }, "bin": { "protoc-gen-es": "bin/protoc-gen-es" } }, "sha512-Uk8Hx145z76lDOEPhWChy53jtKITUnqG0vASuOiRybbZbBbx4oho9JDqt8QZsHemeTCNl6q4yy4Qpc2iV5outQ=="],
 
     "@bufbuild/protoplugin": ["@bufbuild/protoplugin@2.17.0", "", { "dependencies": { "@bufbuild/protobuf": "2.17.0", "@typescript/vfs": "^1.6.2", "typescript": "5.4.5" } }, "sha512-4ExU8AGygKkwIx3U8D5kyBOn9rcCM1qnj4wCP95RbP1CRe73QvVGHQ/lOp6IQiyvQMh9BGrYGht+ZDa8gwC2fg=="],
+
+    "@canadjust/app": ["@canadjust/app@workspace:app"],
 
     "@canadjust/core": ["@canadjust/core@workspace:packages/core"],
 
@@ -113,6 +126,10 @@
     "undici-types": ["undici-types@8.14.1", "", {}, "sha512-yzyRonQ9qjBl2nyeY0t5/7K6j54Liqfi7zPRCn+GH1a+sIAUG+PMatjpIeKyZKgphmKmvtl5nX7xa3J6RJMqgQ=="],
 
     "@bufbuild/protoplugin/typescript": ["typescript@5.4.5", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-vcI4UpRgg81oIRUFwR0WSIHKt11nJ7SAVlYNIu+QpqeyXP+gpQJy/Z4+F0aGxSE4MqwjyXvW/TzgkLAx2AGHwQ=="],
+
+    "@canadjust/app/@exact/local-network": ["@exact/local-network@file:app/.exact/checkout/packages/local-network", {}],
+
+    "@canadjust/app/@exact/serial": ["@exact/serial@file:app/.exact/checkout/packages/serial", {}],
 
     "@types/node/undici-types": ["undici-types@8.9.0", "", {}, "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg=="],
   }

@@ -1,0 +1,16 @@
+{
+  "name": "@canadjust/app",
+  "private": true,
+  "scripts": {
+    "build": "bun exact.mjs web-build --out dist",
+    "start": "bun exact.mjs serve dist"
+  },
+  "dependencies": {
+    "@bufbuild/protobuf": "2",
+    "@noble/ciphers": "^2.4.0",
+    "@noble/curves": "^2.5.0",
+    "@noble/hashes": "^2.5.0",
+    "@exact/local-network": "file:.exact/checkout/packages/local-network",
+    "@exact/serial": "file:.exact/checkout/packages/serial"
+  }
+}

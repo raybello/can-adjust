@@ -27,7 +27,9 @@ and updates itself over the air with signed firmware.
 ```
 
 > **Status (December 2026):** Phase 1 (firmware) is complete and validated on an
-> ESP32-S3 dev board running the built-in simulator. Phase 2 (apps) is next;
+> ESP32-S3 dev board running the built-in simulator. Phase 2 (apps) is implemented
+> with Expo Exact: every screen runs on the web and against the dev board over
+> Wi-Fi; native Apple runs are in progress (see the plan's status table).
 > Phase 3 is validation on the production PCB and real vehicles.
 > See [`can-adjust_fw/docs/IMPLEMENTATION_PLAN.md`](can-adjust_fw/docs/IMPLEMENTATION_PLAN.md).
 
@@ -86,8 +88,11 @@ can-adjust/
 │   ├── keys/                 OTA public key + an intentionally public DEV signing key
 │   └── docs/                 plan, protocol, routines, emulator, testing
 ├── can-adjust_app/        Bun workspace for the apps
-│   └── packages/core/        @canadjust/core: framework-free TypeScript client, crypto, transports,
-│                             OBD decoders, routine analyzer/compiler, signed packages, CLI
+│   ├── app/                  the Expo Exact app (Contract UI + TypeScript data module, BLE modules)
+│   ├── packages/core/        @canadjust/core: framework-free TypeScript client, crypto, transports,
+│   │                         live model, drawing, decoders, routine analyzer/compiler, packages, CLI
+│   ├── native/ble-desktop/   BLE for Linux/Windows (btleplug), not yet attached
+│   └── assets/dtc.json       DTC descriptions (3,745 codes)
 ├── catalog/               Community routine catalog: signed .cadj packages + generated index.json
 └── .github/workflows/     firmware, app-core, catalog, firmware release
 ```
@@ -248,6 +253,23 @@ statistics (~410 ID updates/s).
 
 ---
 
+## The apps
+
+[`can-adjust_app/app`](can-adjust_app/app/README.md) is one Expo Exact source for
+the web, macOS, iOS, Android, Linux and Windows: a dark developer-tool layout with a
+section rail, a device selector and streaming switch, an inspector, a docked
+developer log and a status bar (tabs and sheets on phones). Screens: Connect
+(pairing, profile, Wi-Fi), Dashboard (widgets), Heat map + ID detail, Trace,
+Graphs, Logging, Scanner, Functions, Learn, Rules, Device (firmware, bus, log,
+simulator).
+
+```bash
+cd can-adjust_app/app && EXACT=~/Github/exact bun exact.mjs --help   # Exact checkout at EXACT_COMMIT
+cd .. && bun install && cd app
+tools/sim.sh &              # simulator with the pairing window kept open
+bun exact.mjs web           # http://127.0.0.1:8765/ → Connect → Simulator on this computer → Pair
+```
+
 ## Learning and replaying routines
 
 1. Put the device in **Learn** mode and let the scan tool perform the procedure.
@@ -335,7 +357,8 @@ are tested against RFC vectors and against each other.
 |---|---|---|
 | C host tests: emulator, driver, ISO-TP, simulator, engine, crypto, protocol | 93 | `ctest --test-dir can-adjust_fw/build-host` |
 | Fuzzing: RTN1 validator, ISO-TP receiver, unauthenticated records | 3 targets | Linux + clang, `-DCA_FUZZ=ON` |
-| TypeScript unit + end-to-end against `can-adjust-sim` | 30 | `cd can-adjust_app/packages/core && bun test` |
+| TypeScript unit + end-to-end against `can-adjust-sim` | 52 | `cd can-adjust_app/packages/core && bun test` |
+| App contract tests (web) against `can-adjust-sim` | 5 | `cd can-adjust_app/app && tools/sim.sh & bun exact.mjs test web` |
 | On-target (dev board: USB serial + BLE) | 5 | `CA_PORT=/dev/cu.usbmodemXXXX CA_BLE=1 tools/.venv/bin/pytest test/target` |
 
 Highlights: the end-to-end suite learns a brake-bleed procedure from the
@@ -351,7 +374,7 @@ TypeScript-compiled routine (cross-language fixture). Details are in
 | Workflow | Runs |
 |---|---|
 | `firmware` | host tests with ASan + UBSan, 60 s per fuzz target, generated-code check, ESP-IDF builds of all variants with a 95 % image-size gate |
-| `app-core` | builds the simulator, typechecks and runs the TypeScript unit and end-to-end tests |
+| `app-core` | builds the simulator, typechecks and runs the TypeScript unit and end-to-end tests; builds the Exact app at the pinned commit (Contract + TypeScript check) and runs its contract tests on the web host against the simulator |
 | `catalog` | verifies every routine package and `index.json` |
 | `firmware release` | on `fw-v*` tags: build, sign, publish to GitHub Releases |
 
@@ -362,7 +385,7 @@ TypeScript-compiled routine (cross-language fixture). Details are in
 | Phase | Scope | State |
 |---|---|---|
 | 1 | Firmware, simulator, protocol, security, OTA, `@canadjust/core`, catalog | done |
-| 2 | Apps with [Expo Exact](https://github.com/expo/exact): pairing, dashboard, CAN heat map, trace, graphs, logging/export, scanner, learn wizard, routine runner, MITM rules, OTA. BLE through native modules (Swift / Kotlin / Rust). | next |
+| 2 | Apps with [Expo Exact](https://github.com/expo/exact): pairing, dashboard, CAN heat map, trace, graphs, logging/export, scanner, learn wizard, routine runner, MITM rules, OTA. BLE through native modules (Swift / Kotlin / Rust). | implemented; native platform runs in progress |
 | 3 | Production PCB bring-up, real vehicles, 24 h soak, Secure Boot + flash encryption | planned |
 
 ---

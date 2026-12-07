@@ -88,21 +88,34 @@ static wsc_t *ws_find(int fd) {
     return NULL;
 }
 
-static esp_err_t ws_handler(httpd_req_t *req) {
-    int fd = httpd_req_to_sockfd(req);
-    if (req->method == HTTP_GET) {
-        xSemaphoreTake(s_mu, portMAX_DELAY);
-        wsc_t *c = NULL;
-        for (int i = 0; i < WS_MAX && !c; i++)
-            if (!s_ws[i].used) c = &s_ws[i];
-        if (c) {
+/* A socket's link. ESP-IDF does not always call the handler for the opening
+ * handshake (the first call can already be a data frame), so the link is
+ * attached on the first call for a socket, whichever it is. */
+static wsc_t *ws_attach(int fd) {
+    xSemaphoreTake(s_mu, portMAX_DELAY);
+    wsc_t *c = ws_find(fd);
+    for (int i = 0; i < WS_MAX && !c; i++)
+        if (!s_ws[i].used) {
+            c = &s_ws[i];
             c->used = true;
             c->fd = fd;
             c->link = svc_link_open(s_svc, CA_T_WS, ws_send, c, 1u << 20);
+            if (!c->link) {
+                c->used = false;
+                c = NULL;
+                break;
+            }
+            CA_LOGI(TAG, "WebSocket client connected (fd %d)", fd);
         }
-        xSemaphoreGive(s_mu);
-        return c && c->link ? ESP_OK : ESP_FAIL;
-    }
+    xSemaphoreGive(s_mu);
+    return c;
+}
+
+static esp_err_t ws_handler(httpd_req_t *req) {
+    int fd = httpd_req_to_sockfd(req);
+    wsc_t *c = ws_attach(fd);
+    if (!c) return ESP_FAIL;
+    if (req->method == HTTP_GET) return ESP_OK; /* handshake */
     httpd_ws_frame_t f = {0};
     if (httpd_ws_recv_frame(req, &f, 0) != ESP_OK) return ESP_FAIL;
     if (f.type != HTTPD_WS_TYPE_BINARY || !f.len || f.len > 65536) return ESP_OK;
@@ -110,8 +123,7 @@ static esp_err_t ws_handler(httpd_req_t *req) {
     if (!buf) return ESP_ERR_NO_MEM;
     f.payload = buf;
     esp_err_t e = httpd_ws_recv_frame(req, &f, f.len);
-    wsc_t *c = ws_find(fd);
-    if (e == ESP_OK && c) svc_on_record(s_svc, c->link, buf, f.len);
+    if (e == ESP_OK) svc_on_record(s_svc, c->link, buf, f.len);
     ca_big_free(buf);
     return e;
 }
