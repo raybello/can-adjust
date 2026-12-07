@@ -1,10 +1,141 @@
-use Live from "../shapes.contract"
-use Heading from "../parts.contract"
+// Rules (MITM): pass or block frames between the scan tool and the vehicle.
+use Live, Reply, replyText, replyFailed, linkReady from "../shapes.contract"
+use Card, Heading, Empty, Chip, Dim, Mono, Panel from "../parts.contract"
+
+shape RuleRow
+  id: number
+  label: string
+  text: string
+  enabled: bool
+  block: bool
+  hits: number
+
+shape RuleSetView
+  defaultAction: string
+  rules: RuleRow[]
+
+shape Preset
+  id: string
+  name: string
+  description: string
+  count: number
 
 component RulesScreen
   props
     live: Live
     tick: number
+  state label = ""
+  state dir = "t2v"
+  state block = true
+  state ext = false
+  state canId = ""
+  state mask = ""
+  state matchPayload = false
+  state isotp = true
+  state offset = "0"
+  state value = ""
+  state pmask = "FF"
+  resource rs = rulesState(floor(tick / 10)) when linkReady(live) as shape RuleSetView else empty() transient
+  resource presets = rulePresets() as shape Preset[] else empty()
+  mutation changed as shape Reply refreshes rs
+
+  action preset(id: string)
+    send changed = applyPreset(id)
+  action setDefault(b: bool)
+    send changed = setDefaultAction(b)
+  action toggle(id: number, on: bool)
+    send changed = toggleRule(id, on)
+  action remove(id: number)
+    send changed = deleteRule(id)
+  action editLabel(v: string)
+    label = v
+  action pickDir(d: string)
+    dir = d
+  action setBlock(b: bool)
+    block = b
+  action setExt(b: bool)
+    ext = b
+  action editId(v: string)
+    canId = v
+  action editMask(v: string)
+    mask = v
+  action setMatch(b: bool)
+    matchPayload = b
+  action setIsotp(b: bool)
+    isotp = b
+  action editOffset(v: string)
+    offset = v
+  action editValue(v: string)
+    value = v
+  action editPmask(v: string)
+    pmask = v
+  action add
+    send changed = addRule(label, dir, block, ext, canId, mask, matchPayload, isotp, (match parseNumber(offset) { case some(n) => n, case none => 0 }), value, pmask)
+
   view
-    column padding=16 testId="screen-rules"
-      Heading(title="Rules", detail="")
+    scroll flex=1 min-height=0 testId="screen-rules"
+      column gap=12 padding=16 max-width=1100
+        Heading(title="Rules", detail="Pass or block frames between the scan tool (CAN2) and the vehicle (CAN1). Offsets can be ISO-TP aware, so byte 0 is the diagnostic service; blocking a multi-frame message also blocks its continuation frames. Frames are never rewritten.")
+        if not linkReady(live)
+          Empty(title="No device connected", message="Connect a device to see and change its rules.")
+        else
+          Card(title="Presets")
+            row gap=12 flex-wrap="wrap"
+              for p in presets key=p.id
+                column class=Panel flex="1 1 220px" min-width=0 testId=`preset-${p.id}`
+                  text p.name font-weight=600
+                  text p.description class=Dim flex=1
+                  button press=preset(p.id) testId=`preset-apply-${p.id}`
+                    text "Apply"
+            if replyText(changed) != ""
+              text replyText(changed) color=(replyFailed(changed) ? "tint.bad" : "tint.ok") font-size=12 testId="rules-reply"
+          Card(title="Active rules")
+            row gap=8 align-items="center"
+              text "Frames no rule matches:" class=Dim
+              row role="radiogroup" aria-label="Default action"
+                button role="radio" aria-checked=(rs.defaultAction != "block") press=setDefault(false) testId="default-pass"
+                  text "Pass"
+                button role="radio" aria-checked=(rs.defaultAction == "block") press=setDefault(true) testId="default-block"
+                  text "Block"
+            if rs.rules.length == 0
+              text "No rules. Everything is bridged." class=Dim
+            for r in rs.rules key=r.id
+              row gap=8 align-items="center" padding="4px 0" border-bottom="1px solid line" testId=`rule-${r.id}`
+                input type="checkbox" switch checked=r.enabled change=toggle(r.id) aria-label=`Enable ${r.label}`
+                Chip(label=(r.block ? "BLOCK" : "PASS"), tone=(r.block ? "bad" : "ok"))
+                column flex=1 min-width=0
+                  text r.label
+                  text r.text class=Mono color="text.dim"
+                text `${r.hits}` class=Mono font-size=14 color=(r.hits > 0 ? "tint.warn" : "text.dim") testId=`hits-${r.id}`
+                text "hits" class=Dim
+                button press=remove(r.id) aria-label=`Delete ${r.label}`
+                  image "symbol:delete"
+          Card(title="Add a rule")
+            row gap=8 flex-wrap="wrap" align-items="center"
+              input value=label input=editLabel placeholder="Label" aria-label="Label" flex="1 1 10rem" min-width=0
+              row role="radiogroup" aria-label="Direction"
+                for d in ["t2v", "v2t", "both"] key=d
+                  button role="radio" aria-checked=(dir == d) press=pickDir(d)
+                    text (d == "t2v" ? "Tool → vehicle" : d == "v2t" ? "Vehicle → tool" : "Both")
+              row gap=6 align-items="center"
+                input type="checkbox" switch checked=block change=setBlock aria-label="Block (off: pass)"
+                text (block ? "Block" : "Pass")
+              row gap=6 align-items="center"
+                input type="checkbox" switch checked=ext change=setExt aria-label="29-bit"
+                text "29-bit"
+            row gap=8 flex-wrap="wrap"
+              input value=canId input=editId placeholder="ID (hex)" aria-label="CAN ID" class=Mono width=120 testId="rule-id"
+              input value=mask input=editMask placeholder=(ext ? "mask 1FFFFFFF" : "mask 7FF") aria-label="Mask" class=Mono width=140
+              row gap=6 align-items="center"
+                input type="checkbox" switch checked=matchPayload change=setMatch aria-label="Match a payload byte"
+                text "Match a payload byte"
+            if matchPayload
+              row gap=8 flex-wrap="wrap" align-items="center"
+                row gap=6 align-items="center"
+                  input type="checkbox" switch checked=isotp change=setIsotp aria-label="ISO-TP aware offset"
+                  text "ISO-TP aware (byte 0 = service ID)"
+                input value=offset input=editOffset inputmode="numeric" placeholder="byte" aria-label="Byte offset" width=70 class=Mono
+                input value=value input=editValue placeholder="value (hex)" aria-label="Byte value" width=110 class=Mono
+                input value=pmask input=editPmask placeholder="mask (hex)" aria-label="Byte mask" width=110 class=Mono
+            button press=add buttonStyle="filled" testId="rule-add"
+              text "Add rule"

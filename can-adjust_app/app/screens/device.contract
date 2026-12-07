@@ -1,10 +1,281 @@
-use Live from "../shapes.contract"
-use Heading from "../parts.contract"
+// Device settings: a section list on the left, cards on the right.
+use Live, Reply, Kv, LogRow, replyText, replyFailed, linkReady from "../shapes.contract"
+use Card, Heading, Empty, Chip, KvList, Dim, Mono, Panel from "../parts.contract"
+
+shape ClientRow
+  id: string
+  name: string
+  connected: bool
+
+shape BusRow
+  bus: number
+  name: string
+  nominal: number
+  data: number
+  fd: bool
+  autoBaud: bool
+  termination: bool
+  text: string
+
+shape BusView
+  autoPass: bool
+  buses: BusRow[]
+
+shape Release
+  tag: string
+  version: string
+  published: string
+  newer: bool
+  current: bool
+
+shape Ota
+  active: bool
+  pct: number
+  msg: string
+
+shape SimView
+  status: string
+  scenarios: string[]
+
+shape Section
+  id: string
+  label: string
+  symbol: string
+
+fn sections(sim: bool): Section[] = [
+  Section(id="device", label="Device", symbol="symbol:smartphone"),
+  Section(id="connectivity", label="Connectivity", symbol="symbol:radio"),
+  Section(id="bus", label="Bus", symbol="symbol:activity"),
+  Section(id="firmware", label="Firmware", symbol="symbol:download"),
+  Section(id="log", label="Device log", symbol="symbol:document")
+].concat(sim ? [Section(id="sim", label="Simulator", symbol="symbol:sparkles")] : [])
 
 component DeviceScreen
   props
     live: Live
     tick: number
+  state section = "device"
+  state nominal0 = 500000
+  state nominal1 = 500000
+  state fdOn = false
+  state dataRate = 2000000
+  state term = true
+  state confirmWhat = ""
+  resource info = deviceInfo(floor(tick / 20)) when linkReady(live) and section == "device" as shape Kv[] else empty() transient
+  resource clients = pairedClients(live.deviceId) when linkReady(live) and section == "device" as shape ClientRow[] else empty()
+  resource buses = busSettings(live.deviceId) when linkReady(live) and section == "bus" as shape BusView else empty()
+  resource fw = firmwareList() when section == "firmware" as shape Release[] else empty()
+  resource ota = otaProgress(floor(tick / 2)) when section == "firmware" as shape Ota else empty() transient
+  resource sim = simInfo(floor(tick / 10)) when linkReady(live) and live.sim and section == "sim" as shape SimView else empty() transient
+  resource logs = logRows(tick, "") when section == "log" as shape LogRow[] else empty() transient
+  mutation did as shape Reply refreshes clients, buses
+  mutation updating as shape Reply
+
+  action pick(s: string)
+    section = s
+  action openPairing
+    send did = openPairingWindow()
+  action revoke(id: string)
+    send did = revokeClientId(id)
+  action reboot
+    send did = rebootDevice()
+  action factoryReset
+    send did = factoryResetDevice()
+  action profile(p: string)
+    send did = setProfileTo(p)
+  action pickNominal(bus: number, v: string)
+    if bus == 0
+      nominal0 = match parseNumber(v) { case some(n) => n, case none => 500000 }
+    else
+      nominal1 = match parseNumber(v) { case some(n) => n, case none => 500000 }
+  action setFd(b: bool)
+    fdOn = b
+  action pickData(v: string)
+    dataRate = match parseNumber(v) { case some(n) => n, case none => 2000000 }
+  action setTerm(b: bool)
+    term = b
+  action applyBusCfg(bus: number)
+    send did = applyBus(bus, (bus == 0 ? nominal0 : nominal1), dataRate, fdOn, (bus == 1 and term))
+  action autoBaud(bus: number)
+    send did = runAutoBaud(bus)
+  action autoPass(b: bool)
+    send did = setAutoPassOn(b)
+  action update(tag: string, how: string)
+    send updating = updateFirmware(tag, how)
+  action scenario(s: string)
+    send did = simScenario(s)
+  action fault(f: string)
+    send did = simFault(f)
+
   view
-    column padding=16 testId="screen-device"
-      Heading(title="Device", detail="")
+    row flex=1 min-height=0 testId="screen-device"
+      nav class=SectionList
+        text "Settings" class=Dim padding="4px 8px"
+        for s in sections(live.sim) key=s.id
+          button press=pick(s.id) testId=`sec-${s.id}` class=SectionButton background-color=(section == s.id ? "AccentColor" : "transparent") color=(section == s.id ? "#ffffff" : "text.main")
+            image s.symbol
+            text s.label
+      scroll flex=1 min-width=0 min-height=0
+        column gap=12 padding=16 max-width=900
+          row class=PhoneSections role="radiogroup" aria-label="Section"
+            for s in sections(live.sim) key=s.id
+              button role="radio" aria-checked=(section == s.id) press=pick(s.id)
+                text s.label
+          if replyText(did) != ""
+            text replyText(did) color=(replyFailed(did) ? "tint.bad" : "tint.ok") testId="device-reply"
+          if not linkReady(live) and section != "firmware"
+            Empty(title="No device connected", message="Connect a device to change its settings.")
+          else
+            match section
+              case "device"
+                Heading(title="Device", detail="")
+                Card(title="Identity")
+                  KvList(rows=info)
+                Card(title="Pairing")
+                  text "Up to 8 phones and computers can be paired. To add one, open the pairing window here (or hold BOOT for 3 s on the device) and pair from the new one within 2 minutes." class=Dim
+                  row gap=8
+                    button press=openPairing testId="open-pairing"
+                      text "Open pairing window"
+                    if live.pairingOpen
+                      Chip(label="open", tone="ok")
+                  for c in clients key=c.id
+                    row gap=8 align-items="center" padding="4px 0" border-bottom="1px solid line"
+                      text c.name flex=1
+                      text c.id.slice(0, 12) class=Mono color="text.dim"
+                      if c.connected
+                        Chip(label="connected", tone="ok")
+                      button press=revoke(c.id) destructive=true aria-label=`Revoke ${c.name}`
+                        text "Revoke"
+                Card(title="Power")
+                  row gap=8
+                    button commandfor="confirm-reboot" command="show-modal" testId="reboot-open"
+                      text "Reboot"
+                    button commandfor="confirm-reset" command="show-modal" destructive=true testId="reset-open"
+                      text "Factory reset…"
+              case "connectivity"
+                Heading(title="Connectivity", detail="")
+                Card(title="Profile")
+                  row role="radiogroup" aria-label="Connectivity profile"
+                    button role="radio" aria-checked=(live.profile == "Connected") press=profile("connected") testId="dev-profile-connected" flex=1
+                      text "Connected (Wi-Fi + OTA)"
+                    button role="radio" aria-checked=(live.profile == "Bluetooth-only") press=profile("bt-only") testId="dev-profile-bt" flex=1
+                      text "Bluetooth only"
+                  text (live.wifi == "" ? "Not on Wi-Fi." : `On ${live.wifi}`) class=Dim
+                  text "Wi-Fi networks are managed on the Connect screen (device selector in the top bar)." class=Dim
+              case "bus"
+                Heading(title="Bus", detail="Bit rates, CAN FD and termination. Auto-baud listens for traffic and finds the rate (and FD data rate).")
+                row gap=8 align-items="center"
+                  input type="checkbox" switch checked=buses.autoPass change=autoPass aria-label="Start pass-through automatically when the scan tool talks"
+                  text "Pass-through starts automatically when the scan tool talks"
+                for b in buses.buses key=b.bus
+                  Card(title=b.name)
+                    row gap=6
+                      Chip(label=b.text, tone="info")
+                      if b.termination
+                        Chip(label="120 Ω on", tone="")
+                    row gap=8 align-items="center" flex-wrap="wrap"
+                      select value=(b.bus == 0 ? nominal0 : nominal1).toString() change=pickNominal(b.bus) aria-label="Nominal bit rate" testId=`bus-rate-${b.bus}`
+                        for r in [125000, 250000, 500000, 1000000] key=r
+                          option `${r / 1000}k` value=r.toString()
+                      row gap=6 align-items="center"
+                        input type="checkbox" switch checked=fdOn change=setFd aria-label="CAN FD"
+                        text "CAN FD"
+                      if fdOn
+                        select value=dataRate.toString() change=pickData aria-label="Data bit rate"
+                          for r in [1000000, 2000000, 4000000, 5000000, 8000000] key=r
+                            option `${r / 1000000}M` value=r.toString()
+                      if b.bus == 1
+                        row gap=6 align-items="center"
+                          input type="checkbox" switch checked=term change=setTerm aria-label="Termination"
+                          text "Termination (scan-tool side)"
+                    row gap=8
+                      button press=applyBusCfg(b.bus) testId=`bus-apply-${b.bus}`
+                        text "Apply"
+                      button press=autoBaud(b.bus) testId=`autobaud-${b.bus}`
+                        text "Auto-baud"
+              case "firmware"
+                Heading(title="Firmware", detail="Signed images from GitHub Releases. The device checks the SHA-256 and the signature before it activates an image, and rolls back if the new firmware fails its self-test.")
+                Card(title="Installed")
+                  text (live.fw == "" ? "—" : `${live.fw} (${live.variant})`) class=Mono font-size=15
+                Card(title="Releases")
+                  if pending(fw)
+                    text "Asking GitHub…" class=Dim
+                  if failed(fw)
+                    text "Couldn't reach GitHub." color="tint.bad"
+                  for r in fw key=r.tag
+                    row gap=8 align-items="center" padding="4px 0" border-bottom="1px solid line" flex-wrap="wrap" testId=`fw-${r.version}`
+                      text r.version class=Mono font-size=14 width=90
+                      text r.published class=Dim flex=1
+                      if r.current
+                        Chip(label="installed", tone="ok")
+                      if r.newer
+                        Chip(label="newer", tone="info")
+                      button press=update(r.tag, "push") disabled=(not linkReady(live) or ota.active)
+                        text "Send from this app"
+                      button press=update(r.tag, "pull") disabled=(not linkReady(live) or ota.active or live.profile != "Connected")
+                        text "Device downloads"
+                  if ota.active or ota.msg != ""
+                    progress value=ota.pct max=100 aria-label="Update progress"
+                    text ota.msg class=Dim testId="ota-msg"
+                  if replyText(updating) != ""
+                    text replyText(updating) color=(replyFailed(updating) ? "tint.bad" : "tint.ok") font-size=12
+              case "log"
+                Heading(title="Device log", detail="The device's own log, streamed while connected, with this app's messages.")
+                column class=Panel font-family="ui-monospace, Menlo, monospace" font-size=12 gap=0
+                  for r in logs key=r.id
+                    row gap=8
+                      text r.time color="tint.ok"
+                      text `[${r.level}]`
+                      text r.tag color="text.dim"
+                      text r.msg flex=1 min-width=0 overflow-wrap="anywhere"
+              case "sim"
+                Heading(title="Simulator", detail="This device runs the simulated vehicle and scan tool. Switch scenarios and inject faults to exercise the app.")
+                Card(title="State")
+                  text sim.status class=Mono overflow-wrap="anywhere" testId="sim-status"
+                Card(title="Scenario")
+                  row gap=6 flex-wrap="wrap"
+                    for s in sim.scenarios key=s
+                      button press=scenario(s) testId=`scenario-${s}`
+                        text s
+                Card(title="Fault injection")
+                  row gap=6 flex-wrap="wrap"
+                    for f in ["errors", "errors:tool", "noack", "noack:tool", "spicrc", "tool_unplug", "clear"] key=f
+                      button press=fault(f) testId=`fault-${f}` destructive=(f != "clear")
+                        text f
+      dialog id="confirm-reboot" role="alertdialog" aria-label="Reboot the device?"
+        text "The links drop for a few seconds; the app reconnects."
+        button press=reboot commandfor="confirm-reboot" command="close" testId="reboot-confirm"
+          text "Reboot"
+        button commandfor="confirm-reboot" command="close"
+          text "Cancel"
+      dialog id="confirm-reset" role="alertdialog" aria-label="Erase everything on the device?"
+        text "Pairings, Wi-Fi networks and every stored routine are erased. This cannot be undone."
+        button press=factoryReset destructive=true commandfor="confirm-reset" command="close" testId="reset-confirm"
+          text "Erase"
+        button commandfor="confirm-reset" command="close"
+          text "Cancel"
+
+style SectionList
+  display="flex"
+  flex-direction="column"
+  gap=2
+  width=200
+  padding=8
+  background-color="surface.rail"
+  border-right="1px solid line"
+  @media (max-width: 700px)
+    display="none"
+
+style SectionButton
+  display="flex"
+  align-items="center"
+  gap=8
+  justify-content="flex-start"
+  border-radius=6
+  padding="6px 8px"
+
+style PhoneSections
+  display="none"
+  @media (max-width: 700px)
+    display="flex"
+    flex-wrap="wrap"
