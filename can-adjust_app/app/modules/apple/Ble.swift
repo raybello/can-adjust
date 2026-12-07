@@ -270,11 +270,10 @@ final class CanAdjustBle: ExactModule {
     }()
 
     /// Under the agent the radio is replaced by an adapter that is off, unless
-    /// CANADJUST_REAL_BLE=1 asks for the real radio (hardware-in-the-loop tests).
-    private lazy var fake: Bool = context.agent && ProcessInfo.processInfo.environment["CANADJUST_REAL_BLE"] != "1"
-
+    /// the app was built with CANADJUST_REAL_BLE=1 (hardware-in-the-loop tests).
     override func call(_ request: [String: Any]) throws -> [String: Any] {
-        try link.call(request, agent: fake)
+        let real = (request["real"] as? Bool ?? false) || ProcessInfo.processInfo.environment["CANADJUST_REAL_BLE"] == "1"
+        return try link.call(request, agent: context.agent && !real)
     }
 
     override func later(_ request: [String: Any], reply: ExactReply) {

@@ -133,7 +133,7 @@ component App
             image "symbol:chooser"
         row gap=8 align-items="center"
           row class=Pill testId="status-pill"
-            text (live.streaming ? "Status: Streaming" : linkReady(live) ? "Status: Stopped" : `Status: ${live.link == "" ? "offline" : live.link}`) font-size=12
+            text (live.streaming ? "Status: Streaming" : linkReady(live) ? "Status: Stopped" : `Status: ${live.link == "" or live.link == "idle" ? "offline" : live.link}`) font-size=12
             input type="checkbox" switch checked=live.streaming change=toggleStream disabled=(not linkReady(live)) aria-label="Stream live data" testId="stream-switch"
           button press=toggleInspector aria-label="Inspector" testId="toggle-inspector" class=Wide
             image "symbol:info"

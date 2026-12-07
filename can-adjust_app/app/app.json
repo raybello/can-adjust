@@ -7,12 +7,20 @@
         "width": 900,
         "height": 700
       }
+    },
+    "ios": {
+      "minimumOS": "17.0",
+      "deviceFamily": [
+        "iphone",
+        "ipad"
+      ]
     }
   },
   "deploy": {
     "store": {
       "web": "0",
-      "macos": "0"
+      "macos": "0",
+      "ios": "0"
     }
   },
   "$schema": ".exact/checkout/scripts/app.schema.json",
@@ -30,5 +38,8 @@
       "core": "../packages/core/src",
       "shared": "../assets"
     }
-  }
+  },
+  "env": [
+    "CANADJUST_REAL_BLE"
+  ]
 }

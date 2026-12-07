@@ -5,6 +5,10 @@ import { Profile } from '../core/index.ts';
 import type { NativeModule as Native, Sources } from '../app.contract.d.ts';
 import { b64, client, connect, disconnect, forgetPairing, hub, log, pairNow, pairings, unb64 } from './hub.ts';
 
+/** Hardware-in-the-loop: use the real radio even under the test driver (build with CANADJUST_REAL_BLE=1). */
+const REAL_BLE_ENV = import.meta.env.CANADJUST_REAL_BLE ?? '0';
+const REAL_BLE = REAL_BLE_ENV === '1';
+
 const ok = (text = '') => ({ ok: true, error: '', text });
 const fail = (e: unknown) => ({ ok: false, error: String((e as Error)?.message ?? e), text: '' });
 
@@ -49,9 +53,9 @@ export const connectSources: Pick<
     native.watch('ble.link');
     if (!conn.t.attached && conn.link === 'connecting' && !(conn as { bleStarted?: boolean }).bleStarted) {
       (conn as { bleStarted?: boolean }).bleStarted = true;
-      native.call({ op: 'connect', id });
+      native.call({ real: REAL_BLE, op: 'connect', id });
     }
-    const r = native.call({ op: 'read' }) as unknown as BleRead;
+    const r = native.call({ real: REAL_BLE, op: 'read' }) as unknown as BleRead;
     if (r.data) conn.t.pushBle(unb64(r.data));
     if (r.link === 'ready' && !conn.t.attached) {
       conn.t.mtu = r.mtu;
@@ -61,7 +65,7 @@ export const connectSources: Pick<
         batch.push(b64(bytes));
         // one native call per record: the chunks of a record arrive together
         if (batch.length >= 1) {
-          n.call({ op: 'write', data: batch });
+          n.call({ real: REAL_BLE, op: 'write', data: batch });
           batch = [];
         }
       });
@@ -79,8 +83,8 @@ export const connectSources: Pick<
   bleScan: ([on], _store, _storage, native) => {
     if (!native?.available) return { adapter: 'unavailable', devices: [] };
     native.watch('ble.scan');
-    const st = native.call({ op: 'scan', on }) as { adapter: string };
-    const d = native.call({ op: 'devices' }) as { devices: { id: string; name: string; rssi: number }[] };
+    const st = native.call({ real: REAL_BLE, op: 'scan', on }) as { adapter: string };
+    const d = native.call({ real: REAL_BLE, op: 'devices' }) as { devices: { id: string; name: string; rssi: number }[] };
     return { adapter: st.adapter, devices: d.devices };
   },
 
