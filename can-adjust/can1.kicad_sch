@@ -5,7 +5,7 @@
 	(uuid "d6daea71-de01-43ea-8add-a4f5fcd1360d")
 	(paper "A4")
 	(lib_symbols
-		(symbol "Connector_Generic:Conn_01x02"
+		(symbol "Connector_Generic:Conn_01x03"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -16,7 +16,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "J"
-				(at 0 2.54 0)
+				(at 0 5.08 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -25,7 +25,7 @@
 					)
 				)
 			)
-			(property "Value" "Conn_01x02"
+			(property "Value" "Conn_01x03"
 				(at 0 -5.08 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -57,7 +57,7 @@
 					)
 				)
 			)
-			(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -90,9 +90,9 @@
 					)
 				)
 			)
-			(symbol "Conn_01x02_1_1"
+			(symbol "Conn_01x03_1_1"
 				(rectangle
-					(start -1.27 1.27)
+					(start -1.27 3.81)
 					(end 1.27 -3.81)
 					(stroke
 						(width 0.254)
@@ -100,6 +100,17 @@
 					)
 					(fill
 						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
 					)
 				)
 				(rectangle
@@ -125,7 +136,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 0 0)
+					(at -5.08 2.54 0)
 					(length 3.81)
 					(name "Pin_1"
 						(effects
@@ -143,7 +154,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 -2.54 0)
+					(at -5.08 0 0)
 					(length 3.81)
 					(name "Pin_2"
 						(effects
@@ -153,6 +164,24 @@
 						)
 					)
 					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2919,6 +2948,16 @@
 	)
 	(wire
 		(pts
+			(xy 265.43 82.55) (xy 262.89 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0546166e-8639-4359-b116-3a00486d017b")
+	)
+	(wire
+		(pts
 			(xy 196.85 74.93) (xy 185.42 74.93)
 		)
 		(stroke
@@ -3559,13 +3598,13 @@
 	)
 	(wire
 		(pts
-			(xy 265.43 82.55) (xy 262.89 82.55)
+			(xy 265.43 80.01) (xy 262.89 80.01)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "aa9a141c-e9e0-4c95-821e-046ac82702b9")
+		(uuid "adee1986-6830-4010-88cd-6a880d6748e6")
 	)
 	(wire
 		(pts
@@ -3739,6 +3778,16 @@
 	)
 	(wire
 		(pts
+			(xy 265.43 85.09) (xy 262.89 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c7e0ab61-1718-4530-ad12-94713e84849f")
+	)
+	(wire
+		(pts
 			(xy 242.57 52.07) (xy 247.65 52.07)
 		)
 		(stroke
@@ -3846,16 +3895,6 @@
 			(type default)
 		)
 		(uuid "de118ffc-6c44-401e-97d9-2e24f25b264b")
-	)
-	(wire
-		(pts
-			(xy 265.43 80.01) (xy 262.89 80.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "df03ace4-ee8f-4c97-869d-2b733560b50e")
 	)
 	(wire
 		(pts
@@ -3987,16 +4026,6 @@
 		)
 		(uuid "0630606f-3753-4be4-860f-951fc6447d70")
 	)
-	(label "CAN1_L"
-		(at 262.89 82.55 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "0c938bb1-1a25-49fa-b2c4-1b9a4be234a6")
-	)
 	(label "SPI_MOSI"
 		(at 29.21 52.07 0)
 		(effects
@@ -4026,16 +4055,6 @@
 			(justify right bottom)
 		)
 		(uuid "25412d0e-571e-42b5-9b6d-ac1a9e69a42a")
-	)
-	(label "CAN1_H"
-		(at 262.89 80.01 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "281c7e6a-f797-41b0-b7c7-67afdfed9a02")
 	)
 	(label "CAN1_GND"
 		(at 267.97 67.31 180)
@@ -4076,6 +4095,16 @@
 			(justify right bottom)
 		)
 		(uuid "42b5d4aa-72b1-4ee7-a036-e18fd8b9ea22")
+	)
+	(label "CAN1_L"
+		(at 262.89 82.55 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "44074b93-5644-45dd-aaa7-ca030bcd5082")
 	)
 	(label "SPI_SCK"
 		(at 63.5 114.3 0)
@@ -4146,6 +4175,16 @@
 			(justify left bottom)
 		)
 		(uuid "7ffeae79-a5fc-4711-8053-ebc9e71d41b8")
+	)
+	(label "CAN1_H"
+		(at 262.89 80.01 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8e94ed1a-1b5a-4e1e-bf88-50e74a4d181c")
 	)
 	(label "CAN1_GND"
 		(at 226.06 58.42 180)
@@ -4246,6 +4285,16 @@
 			(justify left bottom)
 		)
 		(uuid "d7dca4c0-bd64-4774-8315-ffcdf1f7083d")
+	)
+	(label "CAN1_GND"
+		(at 262.89 85.09 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d99b8777-d2ca-4e27-9b5e-6b4ebaeabb1d")
 	)
 	(label "CAN1_TXD_5V"
 		(at 171.45 55.88 180)
@@ -5807,85 +5856,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x02")
-		(at 270.51 80.01 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "71c54fd8-0197-4b9a-8973-93d873926a66")
-		(property "Reference" "J10"
-			(at 270.51 77.47 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "CAN1_BUS"
-			(at 270.51 85.09 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "CAN_Pads:CAN_WirePads_1x02_P2.54mm"
-			(at 270.51 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 270.51 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "CAN1 harness solder pads (back side): 1=CAN_H, 2=CAN_L"
-			(at 270.51 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "57ecbd46-f7ab-44a6-97c0-f33793c72573")
-		)
-		(pin "2"
-			(uuid "8dd395ea-d35c-4977-96a4-07775d0740d9")
-		)
-		(instances
-			(project "can-adjust"
-				(path "/31ead29c-f2a0-4b36-8c80-915269651b22/16770ae4-1351-4cd4-a3a5-789c4e148962"
-					(reference "J10")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Interface_CAN_LIN:MCP2518FD-xQBB")
 		(at 60.96 59.69 0)
 		(unit 1)
@@ -7385,6 +7355,79 @@
 			(project "can-adjust"
 				(path "/31ead29c-f2a0-4b36-8c80-915269651b22/16770ae4-1351-4cd4-a3a5-789c4e148962"
 					(reference "FL1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_name "Connector_Generic:Conn_01x03")
+		(lib_id "Connector_Generic:Conn_01x03")
+		(at 270.51 82.55 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "f292d7cc-85d2-463c-8118-45a78c2c6fb7")
+		(property "Reference" "J10"
+			(at 270.51 77.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "CAN1_BUS"
+			(at 270.51 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "CAN_Pads:CAN_WirePads_1x03_P2.54mm"
+			(at 270.51 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Datasheet" ""
+			(at 270.51 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "CAN1 harness solder pads (back side): 1=CAN_H, 2=CAN_L, 3=CAN ground (OBD pin 5)"
+			(at 270.51 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(pin "3"
+			(uuid "74f8ebf0-a887-45a4-8f8a-697fd11a71a6")
+		)
+		(pin "2"
+			(uuid "771ea960-3d13-49ee-b89a-8ebb1bd4ec04")
+		)
+		(pin "1"
+			(uuid "df20c16a-854f-400d-86a0-be3259931a3f")
+		)
+		(instances
+			(project "can-adjust"
+				(path "/31ead29c-f2a0-4b36-8c80-915269651b22/16770ae4-1351-4cd4-a3a5-789c4e148962"
+					(reference "J10")
 					(unit 1)
 				)
 			)
