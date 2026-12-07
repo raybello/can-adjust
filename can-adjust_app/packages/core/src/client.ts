@@ -16,7 +16,7 @@ import {
   Bus,
   Profile,
 } from "./gen/canadjust_pb.ts";
-import { pairBegin, pairFinish, type Pairing, randomBytes, REC_PLAIN, REC_SEALED, Session } from "./session.ts";
+import { pairBegin, pairFinish, type Pairing, type PairState, randomBytes, REC_PLAIN, REC_SEALED, Session } from "./session.ts";
 import type { RecordTransport } from "./transport.ts";
 
 export * from "./gen/canadjust_pb.ts";
@@ -164,14 +164,13 @@ export class DeviceClient {
   }
 
   /** Pair with the device (its pairing window must be open: first boot, or BOOT button held 3 s). */
-  async pair(clientName: string): Promise<Pairing> {
-    const st = pairBegin();
+  /** `st` may be drawn ahead (hosts that only allow randomness at certain moments). */
+  async pair(clientName: string, st: PairState = pairBegin()): Promise<Pairing> {
     const r = await this.body({ case: "pairStart", value: { clientId: st.clientId, clientPub: st.pub, clientName } }, "pair");
     return pairFinish(st, r.devicePub, r.confirm, r.deviceId);
   }
 
-  async authenticate(p: Pairing): Promise<void> {
-    const cn = randomBytes(16);
+  async authenticate(p: Pairing, cn: Uint8Array = randomBytes(16)): Promise<void> {
     const ch = await this.body({ case: "authBegin", value: { clientId: p.clientId, clientNonce: cn } }, "authChallenge");
     const proof = Session.proof(p.ltk, cn, ch.deviceNonce);
     const ok = await this.body({ case: "authProof", value: { mac: proof } }, "authOk");

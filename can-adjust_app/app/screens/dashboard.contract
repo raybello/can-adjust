@@ -1,0 +1,11 @@
+use Live from "../shapes.contract"
+use Heading from "../parts.contract"
+
+component DashboardScreen
+  props
+    live: Live
+    tick: number
+    connect: action
+  view
+    column padding=16 testId="screen-dashboard"
+      Heading(title="Dashboard", detail="")

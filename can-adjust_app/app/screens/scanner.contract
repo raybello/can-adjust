@@ -1,0 +1,10 @@
+use Live from "../shapes.contract"
+use Heading from "../parts.contract"
+
+component ScannerScreen
+  props
+    live: Live
+    tick: number
+  view
+    column padding=16 testId="screen-scanner"
+      Heading(title="Scanner", detail="")
