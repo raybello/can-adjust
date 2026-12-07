@@ -1,10 +1,175 @@
-use Live from "../shapes.contract"
-use Heading from "../parts.contract"
+// Functions: the routines stored on the device for each vehicle, by system,
+// with their safety flags up front; a run view with progress, prompts and abort.
+use Live, Reply, replyText, replyFailed, linkReady from "../shapes.contract"
+use Card, Heading, Empty, Chip, Dim, Mono, Panel from "../parts.contract"
+
+shape VehicleRow
+  vin: string
+  routines: number
+
+shape RoutineRow
+  uuid: string
+  name: string
+  system: string
+  flags: string[]
+  security: bool
+  modifies: bool
+  size: number
+  vin: string
+  local: bool
+
+fn systems(): string[] = ["ECU", "TCM", "ABS", "BCM", "TPMS", "HVAC", "PDU", "BODY", "OTHER"]
 
 component FunctionsScreen
   props
     live: Live
     tick: number
+  state vin = ""
+  state system = "ABS"
+  state chosen = ""
+  state chosenName = ""
+  state chosenSecurity = false
+  state chosenModifies = false
+  state understood = false
+  state skipVin = false
+  resource vehicles = deviceVehicles(live.deviceId, live.routine.state) when linkReady(live) as shape VehicleRow[] else empty()
+  resource list = deviceRoutines(vin, live.routine.state) when linkReady(live) and vin != "" as shape RoutineRow[] else empty()
+  mutation ran as shape Reply
+  mutation answered as shape Reply
+  mutation aborted as shape Reply
+  mutation removed as shape Reply refreshes list, vehicles
+  mutation exported as shape Reply then shareIt
+  derive shown = list.filter(r => r.system == system)
+
+  action pickVin(v: string)
+    vin = v
+  action pickSystem(s: string)
+    system = s
+  action open(r: RoutineRow)
+    chosen = r.uuid
+    chosenName = r.name
+    chosenSecurity = r.security
+    chosenModifies = r.modifies
+    understood = false
+  action close
+    chosen = ""
+  action setUnderstood(b: bool)
+    understood = b
+  action setSkip(b: bool)
+    skipVin = b
+  action run
+    send ran = runRoutineOn(vin, chosen, skipVin)
+  action choose(i: number)
+    send answered = answerPrompt(i)
+  action abort
+    send aborted = abortRun()
+  action remove(uuid: string)
+    send removed = deleteRoutineOn(vin, uuid)
+  action export(uuid: string)
+    send exported = exportRoutine(vin, uuid)
+  action shareIt
+    match exported
+      case some(r)
+        if r.ok
+          share(title=chosenName, files=[r.text])
+      case none
+
   view
-    column padding=16 testId="screen-functions"
-      Heading(title="Functions", detail="")
+    row flex=1 min-height=0 testId="screen-functions"
+      scroll flex=1 min-width=0 min-height=0
+        column gap=12 padding=16
+          Heading(title="Functions", detail="Procedures learned from a scan tool or installed from packages, stored on the device per vehicle. They run without the scan tool.")
+          if not linkReady(live)
+            Empty(title="No device connected", message="Connect a device to see its routines.")
+          else
+            row gap=8 align-items="center" flex-wrap="wrap"
+              text "Vehicle" class=Dim
+              select value=vin change=pickVin aria-label="Vehicle" testId="fn-vin"
+                option "Choose a vehicle" value=""
+                for v in vehicles key=v.vin
+                  option `${v.vin} (${v.routines})` value=v.vin
+              if vehicles.length == 0
+                text "No routines on this device yet. Learn one, or install one from the catalog (Learn screen)." class=Dim
+            row role="tablist" aria-label="System" gap=2 flex-wrap="wrap"
+              for s in systems() key=s
+                button role="tab" aria-selected=(system == s) press=pickSystem(s) testId=`sys-${s}` padding="4px 10px"
+                  background-color=(system == s ? "surface.chip" : "transparent")
+                  text `${s}${list.filter(r => r.system == s).length > 0 ? ` · ${list.filter(r => r.system == s).length}` : ""}`
+            column role="tabpanel" gap=6
+              if vin != "" and shown.length == 0
+                text `No ${system} routines for this vehicle.` class=Dim
+              for r in shown key=r.uuid
+                row class=Panel flex-direction="row" align-items="center" gap=10 flex-wrap="wrap" testId=`routine-${r.name}`
+                  column flex="1 1 14rem" min-width=0 gap=4
+                    text r.name font-weight=600
+                    row gap=4 flex-wrap="wrap"
+                      if r.modifies
+                        Chip(label="Modifies vehicle", tone="warn")
+                      if r.security
+                        Chip(label="Needs 0x27", tone="bad")
+                      for f in r.flags.filter(x => x != "modifies vehicle" and x != "security access") key=f
+                        Chip(label=f, tone="")
+                      Chip(label=`${r.size} B`, tone="")
+                  button press=open(r) buttonStyle="filled" testId=`run-open-${r.name}`
+                    text "Open"
+                  button press=export(r.uuid) aria-label=`Export ${r.name}`
+                    image "symbol:share"
+                  button press=remove(r.uuid) destructive=true aria-label=`Delete ${r.name}`
+                    image "symbol:delete"
+      if chosen != ""
+        column class=RunPanel testId="run-panel"
+          row gap=6 align-items="center"
+            text chosenName font-size=16 font-weight=600 flex=1
+            button press=close aria-label="Close" disabled=live.routine.active
+              image "symbol:close"
+          if chosenSecurity
+            column gap=4 padding=10 border="1px solid tint.bad" border-radius=6 testId="security-note"
+              text "Stops at SecurityAccess (0x27)" font-weight=600 color="tint.bad"
+              text "This procedure unlocks a module with a seed and key. The module sends a new seed every time, so a recorded key cannot work. The routine runs up to that step, then stops and returns every module to its default session." class=Dim
+          if chosenModifies
+            column gap=4 padding=10 border="1px solid tint.warn" border-radius=6
+              text "Changes how the vehicle behaves" font-weight=600 color="tint.warn"
+              text "It writes data, runs module routines or resets modules. Use it only if you understand the procedure, on a stationary vehicle, following the manufacturer's service information. Abort is always available and returns modules to their default session." class=Dim
+          row gap=8 align-items="center"
+            input type="checkbox" checked=understood change=setUnderstood aria-label="I understand" testId="understood"
+            text "I understand and the vehicle is safe to work on"
+          row gap=8 align-items="center"
+            input type="checkbox" switch checked=skipVin change=setSkip aria-label="Skip the VIN check"
+            text "Skip the VIN check" class=Dim
+          row gap=8
+            button press=run buttonStyle="filled" disabled=(not understood or live.routine.active) testId="run"
+              text "Run"
+            button press=abort destructive=true disabled=(not live.routine.active) testId="abort"
+              text "Abort"
+          if replyFailed(ran)
+            text replyText(ran) color="tint.bad" font-size=12
+          if live.routine.state != ""
+            column gap=6 testId="run-state"
+              row gap=8 align-items="center"
+                Chip(label=live.routine.state, tone=(live.routine.state == "done" ? "ok" : live.routine.state == "failed" or live.routine.state == "aborted" ? "bad" : "info"))
+                text `step ${live.routine.step}` class=Dim
+              progress value=live.routine.progress max=100 aria-label="Progress" testId="run-progress"
+              text live.routine.text testId="run-text"
+              if live.routine.state == "prompt"
+                row gap=8 flex-wrap="wrap"
+                  for c, i in live.routine.choices key=c
+                    button press=choose(i) buttonStyle=(i == 0 ? "filled" : "bordered") testId=`choice-${i}`
+                      text c
+              if not live.routine.active and live.routine.result != ""
+                text live.routine.result color=(live.routine.ok ? "tint.ok" : "tint.bad") font-weight=600 testId="run-result"
+          if replyText(aborted) != ""
+            text replyText(aborted) class=Dim
+
+style RunPanel
+  display="flex"
+  flex-direction="column"
+  gap=10
+  width=380
+  padding=14
+  overflow-y="auto"
+  background-color="surface.panel"
+  border-left="1px solid line"
+  @media (max-width: 700px)
+    position="absolute"
+    inset=0
+    width="auto"

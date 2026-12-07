@@ -1,10 +1,227 @@
-use Live from "../shapes.contract"
-use Heading from "../parts.contract"
+// Learn: record a scan tool's procedure through the device, turn it into
+// editable steps, save it to the device; share routines as signed .cadj
+// packages; install from the community catalog.
+use Live, Reply, replyText, replyFailed, linkReady from "../shapes.contract"
+use Card, Heading, Empty, Chip, Dim, Mono, Panel from "../parts.contract"
+
+shape LearnStep
+  index: number
+  op: string
+  text: string
+  detail: string
+  editable: bool
+  value: string
+
+shape LearnState
+  recording: bool
+  frames: number
+  messages: number
+  flags: string[]
+  security: bool
+  modifies: bool
+  notes: string[]
+  steps: LearnStep[]
+  imported: string
+  importedFlags: string[]
+  importedDescription: string
+
+shape CatalogRow
+  path: string
+  uuid: string
+  name: string
+  system: string
+  description: string
+  vehicle: string
+  author: string
+  verified: bool
+  sha: string
+  security: bool
+  modifies: bool
+  flags: string[]
 
 component LearnScreen
   props
     live: Live
     tick: number
+  state name = ""
+  state system = "ABS"
+  state vin = ""
+  state vinPattern = ""
+  state description = ""
+  state author = ""
+  state script = "brake_bleed"
+  state browsing = false
+  resource ls = learnState(floor(tick / 3)) as shape LearnState else empty() transient
+  resource catalog = catalogList() when browsing as shape CatalogRow[] else empty()
+  mutation started as shape Reply
+  mutation stopped as shape Reply
+  mutation simmed as shape Reply
+  mutation edited as shape Reply refreshes ls
+  mutation saved as shape Reply
+  mutation resetDone as shape Reply refreshes ls
+  mutation imported as shape Reply refreshes ls
+  mutation installed as shape Reply
+  mutation fromCatalog as shape Reply refreshes ls
+
+  action editName(v: string)
+    name = v
+  action pickSystem(s: string)
+    system = s
+  action editVin(v: string)
+    vin = v
+  action editPattern(v: string)
+    vinPattern = v
+  action editDescription(v: string)
+    description = v
+  action editAuthor(v: string)
+    author = v
+  action pickScript(s: string)
+    script = s
+  action start
+    send started = learnStart(name, system, (vin == "" ? live.vin : vin))
+  action stop
+    send stopped = learnStop()
+  action simTool
+    send simmed = learnSimTool(script)
+  action editStep(i: number, v: string)
+    send edited = learnEdit(i, v)
+  action removeStep(i: number)
+    send edited = learnRemove(i)
+  action save
+    send saved = learnSave(description, author, vinPattern)
+  action reset
+    send resetDone = learnReset()
+  action choosePackage
+    showPicker("cadj")
+  action pickPackage(files: Picked[])
+    match first(files)
+      case some(f)
+        send imported = importPackage(f.path)
+      case none
+  action install
+    send installed = installImported((vin == "" ? live.vin : vin))
+  action browse
+    browsing = true
+  action installFrom(path: string, sha: string)
+    send fromCatalog = catalogInstall(path, sha, (vin == "" ? live.vin : vin))
+
   view
-    column padding=16 testId="screen-learn"
-      Heading(title="Learn", detail="")
+    scroll flex=1 min-height=0 testId="screen-learn"
+      column gap=12 padding=16 max-width=1100
+        Heading(title="Learn", detail="The device records a scan tool's procedure while it bridges the buses. The app turns it into steps you can review, edit and replay without the tool.")
+        if not linkReady(live)
+          Empty(title="No device connected", message="Connect a device to learn procedures. You can still browse the catalog.")
+        else
+          Card(title="1 · What are you recording?")
+            row gap=8 flex-wrap="wrap"
+              input value=name input=editName placeholder="Name, e.g. Brake bleed" aria-label="Routine name" testId="learn-name" flex="1 1 14rem" min-width=0
+              select value=system change=pickSystem aria-label="System" testId="learn-system"
+                for s in ["ECU", "TCM", "ABS", "BCM", "TPMS", "HVAC", "PDU", "BODY", "OTHER"] key=s
+                  option s value=s
+              input value=vin input=editVin placeholder=(live.vin == "" ? "VIN (read it in the Scanner)" : live.vin) aria-label="VIN" class=Mono flex="1 1 14rem" min-width=0
+          Card(title="2 · Record")
+            row gap=8 align-items="center" flex-wrap="wrap"
+              if ls.recording
+                button press=stop buttonStyle="filled" destructive=true disabled=pending(stopped) testId="learn-stop"
+                  text (pending(stopped) ? "Analyzing…" : "Stop and analyze")
+                text `${ls.frames} frames recorded` class=Mono testId="learn-frames"
+              else
+                button press=start buttonStyle="filled" disabled=(name.trim() == "" or pending(started)) testId="learn-start"
+                  text "Start recording"
+                text "The device goes to Learn mode (pass-through + capture). Then run the procedure on the scan tool." class=Dim
+            if live.sim and ls.recording
+              row gap=8 align-items="center" flex-wrap="wrap" padding=8 border="1px dashed line" border-radius=6
+                text "Simulator: make the simulated scan tool run" class=Dim
+                select value=script change=pickScript aria-label="Simulated tool procedure" testId="learn-script"
+                  for s in ["brake_bleed", "epb_service", "oil_reset", "read_dtcs", "clear_dtcs"] key=s
+                    option s value=s
+                button press=simTool testId="learn-sim-tool"
+                  text "Run on simulated tool"
+            if replyText(started) != "" and not ls.recording and replyFailed(started)
+              text replyText(started) color="tint.bad"
+            if replyText(stopped) != ""
+              text replyText(stopped) color=(replyFailed(stopped) ? "tint.bad" : "tint.ok") testId="learn-result"
+          if ls.steps.length > 0
+            Card(title=`3 · Review ${ls.steps.length} steps`)
+              row gap=4 flex-wrap="wrap"
+                if ls.modifies
+                  Chip(label="Modifies vehicle", tone="warn")
+                if ls.security
+                  Chip(label="Needs 0x27", tone="bad")
+                for f in ls.flags.filter(x => x != "modifies vehicle" and x != "security access") key=f
+                  Chip(label=f, tone="")
+              if ls.security
+                text "This procedure uses SecurityAccess (0x27). Replay stops at that step: the module's seed changes every time, so a recorded key cannot work." color="tint.bad" font-size=12
+              for n in ls.notes key=n
+                text n class=Dim
+              for s in ls.steps key=s.index
+                row gap=8 align-items="flex-start" padding="4px 0" border-bottom="1px solid line" testId=`step-${s.index}`
+                  text `${s.index + 1}` class=Mono color="text.dim" width=28
+                  text s.op font-weight=600 width=110
+                  column flex=1 min-width=0
+                    if s.editable
+                      input value=s.value change=editStep(s.index) aria-label=`Step ${s.index + 1}` testId=`step-edit-${s.index}`
+                    else
+                      text s.text
+                    if s.detail != ""
+                      text s.detail class=Mono color="text.dim" overflow-wrap="anywhere"
+                  button press=removeStep(s.index) aria-label=`Remove step ${s.index + 1}`
+                    image "symbol:minus-circle"
+            Card(title="4 · Save to the device")
+              row gap=8 flex-wrap="wrap"
+                input value=vinPattern input=editPattern placeholder="VIN pattern for sharing, e.g. 1HGCM826*" aria-label="VIN pattern" class=Mono flex="1 1 14rem" min-width=0
+                input value=author input=editAuthor placeholder="Your name (shown in packages)" aria-label="Author" flex="1 1 14rem" min-width=0
+              textarea value=description input=editDescription placeholder="What the routine does, when to use it, what the technician must do" aria-label="Description" rows=2
+              row gap=8
+                button press=save buttonStyle="filled" disabled=pending(saved) testId="learn-save"
+                  text "Compile and save"
+                button press=reset testId="learn-reset"
+                  text "Discard"
+              if replyText(saved) != ""
+                text replyText(saved) color=(replyFailed(saved) ? "tint.bad" : "tint.ok") testId="learn-saved"
+        Card(title="Packages (.cadj)")
+          text "A package holds the routine, its editable steps and the original transcript, signed by its author. The signature is checked before anything reaches the device." class=Dim
+          row gap=8 flex-wrap="wrap"
+            input type="file" id="cadj" change=pickPackage display="none" aria-label="Routine package"
+            button press=choosePackage testId="import-cadj"
+              text "Import .cadj…"
+            button press=browse testId="catalog-browse"
+              text "Browse the community catalog"
+          if replyText(imported) != ""
+            text replyText(imported) color=(replyFailed(imported) ? "tint.bad" : "tint.ok") font-size=12
+          if ls.imported != ""
+            column class=Panel
+              text ls.imported font-weight=600
+              text ls.importedDescription class=Dim
+              row gap=4 flex-wrap="wrap"
+                for f in ls.importedFlags key=f
+                  Chip(label=f, tone=(f == "security access" ? "bad" : f == "modifies vehicle" ? "warn" : ""))
+              button press=install disabled=(not linkReady(live)) buttonStyle="filled" testId="install-imported"
+                text "Install on the device"
+              if replyText(installed) != ""
+                text replyText(installed) color=(replyFailed(installed) ? "tint.bad" : "tint.ok") font-size=12
+          if browsing
+            if pending(catalog)
+              text "Loading the catalog from github.com/raybello/can-adjust…" class=Dim
+            if failed(catalog)
+              text "Couldn't load the catalog. Check the internet connection." color="tint.bad"
+            for c in catalog key=c.uuid
+              row gap=8 align-items="flex-start" padding="6px 0" border-bottom="1px solid line" flex-wrap="wrap" testId=`catalog-${c.name}`
+                column flex="1 1 16rem" min-width=0 gap=2
+                  row gap=6 align-items="center"
+                    text c.name font-weight=600
+                    Chip(label=c.system, tone="")
+                    if c.verified
+                      Chip(label="verified", tone="ok")
+                  text c.description class=Dim
+                  text `${c.vehicle} · by ${c.author}` class=Dim
+                  row gap=4 flex-wrap="wrap"
+                    if c.modifies
+                      Chip(label="Modifies vehicle", tone="warn")
+                    if c.security
+                      Chip(label="Needs 0x27", tone="bad")
+                button press=installFrom(c.path, c.sha) disabled=(not linkReady(live)) testId=`catalog-install-${c.name}`
+                  text "Install"
+            if replyText(fromCatalog) != ""
+              text replyText(fromCatalog) color=(replyFailed(fromCatalog) ? "tint.bad" : "tint.ok") font-size=12
+            text "“Verified” means signed by a maintainer key, not “safe for your vehicle”." class=Dim
