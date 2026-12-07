@@ -5,3 +5,8 @@
 # OS / editor / KiCad local state
 .DS_Store
 *.lck
+# KiCad local file history (its own git repository)
+.history/
+# Xcode per-user state
+xcuserdata/
+*.xcodeproj/project.xcworkspace/
