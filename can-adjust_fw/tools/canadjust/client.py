@@ -230,10 +230,14 @@ class BleTransport(Transport):
         return (await self.cli.read_gatt_char(INFO_UUID)).decode()
 
     async def send(self, rec: bytes) -> None:
+        # one record at a time: concurrent requests must not interleave their GATT writes
+        if not hasattr(self, "_tx_lock"):
+            self._tx_lock = asyncio.Lock()
         stream = struct.pack("<H", len(rec)) + rec
         chunk = self.mtu - 3
-        for i in range(0, len(stream), chunk):
-            await self.cli.write_gatt_char(RX_UUID, stream[i : i + chunk], response=False)
+        async with self._tx_lock:
+            for i in range(0, len(stream), chunk):
+                await self.cli.write_gatt_char(RX_UUID, stream[i : i + chunk], response=False)
 
     async def close(self) -> None:
         await self.cli.disconnect()
@@ -283,6 +287,26 @@ class Client:
         if check and rsp.status != pb.OK:
             raise DeviceError(rsp.status, rsp.error)
         return rsp
+
+    async def ota_push(self, img: bytes, sha256: bytes, signature: bytes, version: str, chunk: int = 1800, window: int = 3, progress=None) -> pb.Response:
+        """Stream an image with up to `window` chunks in flight (the device processes them in
+        order; the first error fails the upload). window=1 is the old stop-and-wait."""
+        await self.request("ota_begin", pb.OtaBegin(size=len(img), sha256=sha256, signature=signature, version=version), timeout=30)
+        inflight: list[asyncio.Task] = []
+        done = 0
+        for off in range(0, len(img), chunk):
+            inflight.append(asyncio.create_task(self.request("ota_chunk", pb.OtaChunk(offset=off, data=img[off : off + chunk]), timeout=60)))
+            await asyncio.sleep(0)  # let the task send in order
+            if len(inflight) >= window:
+                await inflight.pop(0)
+                done += 1
+                if progress:
+                    progress(min(100, done * chunk * 100 // len(img)))
+        for t in inflight:
+            await t
+        if progress:
+            progress(100)
+        return await self.request("ota_end", timeout=60)
 
     async def hello(self) -> pb.HelloRsp:
         return (await self.request("hello", pb.Hello(protocol_version=1, client_name="ca-client.py"))).hello

@@ -303,12 +303,20 @@ export class DeviceClient {
   }
 
   /* ------------------------------------------------------------ OTA */
-  async otaPush(image: Uint8Array, sha256: Uint8Array, signature: Uint8Array, version: string, onProgress?: (pct: number) => void, chunk = 1800) {
+  /** Stream an image with up to `window` chunks in flight; the device applies them in order. */
+  async otaPush(image: Uint8Array, sha256: Uint8Array, signature: Uint8Array, version: string, onProgress?: (pct: number) => void, chunk = 1800, window = 4) {
     await this.request({ case: "otaBegin", value: { size: image.length, sha256, signature, version } }, 30000);
+    const inflight: Promise<unknown>[] = [];
+    let done = 0;
     for (let off = 0; off < image.length; off += chunk) {
-      await this.request({ case: "otaChunk", value: { offset: off, data: image.slice(off, off + chunk) } }, 30000);
-      onProgress?.(Math.round(((off + chunk) / image.length) * 100));
+      inflight.push(this.request({ case: "otaChunk", value: { offset: off, data: image.slice(off, off + chunk) } }, 60000));
+      if (inflight.length >= window) {
+        await inflight.shift();
+        onProgress?.(Math.min(100, Math.round((++done * chunk * 100) / image.length)));
+      }
     }
+    await Promise.all(inflight);
+    onProgress?.(100);
     return this.body({ case: "otaEnd", value: {} }, "ota", 60000);
   }
   otaPull(url: string, size: number, sha256: Uint8Array, signature: Uint8Array, version: string) {

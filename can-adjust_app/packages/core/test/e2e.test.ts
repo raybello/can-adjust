@@ -259,8 +259,13 @@ describe("man-in-the-middle rules", () => {
     await sleep(1000);
     for (let i = 0; i < 40 && (await simState("tool_done")) !== 1; i++) await sleep(250);
     expect(await simState("mil")).toBe(1);
-    const r = await c.rules();
-    expect(r.rules.every((x) => x.hits > 0)).toBe(true);
+    // the UDS clear (0x14) follows the functional clear's 200 ms collection window: wait for it
+    let r = await c.rules();
+    for (let i = 0; i < 20 && !r.rules.every((x) => x.hits > 0); i++) {
+      await sleep(250);
+      r = await c.rules();
+    }
+    expect(r.rules.map((x) => `${x.label}:${x.hits > 0}`)).toEqual(["block OBD clear:true", "block UDS clear:true"]);
     await c.setRules({ defaultAction: RuleAction.RULE_PASS, rules: [] });
   }, 30000);
 });

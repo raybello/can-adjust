@@ -26,7 +26,7 @@
 
 #define TAG "ble"
 #define MAX_CONN 2
-#define RX_CAP 8200
+#define RX_CAP (32 * 1024) /* room for pipelined OTA chunks (window x ~1.8 KB) */
 #define TX_CAP (32 * 1024)
 
 void ble_store_config_init(void);

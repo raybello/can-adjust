@@ -149,13 +149,11 @@ async def main(a) -> int:
         elif a.cmd == "ota":
             img = Path(args[0]).read_bytes()
             meta = json.loads(Path(args[1]).read_text())
-            await c.request("ota_begin", pb.OtaBegin(size=len(img), sha256=bytes.fromhex(meta["sha256"]), signature=bytes.fromhex(meta["signature"]), version=meta["version"]), timeout=30)
-            chunk = 1800
-            for off in range(0, len(img), chunk):
-                await c.request("ota_chunk", pb.OtaChunk(offset=off, data=img[off : off + chunk]), timeout=30)
-                print(f"\r{min(100, (off + chunk) * 100 // len(img))}%", end="", flush=True)
-            print()
-            print((await c.request("ota_end", timeout=60)).ota.msg)
+            t0 = time.time()
+            r = await c.ota_push(img, bytes.fromhex(meta["sha256"]), bytes.fromhex(meta["signature"]), meta["version"],
+                                 window=a.window, progress=lambda p: print(f"\r{p}%", end="", flush=True))
+            dt = time.time() - t0
+            print(f"\n{r.ota.msg}  ({len(img)} bytes in {dt:.1f} s = {len(img) / dt / 1024:.1f} KB/s, window {a.window})")
         else:
             print(f"unknown command {a.cmd}")
             return 2
@@ -175,6 +173,7 @@ if __name__ == "__main__":
     g.add_argument("--ws", default="ws://127.0.0.1:8730/v1", help="WebSocket URL (default: host simulator)")
     ap.add_argument("--name", default="ca_client.py")
     ap.add_argument("--connected", action="store_true", help="pair: choose the Connected profile (Wi-Fi + OTA) instead of Bluetooth-only")
+    ap.add_argument("--window", type=int, default=4, help="ota: chunks in flight (1 = stop-and-wait)")
     ap.add_argument("-v", "--verbose", action="store_true")
     ap.add_argument("cmd")
     ap.add_argument("args", nargs="*")
