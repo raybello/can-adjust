@@ -1,0 +1,50 @@
+name: firmware release
+# Tag fw-vX.Y.Z to publish signed OTA images + manifest.json on GitHub Releases.
+# Secret OTA_SIGNING_KEY: PEM ECDSA P-256 private key (see can-adjust_fw/keys/README.md).
+on:
+  push:
+    tags: ["fw-v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    container: espressif/idf:v5.5.6
+    defaults:
+      run:
+        working-directory: can-adjust_fw
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: production signing key
+        env:
+          OTA_SIGNING_KEY: ${{ secrets.OTA_SIGNING_KEY }}
+        run: |
+          test -n "$OTA_SIGNING_KEY" || { echo "OTA_SIGNING_KEY secret missing"; exit 1; }
+          umask 077
+          printf '%s\n' "$OTA_SIGNING_KEY" > /tmp/ota_priv.pem
+          openssl ec -in /tmp/ota_priv.pem -pubout -out keys/ota_public.pem
+          python3 tools/gen_pubkey_c.py keys/ota_public.pem components/ca_core/src/ota_pubkey.c
+      - name: build + sign
+        run: |
+          . $IDF_PATH/export.sh
+          pip install -q cryptography==46.0.3
+          VERSION="${GITHUB_REF_NAME#fw-v}"
+          echo "$VERSION" > version.txt
+          mkdir -p dist
+          for v in pcb devkit-sim pcb-sim; do
+            idf.py -B build-$v -D SDKCONFIG=build-$v/sdkconfig -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.$v" build
+            python3 tools/check_size.py build-$v/can-adjust.bin
+            cp build-$v/can-adjust.bin dist/can-adjust-$v.bin
+            python3 tools/sign_firmware.py dist/can-adjust-$v.bin --key /tmp/ota_priv.pem --version "$VERSION" --variant $v \
+              --url "https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/can-adjust-$v.bin" --manifest dist/manifest.json
+          done
+          rm -f /tmp/ota_priv.pem
+      - name: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          apt-get update -qq && apt-get install -y -qq gh > /dev/null || true
+          gh release create "$GITHUB_REF_NAME" dist/* --title "Firmware $GITHUB_REF_NAME" --notes "Signed OTA images. Apps read manifest.json." --repo "$GITHUB_REPOSITORY"

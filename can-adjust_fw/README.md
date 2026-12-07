@@ -1,122 +1,83 @@
 # can-adjust
 
-An OBD-II man-in-the-middle hardware device that intercepts CAN bus traffic between a vehicle and a diagnostic scanner, learns diagnostic routines on the fly, and replays them autonomously via a Bluetooth-connected iPhone app.
-
----
-
-## What It Does
-
-```
-[Vehicle OBD-II Port] ←→ [can-adjust PCB] ←→ [Scan Tool]
-                                 ↕
-                          [iPhone App via BLE]
-```
-
-The device physically sits between the car's OBD-II port and any external scan tool. It:
-
-- **Listens** — records all CAN frames exchanged between vehicle and scanner during a live session
-- **Learns** — associates a named routine (e.g. "read ABS fault codes", "live O2 sensor data") with the exact frame sequence observed
-- **Drives** — when no scan tool is connected, re-executes stored routines autonomously and surfaces results over BLE
-- **Routes** — in pass-through mode, transparently bridges both CAN buses while silently capturing everything
-
----
-
-## Project Goals
-
-1. Dump firmware from a cheap commodity OBD-II scanner to understand the raw frame sequences used for reading DTCs and live PIDs — without paying for Autel/dealer-level tools.
-2. Build a general-purpose CAN frame recorder + playback engine that works across makes/models.
-3. Expose control of the device entirely through a native iPhone app over BLE — no laptop required in the field.
-4. Keep the hardware small enough to leave plugged in under the dash without blocking the port.
-
----
-
-## Hardware Summary
-
-| Block | Part | LCSC | Notes |
-|---|---|---|---|
-| MCU + BLE | ESP32-S3-WROOM-1-N8R8 | C2913201 | Dual-core 240 MHz, 8MB flash, 8MB PSRAM, BLE 5.0 |
-| CAN controller 2 | MCP2518FD | via SPI | Second independent CAN bus; ESP32-S3 has only one TWAI peripheral |
-| CAN transceiver — vehicle | ISO1042DWVR (TI) | C2671714 | Integrated CAN + 5000 Vrms isolation, ±70V bus fault |
-| CAN transceiver — scanner | TCAN1051HVDR (TI) | C130130 | AEC-Q100, ±70V bus fault, VIO pin for 3.3V logic |
-| OBD-II connectors | J1962F + J1962M 90° TH | Jiatel / obd2plugs | Female (vehicle) + Male (scanner), right-angle PCB mount |
-| Input protection | SMBJ16A TVS + AO3401A P-FET | C8542 / C15127 | Load dump clamp (40V) + reverse polarity protection |
-| Buck regulator 12V→5V | AP63203Q (Diodes Inc, AEC-Q100) | C191023 (WU) | 32V input, 2A, 22µA Iq — TVS clamps load dump before it |
-| LDO 5V→3.3V | AP2112K-3.3TRG1 | C51118 | 600mA, 55µA Iq, enable pin for power sequencing |
-| Isolated DC-DC | B0505S-1WR3 (Mornsun) | C434686 | 5V→5V isolated 1W for ISO1042 secondary side |
-| Storage | ESP32-S3 on-module 8MB | — | ~6MB free after firmware; fits 600+ routines |
-| Storage (expansion) | W25Q128JVSIQ (Winbond) | C97521 | 16MB QSPI NOR, **DNP footprint** — populate if needed |
-| Form factor | 65 × 38 mm, 2-layer FR4 | — | Fits OBD-II pass-through dongle enclosure |
-
-> **Key architecture note:** The ESP32-S3 has only **one** built-in CAN peripheral (TWAI). A second CAN controller (MCP2518FD via SPI) is required for true man-in-the-middle operation across two independent buses.
-
-Full component rationale, schematic topology, layout rules, and trade-offs: see [DESIGN_SPEC.md](DESIGN_SPEC.md).
-
----
-
-## Repository Layout
+An OBD-II **man-in-the-middle** for CAN / CAN FD: it sits between a vehicle and a
+scan tool, bridges and filters the traffic, learns the scan tool's procedures,
+replays them on its own, and works as a standalone scanner — controlled from
+phone and desktop apps over Bluetooth LE or Wi-Fi.
 
 ```
-can-adjust/
-├── README.md           — this file
-├── DESIGN_SPEC.md      — hardware architecture, BOM, layout rules
-├── AGENT.md            — AI assistant context and project conventions
-├── hardware/
-│   ├── schematic/      — KiCad .kicad_sch files
-│   ├── pcb/            — KiCad .kicad_pcb layout
-│   ├── bom/            — interactive BOM export
-│   └── fab/            — Gerbers, drill files, pick-and-place
-├── firmware/
-│   ├── main/           — ESP-IDF application
-│   ├── components/     — CAN driver, BLE GATT server, routine engine
-│   └── tools/          — firmware extraction helpers, frame analyzers
-└── app/
-    └── ios/            — Swift/SwiftUI iPhone app
+[Vehicle OBD-II] ←CAN1→ [can-adjust: ESP32-S3 + 2× MCP2518FD] ←CAN2→ [Scan tool]
+                                   ↕ BLE / Wi-Fi WebSocket / USB serial
+                         [iOS · Android · macOS · Windows · Linux apps]
 ```
 
----
+| | |
+|---|---|
+| Pass-through | bridges both buses (classic + FD, auto-baud), logs everything, p99 bridge latency < 1 ms (sim) |
+| Rules | pass/block by direction, ID/mask and payload (ISO-TP aware: blocks a whole multi-frame message) |
+| Scanner | VIN, readiness, OBD + UDS DTCs per module, clear, live PIDs, module discovery (11/29-bit) |
+| Learn + replay | records a scan-tool session, compiles it to a routine (polling, tester-present, prompts), replays without the tool; SecurityAccess (0x27) steps stop with an explanation |
+| Catalog | signed `.cadj` routine packages, contributed by pull request (`../catalog`) |
+| Connectivity | pairs over BLE; prefers configured Wi-Fi, falls back to BLE; signed OTA updates |
 
-## Quickstart (for contributors)
+Status, phases and specification: [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md).
 
-### Hardware
-
-1. Install **KiCad 8** or later.
-2. Open `hardware/schematic/can-adjust.kicad_sch`.
-3. Run ERC — all errors must be resolved before layout.
-4. Open `hardware/pcb/can-adjust.kicad_pcb` for layout.
-5. Generate Gerbers to `hardware/fab/` using the JLCPCB preset.
-
-### Firmware
+## Quick start (no hardware)
 
 ```bash
-# Requires ESP-IDF v5.2+
-cd firmware
-idf.py set-target esp32s3
-idf.py build
-idf.py -p /dev/ttyUSB0 flash monitor
+# 1. host build: firmware core + MCP2518FD emulators + simulated car and scan tool
+cmake -S host -B build-host -G Ninja && cmake --build build-host
+ctest --test-dir build-host                         # 6 suites, 93 tests
+./build-host/can-adjust-sim --scenario tool_idle    # ws://localhost:8730/v1, type 'help'
+
+# 2. talk to it
+python3 -m venv tools/.venv && tools/.venv/bin/pip install -r tools/requirements-client.txt
+tools/.venv/bin/python tools/ca_client.py pair --connected
+tools/.venv/bin/python tools/ca_client.py vin
+tools/.venv/bin/python tools/ca_client.py monitor 10
+# or the TypeScript client: cd ../can-adjust_app && bun install && bun packages/core/src/cli.ts status
 ```
 
-### iPhone App
+Scenarios: `idle`, `drive_cycle`, `abs_fault`, `tool_read_dtcs`, `tool_clear_dtcs`,
+`tool_brake_bleed`, `tool_epb_service`, `tool_oil_reset`, `tool_idle`,
+`fd_vehicle`, `ext29`, `baud250`, `bus_errors`, `silent`.
+
+## Firmware (ESP-IDF v5.5.6)
 
 ```bash
-cd app/ios
-open can-adjust.xcodeproj
-# Requires Xcode 16+, iOS 17+ deployment target
+. ~/esp/esp-idf-v5.5.6/export.sh
+# dev kit (Freenove ESP32-S3-WROOM N8R8) running the simulator
+idf.py -B build-devkit -D SDKCONFIG=build-devkit/sdkconfig \
+       -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.devkit-sim" build
+idf.py -B build-devkit -p /dev/cu.usbmodemXXXX flash monitor
+# the can-adjust PCB
+idf.py -B build-pcb -D SDKCONFIG=build-pcb/sdkconfig -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.pcb" build
 ```
 
----
+> **First boot burns one eFuse key block** (BLOCK_KEY5) to derive the NVS
+> encryption key that protects Wi-Fi credentials and pairing keys. This is
+> irreversible but does not affect anything else on the chip.
 
-## Protocol Stack
+Pair: the device is in pairing mode until the first client pairs; afterwards
+hold **BOOT for 3 s** (or type `pair` on the console) to open a 120 s window.
 
+```bash
+tools/.venv/bin/python tools/ca_client.py scan                       # BLE
+tools/.venv/bin/python tools/ca_client.py --ble <address> pair --connected
+tools/.venv/bin/python tools/ca_client.py --ble <address> wifi-add MySSID MyPass 1
+tools/.venv/bin/python tools/ca_client.py --ws ws://ca-xxxxxx.local:8730/v1 status
+tools/.venv/bin/python tools/ca_client.py --serial /dev/cu.usbmodemXXXX status
 ```
-Physical:    CAN 2.0B HS (500 Kbps) — ISO 15765-4
-Transport:   ISO-TP (ISO 15765-2) — segmentation/reassembly
-Application: OBD-II (SAE J1979) — PIDs, DTCs, live data
-             UDS (ISO 14229)     — advanced routines (ECU reset, coding)
-BLE:         GATT custom service — routine management, live stream
-```
 
----
+Serial console commands: `help status mode pair clients log scenario scenarios tool fault reboot factory-reset`.
+
+## Layout
+
+See [`AGENT.md`](AGENT.md). Protocol: [`docs/PROTOCOL.md`](docs/PROTOCOL.md) ·
+routines: [`docs/ROUTINES.md`](docs/ROUTINES.md) · emulator:
+[`docs/EMULATOR.md`](docs/EMULATOR.md) · tests: [`docs/TESTING.md`](docs/TESTING.md).
 
 ## License
 
-MIT — hardware design files (schematic, PCB) are additionally released under CERN-OHL-P v2.
+MIT — hardware design files additionally CERN-OHL-P v2. nanopb (zlib), Unity
+(MIT) and mbedTLS (Apache-2.0) keep their own licenses.

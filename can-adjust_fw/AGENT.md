@@ -1,177 +1,161 @@
-# AGENT.md — can-adjust AI Assistant Context
+# AGENT.md — can-adjust AI assistant context
 
-This file is read by AI coding assistants at the start of every session. It describes the project, its constraints, conventions, and what areas are sensitive.
-
----
-
-## What This Project Is
-
-**can-adjust** is a hardware + firmware + iOS app project. The hardware is a small PCB that sits physically between a vehicle's OBD-II port and a diagnostic scan tool, intercepting CAN bus traffic in both directions. It records diagnostic sequences ("routines"), names them, and can replay them autonomously via Bluetooth from an iPhone app — without a scan tool present.
-
-It is **not** a generic CAN analyzer or a software-only project. The hardware design is the foundation everything else builds on.
+Read this before changing anything. It describes the system, the source of
+truth for hardware facts, conventions, and what is sensitive.
 
 ---
 
-## Repository Structure
+## What this project is
+
+**can-adjust** is an OBD-II man-in-the-middle device: a small PCB between a
+vehicle's OBD-II port (CAN1) and a scan tool (CAN2), with an ESP32-S3 bridging
+the two buses in software. It can:
+
+- **pass through** (bridge everything, log everything),
+- **filter** (pass/block rules, ISO-TP aware; no in-flight rewriting),
+- **learn** a scan tool's procedure (brake bleed, EPB service, resets…) as a routine,
+- act as a **standalone scanner** (VIN, readiness, per-module DTCs, live PIDs, clear),
+- **replay** learned routines with smart replay (request/response matching,
+  tester-present, NRC 0x78, polling loops, prompts) without the scan tool.
+
+Apps (Expo Exact, phase 2) connect over **BLE** (pairing, fallback), **Wi-Fi
+WebSocket** (preferred when configured), or **USB serial** (development).
+
+Plan and status: `docs/IMPLEMENTATION_PLAN.md`.
+
+---
+
+## Repository layout
 
 ```
 can-adjust/
-├── README.md           — project overview, quickstart
-├── DESIGN_SPEC.md      — authoritative hardware spec (components, layout, BOM)
-├── AGENT.md            — this file
-├── hardware/
-│   ├── schematic/      — KiCad .kicad_sch (source of truth for netlist)
-│   ├── pcb/            — KiCad .kicad_pcb (layout)
-│   ├── bom/            — generated BOM exports
-│   └── fab/            — Gerbers + drill + pick-and-place for JLCPCB
-├── firmware/
-│   ├── main/           — ESP-IDF v5.2+ application entry point
-│   ├── components/
-│   │   ├── can_bridge/ — CAN1↔CAN2 transparent bridge + frame logger
-│   │   ├── routine_engine/ — record, store, and replay frame sequences
-│   │   ├── ble_gatt/   — GATT server, custom service, BLE event loop
-│   │   └── mcp2518fd/  — SPI driver for MCP2518FD second CAN controller
-│   └── tools/          — Python scripts: firmware extraction helpers, frame analysis
-└── app/
-    └── ios/            — Swift / SwiftUI iPhone app
+├── can-adjust/            KiCad project (schematic, PCB). can-adjust.net is the SOURCE OF TRUTH for hardware facts.
+├── can-adjust_fw/         firmware (this file lives here)
+│   ├── components/ca_core/   portable C11 core: driver, emulator, sim, engine, ISO-TP, diag, routines, protocol, crypto
+│   ├── components/ca_esp/    ESP32-S3 platform: SPI/INT HAL, NimBLE, Wi-Fi+WebSocket+mDNS, USB serial, NVS, LittleFS, OTA
+│   ├── components/nanopb/    vendored nanopb 0.4.9.1 runtime
+│   ├── main/                 app_main + Kconfig (variants, pin map)
+│   ├── host/                 native build: can-adjust-sim, tests, fuzzers
+│   ├── proto/                canadjust.proto (+ nanopb .options)  — shared with the apps
+│   ├── test/host|fuzz|target|fixtures
+│   ├── tools/                gen_proto.sh, ca_client.py (BLE/serial/WS), sign_firmware.py, check_size.py
+│   ├── keys/                 OTA public key (+ intentionally public DEV private key)
+│   └── docs/                 IMPLEMENTATION_PLAN, PROTOCOL, ROUTINES, EMULATOR, TESTING
+├── can-adjust_app/        bun workspace; packages/core = @canadjust/core (framework-free TS)
+├── catalog/               community routine catalog (.cadj packages + index.json)
+└── .github/workflows/     firmware, app-core, catalog, fw-release
 ```
 
 ---
 
-## Hardware Architecture (read this before touching any firmware or schematic)
+## Hardware (from `can-adjust/can-adjust.net`)
 
-### Two independent CAN FD buses
+| Function | Part / pin |
+|---|---|
+| MCU | **ESP32-S3FH4R2** bare QFN-56 (4 MB in-package flash, 2 MB quad PSRAM) |
+| CAN controllers | 2 × **MCP2518FD** on shared SPI2: SCK 12, MOSI 11, MISO 13 |
+| CAN1 (vehicle) | U2, CS **GPIO10**, INT1/RX **GPIO17**, INT0/TX **GPIO8** |
+| CAN2 (scan tool) | U3, CS **GPIO9**, INT1/RX **GPIO14**, INT0/TX **GPIO7** |
+| Transceivers | **TD501MCANFD** isolated CAN FD (U4, U5) + **MS4553S** per channel |
+| Power | SY8303 buck, TLV75733 LDO |
+| Crystals | 40 MHz (ESP32-S3 and each MCP2518FD) |
+| Buttons | BOOT = GPIO0 (pairing: hold 3 s), EN |
+| CAN2 termination | being added to the schematic; firmware drives `CONFIG_CA_PIN_CAN2_TERM` (default GPIO3) |
+| Spare | GPIO3–6, I2C (SDA 1 / SCL 2), UART0 |
 
-Both CAN buses use **MCP2518FD** CAN FD controllers on a shared SPI bus. The ESP32-S3 TWAI peripheral is **not used** for either bus (it is classic CAN only). These are **independent buses with independent transceivers**:
+There are **no LEDs**: all status goes to the USB serial console and to the apps.
+The MCP2518FD main `INT` pin is not wired; INT0/INT1 are configured as TX/RX
+interrupt outputs (`IOCON.PM0 = PM1 = 0`).
 
-| Bus | Controller | Transceiver | Side |
-|---|---|---|---|
-| CAN1 (vehicle) | MCP2518FD (U2, SPI CS GPIO10) | ISO1042DWVR (U3, isolated) | Vehicle / J1 |
-| CAN2 (scan tool) | MCP2518FD (U8, SPI CS GPIO8) | ISO1042DWVR (U4, isolated) | Scan tool / J2 |
-
-**Do not conflate them.** CAN1 and CAN2 are wired to completely separate 6-pin harness headers. They share only the MCU — not ground, not any signal line. Both controllers have their own 40 MHz crystal.
-
-### Isolation boundary
-
-The MCU is an **isolated island**. Both CAN buses are **galvanically isolated** from the MCU by the two ISO1042s, and the island supply is isolated by U7 (B0505S-2WR3). There are two separate ground domains:
-
-- **ISO_GND** — ESP32-S3, both MCP2518FDs, 3.3 V LDO, ISO1042 logic sides, isolated DC-DC output
-- **BUS_GND** — vehicle and scan tool, input protection, 5 V buck, ISO1042 bus sides, isolated DC-DC input
-
-The scan tool is **not self-powered**: J2.1 receives protected vehicle 12 V through F2, so it shares BUS_GND with the vehicle. The MCU, not the tool, is the isolated domain.
-
-The isolation barrier must never be bridged in software (it's a hardware-only boundary). There is no ESP32 TWAI path in v0.2; the firmware sees CAN frames only over SPI from the two MCP2518FDs.
-
-### Operating modes (firmware concern)
-
-```
-PASS_THROUGH  — CAN1 ↔ CAN2 bridged; all frames logged
-LEARN         — PASS_THROUGH + record frames tagged with a routine ID
-SOLO          — CAN2 drives; CAN1 listens for responses; no scan tool connected
-IDLE          — BLE advertising only; both CAN buses in listen-only mode
-```
-
-State transitions are BLE-commanded (app → device). The device starts in IDLE on power-up and transitions to PASS_THROUGH when a scan tool is detected (bus activity on CAN2 within 2 seconds of power-on) or to SOLO when the app commands a routine execution.
+Dev board: **Freenove ESP32-S3-WROOM (N8R8, octal PSRAM)** runs the
+`devkit-sim` variant (emulated controllers, simulated vehicle + tool).
 
 ---
 
-## Firmware Conventions
+## Firmware architecture
 
-### Language and framework
+```
+engine task (core 1) ── engine_poll(): port service (SPI) → bridge/rules → idstats → rings
+                                         diag client (ISO-TP) · module scan · PID poll · routine VM · auto-baud
+service task (core 0) ── svc_poll(): engine events → responses/events, frame batches, id stats, logs, status
+transports (core 0)  ── NimBLE GATT · esp_http_server WebSocket · USB-Serial-JTAG (COBS)  → svc_on_record()
+sim task (core 0)    ── sim_world_advance(): vbus + MCP2518FD emulators + simulated vehicle/tool (sim variants)
+```
 
-- **C only** for ESP-IDF components. No C++.
-- ESP-IDF v5.2 minimum. Use `idf_component_manager` for external dependencies.
-- FreeRTOS tasks for concurrency — never block the main task.
-- All CAN frame handling happens in ISR-deferred tasks (use `xQueueSendFromISR`).
+- `ca_core` is **portable C11**; it builds unchanged for ESP-IDF and for the host
+  (`host/CMakeLists.txt`). Everything testable lives there.
+- Platform hooks: `ca_platform_now_us/log`, `ca_big_alloc` (PSRAM), mutexes,
+  `ca_random`, and `ca_platform_t` (kv, Wi-Fi, OTA, storage, reboot).
+- Engine ↔ service: frames via lock-free SPSC rings, everything else via the
+  engine event queue; service → engine calls take the engine lock (short).
+- Modes: `IDLE` (both listen-only), `PASS_THROUGH`, `LEARN`, `SCANNER` (device is
+  the tester; tool side listen-only), `ROUTINE`. IDLE → PASS_THROUGH
+  automatically when the scan tool talks (`auto_pass`). Diagnostics refuse to
+  run while a scan tool is active in pass-through.
 
-### CAN frame representation
+### Canonical frame
 
 ```c
-typedef struct {
-    uint32_t id;        // 11-bit standard or 29-bit extended
-    bool     extended;
-    bool     rtr;
-    uint8_t  dlc;
-    uint8_t  data[8];
-    int64_t  timestamp_us;  // esp_timer_get_time()
-    uint8_t  bus;       // 1 = vehicle (TWAI), 2 = scanner (MCP2518FD)
-} can_frame_t;
+typedef struct { uint64_t ts_us; uint32_t id; uint8_t bus, flags, len, rsv; uint8_t data[64]; } ca_frame_t;
+/* bus: 0 vehicle (CAN1), 1 tool (CAN2); flags CA_F_EXT|RTR|FDF|BRS|ESI|TX|BLOCKED; len = bytes (0..64) */
 ```
 
-This struct is the canonical representation across all components. Convert to it immediately on receive; convert from it immediately on transmit.
+Messages longer than a frame go through ISO-TP (`isotp.c`: classic + FD, escape
+lengths up to 4 GiB, default buffers 4095 B for diagnostics, 64 KB in tests).
 
-### Routine storage
+### Protocol + security
 
-Routines are stored in NVS (ESP-IDF Non-Volatile Storage) in a dedicated partition named `"routines"`. Each routine is a key-value pair:
+`proto/canadjust.proto`, one protocol over BLE/WS/serial. Pairing: X25519 →
+HKDF → long-term key; every connection: HMAC challenge-response → AES-128-GCM
+sealed records with replay counters. Pairing window: first boot until the first
+client pairs, BOOT held 3 s, or an authenticated `OpenPairing`. Details:
+`docs/PROTOCOL.md`. NVS is encrypted (HMAC eFuse scheme; Wi-Fi credentials and
+client keys live there).
 
-- Key: `"rtn_XXXX"` where XXXX is a 4-hex-digit routine ID (0001–FFFF)
-- Value: serialized `routine_t` struct (see `components/routine_engine/routine.h`)
+### Routines
 
-Do not use SPIFFS or FAT for routine storage — NVS is atomic and wear-leveling-aware. The external W25Q128 flash chip (if populated) is reserved for large data exports; do not use it for runtime storage.
-
-### BLE GATT service
-
-Custom service UUID: `0000AA00-0000-1000-8000-00805F9B34FB`
-
-| Characteristic | UUID suffix | Properties | Description |
-|---|---|---|---|
-| Frame stream | AA01 | Notify | Live CAN frames (binary, `can_frame_t` serialized) |
-| Routine control | AA02 | Write | Commands: START_LEARN, STOP_LEARN, EXECUTE, DELETE |
-| Routine list | AA03 | Read, Notify | JSON array of stored routine metadata |
-| Device status | AA04 | Read, Notify | Current mode, bus activity flags |
-| VIN | AA05 | Read | Last VIN read from vehicle (SAE J1979 Mode 09 PID 02) |
-
-MTU negotiation: request 247 bytes (BLE 5.0 LE 2M PHY). If negotiation fails, fall back to 20-byte chunking with a custom fragmentation protocol in the frame stream characteristic.
-
-### Timing constraints
-
-- **Bridge latency:** < 5 ms from CAN1 receive to CAN2 transmit (or vice versa) in PASS_THROUGH mode. ISO-TP P2 timeout is 25 ms; the bridge must not cause timeouts.
-- **Routine replay timing:** preserve original inter-frame gaps from recorded timestamps. Do not replay at maximum bus speed — the ECU may not accept requests faster than the original scan tool sent them.
-- **BLE stream:** drop frames rather than backpressure the CAN bridge. BLE is observational, not control-path.
+RTN1 bytecode images (`include/ca/rtn.h`, `docs/ROUTINES.md`), stored on
+LittleFS at `/lfs/veh/<VIN>/<uuid>.rtn`. The compiler is TypeScript
+(`@canadjust/core/routine.ts`); C tests run TS-compiled fixtures. Any request
+with SID 0x27 stops the VM with `RTN_RES_SECURITY` — never try to "replay" a key.
 
 ---
 
-## iOS App Conventions
+## Conventions
 
-- Language: **Swift 5.9+**, SwiftUI, minimum deployment iOS 17.
-- BLE: `CoreBluetooth` framework only. No third-party BLE libraries.
-- The app does **not** connect to the internet. VIN lookup uses a local SQLite database of NHTSA VPIC data (bundled in the app bundle, updated annually).
-- Routine slots are organized by vehicle system: `ECU`, `TCM`, `ABS`, `BCM`, `TPMS`, `HVAC`, `PDU`, `BODY`, `OTHER`. The app shows these as tabs on the routine management screen.
-
----
-
-## What NOT to Do
-
-- **Do not bridge CAN1 and CAN2 at the hardware level.** They must be electrically isolated from each other except through the MCU's software bridge. Connecting them at the schematic level defeats the entire architecture.
-- **Do not add 120 Ω termination on the vehicle-side CAN traces.** The vehicle's ECU network is already terminated; double-terminating reduces the effective impedance to 60 Ω and corrupts frames.
-- **Do not use GPIO 35–42 on the ESP32-S3 for user signals.** These are connected internally to the module's flash and PSRAM.
-- **Do not place copper pours across the ISO1042 isolation boundary.** Maintain ≥ 4 mm clearance between PCB GND and Bus GND pours.
-- **Do not use `mp2517fd` (the old Microchip part) in any firmware references.** The project uses MCP2518FD exclusively. Microchip marked MCP2517FD "not recommended for new designs."
-- **Do not write files to the project directory** unless they belong in `hardware/`, `firmware/`, or `app/`. Do not create top-level analysis documents, notes, or scratchpad files.
+- **C11 only** in firmware. No C++. Errors are `ca_err_t` (negative), never `abort()`.
+- Logging: `CA_LOGx(TAG, ...)`; never `printf` in `ca_core`.
+- No blocking in the engine context; no SPI from the service context.
+- Large buffers via `ca_big_alloc` (PSRAM on device).
+- Every new behaviour in `ca_core` gets a host test (`test/host/test_*.c`, Unity,
+  deterministic virtual clock). Protocol changes: update the `.proto`, run
+  `tools/gen_proto.sh`, `bun run gen` in `can-adjust_app`, and the Python stub
+  generation (see `.github/workflows/firmware.yml`).
+- ESP-IDF pinned to **v5.5.6**.
+- Build variants: `pcb`, `devkit-sim`, `pcb-sim` (`sdkconfig.defaults.<variant>`).
 
 ---
 
-## Key External References
+## What NOT to do
 
-| Resource | URL / Location |
-|---|---|
-| ESP-IDF TWAI driver | `https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/twai.html` |
-| MCP2518FD ESP-IDF driver | `https://github.com/hyndex/MCP2518FD` |
-| ISO1042 datasheet | TI product page, search "ISO1042" |
-| ISO 15765-4 (OBD-II CAN) | SAE standard — defines 500/250 Kbps, 11/29-bit IDs |
-| ISO 15765-2 (ISO-TP) | Defines segmentation/reassembly, P2 timeouts |
-| SAE J1979 | OBD-II service modes and PID definitions |
-| KiCad 8 | `https://www.kicad.org/` — schematic/layout tool |
-| JLCPCB PCBA | `https://jlcpcb.com/` — target PCB fab + assembly |
+- Don't bridge CAN1/CAN2 in hardware or cross the isolation barrier with copper.
+- Don't add termination on CAN1 (vehicle side is terminated by the car).
+- Don't use GPIO 26–32 (in-package flash/PSRAM on FH4R2) or GPIO 33–37 (octal PSRAM on the dev kit) for user signals.
+- Don't change `partitions.csv` offsets without a migration plan (OTA devices in the field).
+- Don't weaken: OTA signature verification, record sealing, replay counters, the pairing window, the 0x27 stop.
+- Don't commit production signing keys. `keys/dev_ota_private.pem` is deliberately public and dev-only.
+- Don't write project files outside `can-adjust/`, `can-adjust_fw/`, `can-adjust_app/`, `catalog/`, `.github/`.
 
 ---
 
-## Design Decisions Log
+## Design decisions log
 
 | Decision | Rationale | Date |
 |---|---|---|
-| ESP32-S3 + MCP2518FD over STM32 + BLE module | BLE built-in reduces integration risk; dual-CAN via SPI is proven (LilyGo T-2CAN-FD) | 2026-10 |
-| ISO1042 (integrated isolated transceiver) over ISO7721 + TCAN1051 | Fewer parts, better CMTI (85 vs 25 kV/µs), single LCSC line item | 2026-10 |
-| AP63203Q + SMBJ16A over LMR36015-Q1 | AP63203Q is on JLCPCB; TVS dependency is manageable and cheap | 2026-10 |
-| On-module flash (DNP external W25Q128) | 8MB on-module is sufficient for 600+ routines; avoids extra PCBA cost | 2026-10 |
-| Pigtail for v0.1 prototype | J1962 connectors not stocked on LCSC; pigtail unblocks bringup | 2026-10 |
+| Netlist is the source of truth for hardware facts | docs had drifted (ISO1042/TCAN1051/WROOM) from the schematic | 2026-12 |
+| Register-level MCP2518FD emulator behind the SPI HAL | the real driver is tested before the PCB exists; same code paths on device | 2026-12 |
+| One portable core + host simulator executable | apps and CI talk to the full firmware without hardware | 2026-12 |
+| Application-layer security on all transports | identical guarantees over BLE, Wi-Fi and USB; no TLS certificates on a LAN | 2026-12 |
+| Routines as validated bytecode (RTN1), compiled in TypeScript | smart replay with loops/prompts; small, safe device VM; editable in the app | 2026-12 |
+| LittleFS for routines (not NVS) | variable-size images, per-vehicle directories | 2026-12 |
+| Expo Exact apps; BLE via per-platform native modules | Exact has no BLE package (Swift/Kotlin/Rust modules) | 2026-12 |

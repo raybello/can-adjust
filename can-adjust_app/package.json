@@ -1,0 +1,10 @@
+{
+  "name": "can-adjust-app",
+  "private": true,
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "gen": "bun run --cwd packages/core gen",
+    "test": "bun run --cwd packages/core test",
+    "typecheck": "bun run --cwd packages/core typecheck"
+  }
+}

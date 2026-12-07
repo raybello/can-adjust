@@ -1,0 +1,67 @@
+menu "can-adjust"
+
+choice CA_VARIANT
+    prompt "Build variant"
+    default CA_VARIANT_DEVKIT_SIM
+    config CA_VARIANT_PCB
+        bool "pcb: real MCP2518FD controllers"
+    config CA_VARIANT_DEVKIT_SIM
+        bool "devkit-sim: ESP32-S3 dev kit, MCP2518FD emulator + simulated vehicle/tool"
+    config CA_VARIANT_PCB_SIM
+        bool "pcb-sim: can-adjust PCB, simulator instead of CAN hardware"
+endchoice
+
+config CA_SIM
+    bool
+    default y if CA_VARIANT_DEVKIT_SIM || CA_VARIANT_PCB_SIM
+
+config CA_SIM_SCENARIO
+    string "Simulator start-up scenario"
+    depends on CA_SIM
+    default "idle"
+
+menu "PCB pin map (from can-adjust.net)"
+    config CA_PIN_SCK
+        int "SPI SCK"
+        default 12
+    config CA_PIN_MOSI
+        int "SPI MOSI"
+        default 11
+    config CA_PIN_MISO
+        int "SPI MISO"
+        default 13
+    config CA_PIN_CAN1_CS
+        int "CAN1 (vehicle) CS"
+        default 10
+    config CA_PIN_CAN1_INT_RX
+        int "CAN1 INT1 (RX)"
+        default 17
+    config CA_PIN_CAN1_INT_TX
+        int "CAN1 INT0 (TX)"
+        default 8
+    config CA_PIN_CAN2_CS
+        int "CAN2 (tool) CS"
+        default 9
+    config CA_PIN_CAN2_INT_RX
+        int "CAN2 INT1 (RX)"
+        default 14
+    config CA_PIN_CAN2_INT_TX
+        int "CAN2 INT0 (TX)"
+        default 7
+    config CA_PIN_CAN2_TERM
+        int "CAN2 termination enable (-1 = not fitted)"
+        default 3
+    config CA_SPI_HZ
+        int "SPI clock (Hz), <= 0.85 x SYSCLK/2"
+        default 17000000
+endmenu
+
+config CA_PIN_BUTTON
+    int "Pairing button (BOOT)"
+    default 0
+
+config CA_WS_PORT
+    int "WebSocket port"
+    default 8730
+
+endmenu

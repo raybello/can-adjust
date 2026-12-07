@@ -1,0 +1,338 @@
+// can-adjust device <-> app protocol, version 1.
+//
+// Transport-independent: the same records flow over BLE (GATT stream), Wi-Fi
+// (WebSocket) and USB serial (COBS). Every record is
+//   PLAIN : 0x01 | HostMsg/DeviceMsg protobuf          (Hello, pairing, auth only)
+//   SEALED: 0x02 | u64 counter (LE) | AES-128-GCM(protobuf) | tag[16]
+// See docs/PROTOCOL.md.
+syntax = "proto3";
+package canadjust.v1;
+
+enum Status {
+  OK = 0;
+  ERR_UNKNOWN = 1;
+  ERR_INVALID = 2;
+  ERR_STATE = 3;
+  ERR_BUSY = 4;
+  ERR_NOT_FOUND = 5;
+  ERR_NO_SPACE = 6;
+  ERR_AUTH = 7;
+  ERR_NOT_PAIRING = 8;
+  ERR_TIMEOUT = 9;
+  ERR_UNSUPPORTED = 10;
+  ERR_BUS = 11;
+  ERR_NRC = 12;
+  ERR_IO = 13;
+}
+
+enum Bus { BUS_VEHICLE = 0; BUS_TOOL = 1; }
+enum Mode { MODE_IDLE = 0; MODE_PASS_THROUGH = 1; MODE_LEARN = 2; MODE_SCANNER = 3; MODE_ROUTINE = 4; }
+enum Profile { PROFILE_UNSET = 0; PROFILE_CONNECTED = 1; PROFILE_BT_ONLY = 2; }
+enum Transport { TRANSPORT_NONE = 0; TRANSPORT_BLE = 1; TRANSPORT_WS = 2; TRANSPORT_SERIAL = 3; }
+
+// ------------------------------------------------------------------ session
+message Hello { uint32 protocol_version = 1; string client_name = 2; }
+message HelloRsp {
+  uint32 protocol_version = 1;
+  string fw_version = 2;
+  string device_id = 3;
+  string variant = 4;          // pcb | devkit-sim | pcb-sim | host
+  bool paired = 5;             // at least one client is paired
+  bool pairing_open = 6;
+  Profile profile = 7;
+  bool sim = 8;
+}
+message PairStart { bytes client_id = 1; bytes client_pub = 2; string client_name = 3; }
+message PairRsp { bytes device_pub = 1; string device_id = 2; bytes confirm = 3; }
+message AuthBegin { bytes client_id = 1; bytes client_nonce = 2; }
+message AuthChallenge { bytes device_nonce = 1; }
+message AuthProof { bytes mac = 1; }
+message AuthOk { bytes mac = 1; }
+
+// ------------------------------------------------------------------ system
+message Empty {}
+message SetTime { uint64 unix_ms = 1; }
+message OpenPairing { uint32 seconds = 1; }
+message ClientInfo { bytes client_id = 1; string name = 2; bool connected = 3; }
+message Clients { repeated ClientInfo clients = 1; }
+message RevokeClient { bytes client_id = 1; }
+
+message BusConfig {
+  Bus bus = 1;
+  uint32 nominal_bps = 2;
+  uint32 data_bps = 3;
+  bool fd = 4;
+  bool auto_baud = 5;
+  bool termination = 6;
+}
+message BusConfigs { repeated BusConfig buses = 1; bool auto_pass = 2; }
+
+message BusStatus {
+  Bus bus = 1;
+  BusConfig config = 2;
+  bool up = 3;
+  bool active = 4;
+  bool autobaud_running = 5;
+  uint32 state = 6;            // 0 error-active, 1 warning, 2 passive, 3 bus-off
+  uint32 tec = 7;
+  uint32 rec = 8;
+  uint32 rx_total = 9;
+  uint32 tx_total = 10;
+  uint32 errors = 11;
+  uint32 overflows = 12;
+  uint32 rx_fps = 13;
+  uint32 tx_fps = 14;
+  uint32 load_x10 = 15;        // bus load in 0.1 %
+  uint32 blocked_total = 16;
+}
+
+message DeviceStatus {
+  Mode mode = 1;
+  repeated BusStatus buses = 2;
+  uint32 uptime_s = 3;
+  uint32 heap_free = 4;
+  uint32 psram_free = 5;
+  Transport transport = 6;     // of the requesting link
+  bool wifi_connected = 7;
+  string ip = 8;
+  string ssid = 9;
+  Profile profile = 10;
+  uint32 lat_p99_us = 11;
+  uint32 lat_max_us = 12;
+  bool sim = 13;
+  string scenario = 14;
+  uint32 clients_connected = 15;
+  bool tool_active = 16;
+  bool routine_active = 17;
+  uint32 ids_tracked = 18;
+  uint32 frames_dropped = 19;
+  string fw_version = 20;
+  string vin = 21;             // last VIN read from the vehicle
+  bool pairing_open = 22;
+  uint32 storage_used = 23;
+  uint32 storage_total = 24;
+}
+
+// ------------------------------------------------------------------ connectivity
+message SetProfile { Profile profile = 1; }
+message WifiNet { string ssid = 1; int32 rssi = 2; bool secure = 3; uint32 priority = 4; }
+message WifiNets { repeated WifiNet nets = 1; }
+message AddWifi { string ssid = 1; string psk = 2; uint32 priority = 3; }
+message ForgetWifi { string ssid = 1; }
+
+// ------------------------------------------------------------------ bus / mode / rules
+message SetBusConfig { BusConfig config = 1; bool auto_pass = 2; bool set_auto_pass = 3; }
+message AutoBaud { Bus bus = 1; }
+message AutoBaudResult { Bus bus = 1; bool found = 2; uint32 nominal_bps = 3; uint32 data_bps = 4; bool fd = 5; }
+message SetMode { Mode mode = 1; }
+
+enum RuleAction { RULE_PASS = 0; RULE_BLOCK = 1; }
+enum RuleDir { DIR_BOTH = 0; DIR_V2T = 1; DIR_T2V = 2; }
+message Rule {
+  uint32 id = 1;
+  RuleDir dir = 2;
+  RuleAction action = 3;
+  bool enabled = 4;
+  bool ext = 5;
+  uint32 can_id = 6;
+  uint32 mask = 7;
+  bool match_payload = 8;
+  bool isotp_offset = 9;
+  uint32 payload_offset = 10;
+  uint32 payload_value = 11;
+  uint32 payload_mask = 12;
+  uint32 hits = 13;
+  string label = 14;
+}
+message RuleSet { RuleAction default_action = 1; repeated Rule rules = 2; }
+
+// ------------------------------------------------------------------ streams
+message FrameFilter {
+  uint32 bus_mask = 1;         // bit0 vehicle, bit1 tool; 0 = both
+  repeated uint32 ids = 2;     // when non-empty: only these ids
+  uint32 max_fps = 3;          // 0 = unlimited (best effort)
+}
+message Subscribe {
+  bool frames = 1;
+  FrameFilter filter = 2;
+  bool id_stats = 3;
+  uint32 stats_hz = 4;         // default 10
+  bool device_log = 5;
+  bool learn = 6;
+}
+// Packed records: u8 flags | u8 bus | u32 id | u8 len | u24 ts_offset_us | data[len]
+message FrameBatch { uint32 seq = 1; uint64 base_ts_us = 2; uint32 count = 3; uint32 dropped = 4; bytes records = 5; bool learn = 6; }
+message IdStat {
+  Bus bus = 1;
+  uint32 id = 2;
+  bool ext = 3;
+  bool fd = 4;
+  uint32 count = 5;
+  uint32 rate_x10 = 6;
+  uint32 age_ms = 7;
+  bytes data = 8;
+  uint64 change_mask = 9;
+  bool tx = 10;
+  bool blocked = 11;
+}
+message IdStats { uint32 seq = 1; bool full = 2; uint32 total = 3; repeated IdStat stats = 4; }
+message DeviceLog { uint32 level = 1; string tag = 2; string msg = 3; uint64 ts_us = 4; }
+message ModeChanged { Mode mode = 1; }
+message BusEvent { Bus bus = 1; string kind = 2; }
+
+// ------------------------------------------------------------------ diagnostics
+message DiagResponse { uint32 rx_id = 1; bytes data = 2; }
+message RawRequest {          // generic: functional (OBD) or physical (UDS/KWP) request
+  bool functional = 1;
+  bool ext = 2;
+  uint32 tx_id = 3;
+  uint32 rx_id = 4;
+  bytes data = 5;
+  uint32 timeout_ms = 6;
+}
+message RawResult { Status status = 1; repeated DiagResponse responses = 2; }
+message ScanModules { bool include_29bit = 1; }
+message Module { uint32 tx_id = 1; uint32 rx_id = 2; bool ext = 3; }
+message Modules { repeated Module modules = 1; }
+message ReadVinRsp { string vin = 1; }
+message Dtc { uint32 code = 1; uint32 status = 2; uint32 ecu = 3; bool uds = 4; string text = 5; }
+message ReadDtc { uint32 kind = 1; uint32 tx_id = 2; uint32 rx_id = 3; bool ext = 4; } // kind: 0 stored 1 pending 2 permanent; tx_id 0 => OBD functional
+message DtcList { repeated Dtc dtcs = 1; }
+message ClearDtc { uint32 tx_id = 1; uint32 rx_id = 2; bool ext = 3; }               // tx_id 0 => OBD mode 04 functional
+message PollPids { uint32 tx_id = 1; bool ext = 2; bytes pids = 3; uint32 interval_ms = 4; }
+message Signals { uint64 ts_us = 1; repeated DiagResponse responses = 2; }
+
+// ------------------------------------------------------------------ routines
+message VehicleInfo { string vin = 1; uint32 routines = 2; }
+message Vehicles { repeated VehicleInfo vehicles = 1; }
+message ListRoutines { string vin = 1; }
+message RoutineInfo { bytes uuid = 1; string name = 2; uint32 system = 3; uint32 flags = 4; uint32 size = 5; string vin = 6; }
+message Routines { repeated RoutineInfo routines = 1; }
+message PutRoutine { string vin = 1; bytes uuid = 2; uint32 offset = 3; uint32 total = 4; bytes chunk = 5; }
+message GetRoutine { string vin = 1; bytes uuid = 2; uint32 offset = 3; }
+message RoutineChunk { uint32 offset = 1; uint32 total = 2; bytes chunk = 3; }
+message DeleteRoutine { string vin = 1; bytes uuid = 2; }
+message RunRoutine { string vin = 1; bytes uuid = 2; bool skip_vin_check = 3; }
+message RoutineEvent {
+  uint32 state = 1;            // 1 running 2 prompt 3 done 4 failed 5 aborted
+  uint32 step = 2;
+  uint32 progress = 3;
+  string text = 4;
+  repeated string choices = 5;
+  uint32 result = 6;           // RTN_RES_*
+  uint32 nrc = 7;
+}
+message RoutineInput { uint32 choice = 1; }
+message LearnFetch { uint32 max = 1; }
+
+// ------------------------------------------------------------------ ota
+message OtaBegin { uint32 size = 1; bytes sha256 = 2; bytes signature = 3; string version = 4; }
+message OtaChunk { uint32 offset = 1; bytes data = 2; }
+message OtaPull { string url = 1; bytes sha256 = 2; bytes signature = 3; uint32 size = 4; string version = 5; }
+message OtaStatus { uint32 state = 1; uint32 progress = 2; string msg = 3; } // 0 idle 1 receiving 2 verifying 3 ready-reboot 4 failed
+
+// ------------------------------------------------------------------ simulator (sim builds only)
+message SimControl { string scenario = 1; string fault = 2; string tool_script = 3; }
+message SimStatus { string status = 1; repeated string scenarios = 2; }
+
+// ------------------------------------------------------------------ envelopes
+message HostMsg {
+  uint32 id = 1;
+  oneof body {
+    Hello hello = 10;
+    PairStart pair_start = 11;
+    AuthBegin auth_begin = 12;
+    AuthProof auth_proof = 13;
+    Empty get_status = 20;
+    SetTime set_time = 21;
+    Empty reboot = 22;
+    Empty factory_reset = 23;
+    OpenPairing open_pairing = 24;
+    Empty list_clients = 25;
+    RevokeClient revoke_client = 26;
+    SetProfile set_profile = 30;
+    Empty scan_wifi = 31;
+    AddWifi add_wifi = 32;
+    ForgetWifi forget_wifi = 33;
+    Empty list_wifi = 34;
+    Empty get_bus_config = 40;
+    SetBusConfig set_bus_config = 41;
+    AutoBaud auto_baud = 42;
+    SetMode set_mode = 43;
+    Empty get_rules = 44;
+    RuleSet set_rules = 45;
+    Subscribe subscribe = 50;
+    RawRequest raw_request = 60;
+    ScanModules scan_modules = 61;
+    Empty read_vin = 62;
+    Empty read_readiness = 63;
+    ReadDtc read_dtc = 64;
+    ClearDtc clear_dtc = 65;
+    PollPids poll_pids = 66;
+    Empty list_vehicles = 70;
+    ListRoutines list_routines = 71;
+    PutRoutine put_routine = 72;
+    GetRoutine get_routine = 73;
+    DeleteRoutine delete_routine = 74;
+    RunRoutine run_routine = 75;
+    RoutineInput routine_input = 76;
+    Empty abort_routine = 77;
+    LearnFetch learn_fetch = 78;
+    OtaBegin ota_begin = 80;
+    OtaChunk ota_chunk = 81;
+    Empty ota_end = 82;
+    OtaPull ota_pull = 83;
+    SimControl sim_control = 90;
+  }
+}
+
+message Response {
+  uint32 id = 1;
+  Status status = 2;
+  string error = 3;
+  oneof body {
+    HelloRsp hello = 10;
+    PairRsp pair = 11;
+    AuthChallenge auth_challenge = 12;
+    AuthOk auth_ok = 13;
+    DeviceStatus status_rsp = 20;
+    Clients clients = 25;
+    WifiNets wifi_nets = 31;
+    BusConfigs bus_configs = 40;
+    AutoBaudResult auto_baud = 42;
+    RuleSet rules = 44;
+    RawResult raw = 60;
+    Modules modules = 61;
+    ReadVinRsp vin = 62;
+    RawResult readiness = 63;
+    DtcList dtcs = 64;
+    Vehicles vehicles = 70;
+    Routines routines = 71;
+    RoutineChunk routine_chunk = 73;
+    FrameBatch learn_frames = 78;
+    OtaStatus ota = 80;
+    SimStatus sim = 90;
+  }
+}
+
+message Event {
+  oneof body {
+    FrameBatch frames = 1;
+    IdStats id_stats = 2;
+    DeviceLog log = 3;
+    ModeChanged mode = 4;
+    BusEvent bus = 5;
+    Signals signals = 6;
+    RoutineEvent routine = 7;
+    AutoBaudResult auto_baud = 8;
+    OtaStatus ota = 9;
+    DeviceStatus status = 10;
+  }
+}
+
+message DeviceMsg {
+  oneof m {
+    Response rsp = 1;
+    Event evt = 2;
+  }
+}

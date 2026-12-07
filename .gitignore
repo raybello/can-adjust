@@ -1,0 +1,7 @@
+# local secrets (Wi-Fi credentials for on-target tests, signing keys)
+.env
+.env.*
+*.pem.local
+# OS / editor / KiCad local state
+.DS_Store
+*.lck

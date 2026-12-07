@@ -1,0 +1,16 @@
+(version 2)
+
+(rule "fine_pitch_pads_same_footprint"
+	(condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent")
+	(constraint clearance (min 0.15mm))
+)
+
+(rule "J9_edge_header_0p3mm"
+	(condition "A.memberOfFootprint('J9')")
+	(constraint edge_clearance (min 0.3mm))
+)
+
+(rule "J8_edge_header_0p3mm"
+	(condition "A.memberOfFootprint('J8')")
+	(constraint edge_clearance (min 0.3mm))
+)
