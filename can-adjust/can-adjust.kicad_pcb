@@ -8016,14 +8016,14 @@
 		(layer "F.Cu")
 		(uuid "2fe014f9-3109-417b-a3a5-33ecd670a55f")
 		(transform
-			(translate 149.9586 102.77)
+			(translate 149.9586 102.78)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C11"
-			(at 0 -1.27 0)
+			(at 0 -1.28 0)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "4fc96eee-f92e-41a6-bd89-a8f7b85cee4e")
@@ -8035,7 +8035,7 @@
 			)
 		)
 		(property "Value" "1uF"
-			(at 0 1.05 0)
+			(at 0 1.04 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "3f42dd00-0957-4a87-9399-7fa41269eed2")
@@ -8047,7 +8047,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 -0.11 0)
+			(at 0 -0.12 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "768f926a-d8d5-40fd-bdb8-fa642dd04116")
@@ -8058,7 +8058,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
-			(at 0 -0.11 0)
+			(at 0 -0.12 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "3507f69c-591b-4fd2-acc8-194dac8e2b55")
@@ -8072,7 +8072,7 @@
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "0902988f-57fe-4d07-b407-539054d9b407")
+			(uuid "21f675d2-e774-4a4b-abfd-a7021e4c0107")
 			(effects
 				(font
 					(size 1 1)
