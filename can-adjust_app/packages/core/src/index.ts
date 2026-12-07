@@ -7,3 +7,6 @@ export * from "./session.ts";
 export * from "./transport.ts";
 export * from "./link.ts";
 export * from "./live.ts";
+export * from "./draw.ts";
+export * from "./signals.ts";
+export * from "./services.ts";
