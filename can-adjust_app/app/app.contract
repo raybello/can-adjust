@@ -1,0 +1,98 @@
+// M2.0 spike view: connect to the simulator over WebSocket, authenticate,
+// stream frames, and draw the heat map on a canvas.
+shape Feed
+  status: string
+  error: string
+
+shape Auth
+  ok: bool
+  error: string
+  deviceId: string
+  fw: string
+
+shape BleDevice
+  id: string
+  name: string
+  rssi: number
+
+shape BleScan
+  adapter: string
+  devices: BleDevice[]
+
+shape Live
+  frames: number
+  fps: number
+  dropped: number
+  ids: number
+  queued: number
+  inflight: number
+  pumpMs: number
+  draws: number
+  drawMs: number
+
+component App
+  state url = "ws://127.0.0.1:8730/v1"
+  state connected = false
+  state attempt = 0
+  state synthetic = 0
+  state bleOn = false
+  state bleId = ""
+  resource ws = link(url, attempt) when connected and bleId == "" as shape Feed else empty() transient
+  resource ble = bleLink(bleId, attempt) when connected and bleId != "" as shape Feed else empty() transient
+  resource scan = bleScan(bleOn) when bleOn as shape BleScan else empty() transient
+  derive feed = bleId == "" ? ws : ble
+  mutation authed as shape Auth then afterAuth
+  mutation simmed as shape Auth
+  mutation live as shape Live
+  derive liveText = match live { case some(l) => `${l.frames} frames · ${l.fps} fps · ${l.ids} ids · dropped ${l.dropped} · queued ${l.queued} · inflight ${l.inflight} · pump ${l.pumpMs} ms · draws ${l.draws} (${l.drawMs} ms)`, case none => "no data" }
+  derive authText = match authed { case some(a) => (a.ok ? `authenticated ${a.deviceId} fw ${a.fw}` : `auth failed: ${a.error}`), case none => "" }
+
+  task pumpTick when connected
+    every(50, tick)
+  task authOnOpen when connected and feed.status == "open" key=attempt
+    after(10, doAuth)
+
+  action tick
+    send live = pump(synthetic)
+  action doAuth
+    send authed = authenticate(attempt)
+  action afterAuth
+    send simmed = sim("drive_cycle")
+  action editUrl(v: string)
+    url = v
+  action connect
+    attempt = attempt + 1
+    connected = true
+  action disconnect
+    connected = false
+  action scanBle
+    bleOn = not bleOn
+  action pickBle(id: string)
+    bleId = id
+    bleOn = false
+    attempt = attempt + 1
+    connected = true
+  action load300
+    synthetic = 300
+
+  view
+    column testId="root" gap=8 padding=12 height="100%"
+      row gap=8 align-items="center"
+        input value=url input=editUrl aria-label="Device URL" testId="url" flex=1 min-width=0
+        button press=connect testId="connect"
+          text "Connect"
+        button press=disconnect testId="disconnect"
+          text "Disconnect"
+        button press=load300 testId="load300"
+          text "300 IDs"
+      row gap=8 align-items="center"
+        button press=scanBle testId="scan"
+          text (bleOn ? "Stop scan" : "Scan BLE")
+        text `adapter: ${scan.adapter}`
+        for d in scan.devices key=d.id
+          button press=pickBle(d.id) testId=`ble-${d.name}`
+            text `${d.name} ${d.rssi}`
+      text `link: ${feed.status} ${feed.error}` testId="status"
+      text authText testId="auth"
+      text liveText testId="live" font-family="monospace"
+      canvas surface=heat(synthetic) flex=1 min-height=200 width="100%" testId="heat"

@@ -39,7 +39,7 @@ type EventValue<C extends EventCase> = Extract<Event["body"], { case: C }>["valu
 export class DeviceClient {
   private nextId = 1;
   private session?: Session;
-  private pending = new Map<number, { resolve: (r: Response) => void; reject: (e: Error) => void; timer: ReturnType<typeof setTimeout> }>();
+  private pending = new Map<number, { resolve: (r: Response) => void; reject: (e: Error) => void; timer?: ReturnType<typeof setTimeout>; deadline: number; what: string }>();
   private listeners = new Map<string, Set<(v: any) => void>>();
   private closed = false;
 
@@ -48,7 +48,7 @@ export class DeviceClient {
     transport.onClose((reason) => {
       this.closed = true;
       for (const p of this.pending.values()) {
-        clearTimeout(p.timer);
+        if (p.timer !== undefined) clearTimeout(p.timer);
         p.reject(new Error(`connection closed: ${reason ?? ""}`));
       }
       this.pending.clear();
@@ -88,7 +88,7 @@ export class DeviceClient {
       const p = this.pending.get(msg.m.value.id);
       if (p) {
         this.pending.delete(msg.m.value.id);
-        clearTimeout(p.timer);
+        if (p.timer !== undefined) clearTimeout(p.timer);
         p.resolve(msg.m.value);
       }
     } else if (msg.m.case === "evt" && msg.m.value.body.case) {
@@ -111,15 +111,37 @@ export class DeviceClient {
       rec = this.session.seal(pb);
     }
     const rsp = await new Promise<Response>((resolve, reject) => {
-      const timer = setTimeout(() => {
-        this.pending.delete(id);
-        reject(new Error(`timeout waiting for ${body.case}`));
-      }, timeoutMs);
-      this.pending.set(id, { resolve, reject, timer });
+      // Hosts without ambient timers (Exact data modules outside an answer) refuse
+      // setTimeout; there `tick()` enforces the deadline instead.
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      try {
+        timer = setTimeout(() => this.expire(id), timeoutMs);
+      } catch {
+        timer = undefined;
+      }
+      this.pending.set(id, { resolve, reject, timer, deadline: Date.now() + timeoutMs, what: body.case });
       this.transport.send(rec);
     });
     if (rsp.status !== Status.OK && !allowError) throw new DeviceError(rsp.status, rsp.error);
     return rsp;
+  }
+
+  private expire(id: number): void {
+    const p = this.pending.get(id);
+    if (!p) return;
+    this.pending.delete(id);
+    if (p.timer !== undefined) clearTimeout(p.timer);
+    p.reject(new Error(`timeout waiting for ${p.what}`));
+  }
+
+  /** Reject requests whose deadline passed (for hosts where setTimeout is unavailable). */
+  tick(now = Date.now()): void {
+    for (const [id, p] of this.pending) if (now >= p.deadline) this.expire(id);
+  }
+
+  /** Requests still waiting for a response. */
+  get inFlight(): number {
+    return this.pending.size;
   }
 
   private async body<C extends NonNullable<Response["body"]["case"]>>(

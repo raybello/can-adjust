@@ -5,6 +5,15 @@
     "": {
       "name": "can-adjust-app",
     },
+    "app": {
+      "name": "@canadjust/app",
+      "dependencies": {
+        "@bufbuild/protobuf": "2",
+        "@noble/ciphers": "^2.4.0",
+        "@noble/curves": "^2.5.0",
+        "@noble/hashes": "^2.5.0",
+      },
+    },
     "packages/core": {
       "name": "@canadjust/core",
       "version": "0.1.0",
@@ -47,6 +56,8 @@
     "@bufbuild/protoc-gen-es": ["@bufbuild/protoc-gen-es@2.17.0", "", { "dependencies": { "@bufbuild/protobuf": "2.17.0", "@bufbuild/protoplugin": "2.17.0" }, "bin": { "protoc-gen-es": "bin/protoc-gen-es" } }, "sha512-Uk8Hx145z76lDOEPhWChy53jtKITUnqG0vASuOiRybbZbBbx4oho9JDqt8QZsHemeTCNl6q4yy4Qpc2iV5outQ=="],
 
     "@bufbuild/protoplugin": ["@bufbuild/protoplugin@2.17.0", "", { "dependencies": { "@bufbuild/protobuf": "2.17.0", "@typescript/vfs": "^1.6.2", "typescript": "5.4.5" } }, "sha512-4ExU8AGygKkwIx3U8D5kyBOn9rcCM1qnj4wCP95RbP1CRe73QvVGHQ/lOp6IQiyvQMh9BGrYGht+ZDa8gwC2fg=="],
+
+    "@canadjust/app": ["@canadjust/app@workspace:app"],
 
     "@canadjust/core": ["@canadjust/core@workspace:packages/core"],
 

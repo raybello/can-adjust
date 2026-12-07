@@ -1,0 +1,33 @@
+{
+  "host": {
+    "web": {},
+    "macos": {
+      "minimumOS": "14.0",
+      "window": {
+        "width": 900,
+        "height": 700
+      }
+    }
+  },
+  "deploy": {
+    "store": {
+      "web": "0",
+      "macos": "0"
+    }
+  },
+  "$schema": ".exact/checkout/scripts/app.schema.json",
+  "name": "can-adjust",
+  "short_name": "can-adjust",
+  "id": "io.github.raybello.canadjust",
+  "start_url": "/",
+  "display": "standalone",
+  "app": {
+    "id": "io.github.raybello.canadjust",
+    "name": "can-adjust"
+  },
+  "typescript": {
+    "sources": {
+      "core": "../packages/core/src"
+    }
+  }
+}

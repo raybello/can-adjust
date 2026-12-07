@@ -1,0 +1,3 @@
+test "the spike screen renders"
+  expect tree has "root"
+  expect tree has "heat"
