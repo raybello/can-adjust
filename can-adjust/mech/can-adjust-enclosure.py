@@ -21,6 +21,7 @@ P = [  # name, expression
     ("m_open_w", "41 mm"), ("m_open_h", "18 mm"), ("m_fl_w", "49 mm"), ("m_fl_h", "23 mm"), ("m_fl_d", "6 mm"),
     ("f_open_w", "45 mm"), ("f_open_h", "19 mm"), ("f_fl_w", "51 mm"), ("f_fl_h", "25 mm"), ("f_fl_d", "6 mm"),
     ("Ht", "16 mm"), ("Hb", "16 mm"), ("r_in", "2.5 mm"), ("r_out", "4 mm"), ("edge_ch", "1 mm"),
+    ("shroud_l", "18 mm"), ("socket_l", "14 mm"), ("pcb_r", "2 mm"),
     ("W", "cav_w + 2*side"),
     ("L", "2*wall + m_fl_d + wire + 2*pcb_d + gap + wire + f_fl_d"),
 ]
@@ -111,5 +112,19 @@ if stage in ("all", "7"):
     cmds.append({"command": "solid.chamfer", "params": {"edges": [[0, 0, 0]], "distance": "edge_ch", "name": "Bottom rim chamfer"}})
     cmds[-2]["params"]["edges"] = [[20, -43.9, 16]]
     cmds[-1]["params"]["edges"] = [[20, -43.9, -16]]
+
+if stage in ("all", "8"):
+    # stand-in models (separate bodies, not joined to the enclosure) - move them freely
+    pocket("PCB1 model", "-pcb_t", "-pcb_w/2", y_p1a, "pcb_w/2", y_p1b, "pcb_t", True, op="new", r="pcb_r", body_name="PCB1 CAN")
+    pocket("PCB2 model", "-pcb2_dz - pcb_t", "-pcb_w/2", y_p2a, "pcb_w/2", y_p2b, "pcb_t", True, op="new", r="pcb_r", body_name="PCB2 MCU")
+    MO, FO = ["OBD male"], ["OBD female"]
+    pocket("Male base", "-m_fl_h/2 + 0.3", "-m_fl_w/2 + 0.3", f"{y_mfl0} + 0.1", "m_fl_w/2 - 0.3", f"{y_mfl1} - 0.1", "m_fl_h - 0.6", True, op="new", r="2 mm", body_name="OBD male")
+    pocket("Male shroud", "-m_open_h/2 + 0.5", "-m_open_w/2 + 0.5", f"{y_mfl0} + 0.1 - shroud_l", "m_open_w/2 - 0.5", f"{y_mfl0} + 0.1", "m_open_h - 1", True, op="join", r="2 mm", targets=MO)
+    pocket("Male cable", "-2 mm", "-10 mm", f"{y_mfl1} - 0.1", "10 mm", f"{y_mfl1} + 4", "4 mm", True, op="join", r="1 mm", targets=MO)
+    pocket("Female base", "-f_fl_h/2 + 0.3", "-f_fl_w/2 + 0.3", f"{y_ffl0} + 0.1", "f_fl_w/2 - 0.3", f"{y_ffl1} - 0.1", "f_fl_h - 0.6", True, op="new", r="2 mm", body_name="OBD female")
+    pocket("Female socket", "-f_open_h/2 + 0.5", "-f_open_w/2 + 0.5", f"{y_ffl1} - 0.1", "f_open_w/2 - 0.5", f"{y_ffl1} - 0.1 + socket_l", "f_open_h - 1", True, op="join", r="2 mm", targets=FO)
+    pocket("Female cable", "-2 mm", "-10 mm", f"{y_ffl0} - 4", "10 mm", f"{y_ffl0} + 0.1", "4 mm", True, op="join", r="1 mm", targets=FO)
+    for bodies, col in ((["Top", "Bottom"], "#b8bcc4"), (["PCB1 CAN", "PCB2 MCU"], "#1f7a3a"), (["OBD male", "OBD female"], "#202226")):
+        cmds.append({"command": "appearance.assign", "params": {"bodies": bodies, "color": col}})
 
 json.dump({"commands": cmds if stage != "params" else cmds[:len(P)]}, sys.stdout, indent=1)
