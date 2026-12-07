@@ -15,6 +15,55 @@ let releases: { tag: string; version: string; published: string; manifestUrl: st
 let push = { active: false, pct: 0, msg: '' };
 let staged: { manifest?: FwManifest; image?: Uint8Array } = {};
 
+/**
+ * Paced upload: the pump calls step() every 100 ms; each call sends at most
+ * WINDOW - in-flight chunks, so every answer stays far below Exact's 256
+ * socket operations, and the device applies chunks in order (window 4, as
+ * DeviceClient.otaPush).
+ */
+const CHUNK = 1800, WINDOW = 4;
+function startUpload(image: Uint8Array, version: string): void {
+  const t0 = Date.now();
+  let next = 0, acked = 0, inflight = 0, ending = false;
+  const stop = (msg: string, ok: boolean) => {
+    hub.tasks.delete(step);
+    push = { active: false, pct: ok ? 100 : push.pct, msg };
+    log(ok ? 'I' : 'E', 'ota', msg);
+  };
+  const step = () => {
+    const conn = hub.conn;
+    if (!conn || conn.link !== 'ready') return stop('The link dropped during the update; the device discards a partial image. Reconnect and send it again.', false);
+    while (inflight < WINDOW && next < image.length) {
+      const off = next;
+      const data = image.slice(off, off + CHUNK);
+      next += data.length;
+      inflight++;
+      conn.c.request({ case: 'otaChunk', value: { offset: off, data } }, 60000).then(
+        () => {
+          inflight--;
+          acked += data.length;
+          push.pct = Math.min(99, Math.floor((acked * 100) / image.length));
+          push.msg = `Sending ${version}… ${Math.round(acked / 1024)} / ${Math.round(image.length / 1024)} KB`;
+        },
+        (e: Error) => stop(`Upload failed at ${off}: ${e.message}`, false),
+      );
+    }
+    if (!ending && acked === image.length) {
+      ending = true;
+      push.msg = 'Verifying on the device…';
+      conn.c.request({ case: 'otaEnd', value: {} }, 60000).then(
+        (r) => {
+          const s = Math.round((Date.now() - t0) / 1000);
+          const st = r.body.case === 'ota' ? r.body.value.msg : '';
+          stop(`${st || 'Verified'} (${Math.round(image.length / 1024)} KB in ${s} s). The device reboots into ${version}.`, true);
+        },
+        (e: Error) => stop(`The device refused the image: ${e.message}`, false),
+      );
+    }
+  };
+  hub.tasks.add(step);
+}
+
 /** Pull (the device downloads over Wi-Fi) or push (this app sends the image; downloaded when not given). */
 async function install(v: FwVariant, how: string, given: Uint8Array | undefined) {
   try {
@@ -28,13 +77,10 @@ async function install(v: FwVariant, how: string, given: Uint8Array | undefined)
     push = { active: true, pct: 0, msg: given ? `Sending ${v.version}…` : `Downloading ${v.version}…` };
     const image = given ?? new Uint8Array(await (await fetch(v.url, { exactTimeout: 120000 })).arrayBuffer());
     if (image.length !== v.size || toHex(sha256(image)) !== v.sha256) throw new Error('the image does not match the manifest (size / SHA-256)');
-    push.msg = `Sending ${v.version} to the device…`;
-    const t0 = Date.now();
-    const r = await client().otaPush(image, fromHexString(v.sha256), fromHexString(v.signature), v.version, (pct) => (push.pct = pct));
-    const s = Math.round((Date.now() - t0) / 1000);
-    push = { active: false, pct: 100, msg: `${r.msg || 'Verified'} (${(image.length / 1024).toFixed(0)} KB in ${s} s). The device reboots into ${v.version}.` };
-    log('I', 'ota', `pushed ${v.version} in ${s} s: ${r.msg}`);
-    return ok(push.msg);
+    await client().request({ case: 'otaBegin', value: { size: image.length, sha256: fromHexString(v.sha256), signature: fromHexString(v.signature), version: v.version } }, 30000);
+    startUpload(image, v.version);
+    log('I', 'ota', `sending ${v.version} (${image.length} B)`);
+    return ok(`Sending ${v.version} to the device…`);
   } catch (e) {
     push = { active: false, pct: 0, msg: String((e as Error).message ?? e) };
     return fail(e);
@@ -242,18 +288,18 @@ export const deviceSources: Pick<
   },
 
   stageFirmware: async ([paths], _store, storage) => {
-    staged = {};
+    // picks accumulate: manifest.json and the .bin may be chosen together or one after the other
     try {
       for (const path of paths) {
         const bytes = new Uint8Array(await storage.fs.readFile(path));
         if (bytes[0] === 0x7b) {
           const text = new TextDecoder().decode(bytes);
-          if (text.includes('canadjust-fw/1')) staged.manifest = parseManifest(text);
+          if (text.includes('canadjust-fw/1')) staged = { manifest: parseManifest(text), image: staged.image };
         } else staged.image = bytes;
       }
       const conn = hub.conn;
       const v = staged.manifest && conn ? staged.manifest.variants[conn.variant] : undefined;
-      if (!staged.manifest) return fail('Pick the release’s manifest.json (and its .bin to send it from this app).');
+      if (!staged.manifest) return ok(`Image picked (${staged.image?.length ?? 0} bytes). Now pick the release’s manifest.json.`);
       if (!v) return fail(`That release has no image for this device (${conn?.variant ?? 'not connected'}).`);
       if (staged.image && (staged.image.length !== v.size || toHex(sha256(staged.image)) !== v.sha256))
         return fail(`The .bin is not the ${conn!.variant} image of ${v.version} (size or SHA-256 differ). Pick can-adjust-${conn!.variant}.bin.`);

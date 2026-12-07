@@ -224,8 +224,8 @@ component DeviceScreen
                   if ota.active or ota.msg != ""
                     progress value=ota.pct max=100 aria-label="Update progress"
                     text ota.msg class=Dim testId="ota-msg"
-                  if replyText(updating) != ""
-                    text replyText(updating) color=(replyFailed(updating) ? "tint.bad" : "tint.ok") font-size=12 testId="ota-reply"
+                  if replyFailed(updating)
+                    text replyText(updating) color="tint.bad" font-size=12 testId="ota-reply"
                 Card(title="Install from files")
                   text "For a browser (which cannot read GitHub's downloads) or offline: download manifest.json and can-adjust-<variant>.bin from a release, then pick both. The device checks the SHA-256 and the signature before activating anything." class=Dim
                   input type="file" id="fwfiles" multiple=true change=pickFw display="none" aria-label="Firmware files"

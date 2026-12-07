@@ -46,6 +46,8 @@ export const hub = {
   ota: { active: false, state: '', progress: 0, msg: '' },
   logSeq: 0,
   store: undefined as Store | undefined,
+  /** Work that must send from the pump (Exact admits at most 256 socket operations per answer). */
+  tasks: new Set<() => void>(),
 };
 
 /* ------------------------------------------------------------------ app log */
@@ -238,6 +240,7 @@ export function pumpHub(store: Store): void {
   hub.store = store;
   if (!conn) return;
   pump(conn.t, conn.c, Date.now());
+  for (const task of hub.tasks) task();
   if (conn.link === 'open' && !conn.authStarted) {
     conn.authStarted = true;
     void authenticate(conn, store);
