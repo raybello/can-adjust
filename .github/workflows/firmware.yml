@@ -1,0 +1,81 @@
+name: firmware
+on:
+  push:
+    paths: ["can-adjust_fw/**", ".github/workflows/firmware.yml"]
+  pull_request:
+    paths: ["can-adjust_fw/**", ".github/workflows/firmware.yml"]
+
+defaults:
+  run:
+    working-directory: can-adjust_fw
+
+jobs:
+  host-tests:
+    name: host tests (ASan + UBSan)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - run: cmake -S host -B build-host -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCA_SANITIZE=ON
+      - run: cmake --build build-host
+      - run: ctest --test-dir build-host --output-on-failure
+      - uses: actions/upload-artifact@v4
+        with:
+          name: can-adjust-sim-linux
+          path: can-adjust_fw/build-host/can-adjust-sim
+
+  fuzz:
+    name: fuzz (60 s per target)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build clang
+      - run: CC=clang cmake -S host -B build-fuzz -G Ninja -DCA_FUZZ=ON -DCA_SANITIZE=OFF
+      - run: cmake --build build-fuzz --target fuzz_rtn fuzz_isotp fuzz_record
+      - run: |
+          for t in fuzz_rtn fuzz_isotp fuzz_record; do
+            ./build-fuzz/$t -max_total_time=60 -rss_limit_mb=2048
+          done
+
+  generated-code:
+    name: generated code is up to date
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.4.2 }
+      - run: ./tools/gen_proto.sh
+      - run: tools/.venv/bin/python -m grpc_tools.protoc -I proto --python_out=tools/canadjust proto/canadjust.proto
+      - run: python3 tools/gen_pubkey_c.py keys/ota_public.pem components/ca_core/src/ota_pubkey.c
+      - run: cd ../can-adjust_app && bun install --frozen-lockfile && bun run gen
+      - run: git diff --exit-code
+
+  esp-idf:
+    name: esp-idf ${{ matrix.variant }}
+    runs-on: ubuntu-24.04
+    container: espressif/idf:v5.5.6
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [pcb, devkit-sim, pcb-sim]
+    steps:
+      - uses: actions/checkout@v4
+      - name: build
+        shell: bash
+        run: |
+          . $IDF_PATH/export.sh
+          idf.py -B build-${{ matrix.variant }} -D SDKCONFIG=build-${{ matrix.variant }}/sdkconfig \
+                 -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.${{ matrix.variant }}" build
+      - name: image size budget (<= 95% of the OTA slot)
+        run: python3 tools/check_size.py build-${{ matrix.variant }}/can-adjust.bin
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware-${{ matrix.variant }}
+          path: |
+            can-adjust_fw/build-${{ matrix.variant }}/can-adjust.bin
+            can-adjust_fw/build-${{ matrix.variant }}/bootloader/bootloader.bin
+            can-adjust_fw/build-${{ matrix.variant }}/partition_table/partition-table.bin
+            can-adjust_fw/build-${{ matrix.variant }}/ota_data_initial.bin
+            can-adjust_fw/build-${{ matrix.variant }}/flasher_args.json

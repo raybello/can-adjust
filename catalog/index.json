@@ -1,0 +1,46 @@
+{
+  "format": "canadjust-catalog/1",
+  "count": 2,
+  "routines": [
+    {
+      "path": "routines/simulated/abs-brake-bleed.cadj",
+      "uuid": "e6e357f1fcbb468110eba2275045829f",
+      "name": "ABS brake bleed (all four wheels)",
+      "system": "ABS",
+      "description": "Runs the ABS hydraulic-unit bleed routine 0x0200 wheel by wheel (LF, RF, LR, RR), polling until each wheel reports complete. Learned from a scan-tool session in the can-adjust simulator.",
+      "make": "Simulated",
+      "model": "can-adjust simulator",
+      "years": "2026",
+      "vin_pattern": "1HGCM826*",
+      "flags": 6,
+      "security_access": false,
+      "modifies_vehicle": true,
+      "author": "can-adjust maintainers",
+      "author_key": "jlXOp1Hee1mjrir7D5wudZL+aR9hHZ/DD6Y7kPoX90w=",
+      "verified": true,
+      "created": "2026-12-07T00:53:30.519Z",
+      "sha256": "e9a7fb6e5f7648a8d661867416d5c7483f19c69463db3a36bb8af6f396e75081",
+      "size": 981
+    },
+    {
+      "path": "routines/simulated/bcm-oil-life-reset.cadj",
+      "uuid": "6e37bcabc7a2a266fd33b7b8bc42422a",
+      "name": "Oil life reset",
+      "system": "BCM",
+      "description": "Writes the oil-life DID 0x0101 to 100% in the BCM's extended session. Simulator reference routine.",
+      "make": "Simulated",
+      "model": "can-adjust simulator",
+      "years": "2026",
+      "vin_pattern": "1HGCM826*",
+      "flags": 6,
+      "security_access": false,
+      "modifies_vehicle": true,
+      "author": "can-adjust maintainers",
+      "author_key": "jlXOp1Hee1mjrir7D5wudZL+aR9hHZ/DD6Y7kPoX90w=",
+      "verified": true,
+      "created": "2026-12-07T00:53:30.525Z",
+      "sha256": "678ee799dea06dcbd10a94ce5650aadda3a1f649a339a02195898212c84b1680",
+      "size": 309
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+name: app-core
+on:
+  push:
+    paths: ["can-adjust_app/**", "can-adjust_fw/**", ".github/workflows/app.yml"]
+  pull_request:
+    paths: ["can-adjust_app/**", "can-adjust_fw/**", ".github/workflows/app.yml"]
+
+jobs:
+  core:
+    name: "@canadjust/core unit + end-to-end vs can-adjust-sim"
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.4.2 }
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - name: build the simulator
+        working-directory: can-adjust_fw
+        run: cmake -S host -B build-host -G Ninja -DCA_SANITIZE=OFF && cmake --build build-host --target can-adjust-sim
+      - working-directory: can-adjust_app
+        run: bun install --frozen-lockfile
+      - working-directory: can-adjust_app/packages/core
+        run: bun run typecheck
+      - working-directory: can-adjust_app/packages/core
+        run: bun test --timeout 180000

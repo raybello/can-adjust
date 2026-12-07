@@ -1,0 +1,18 @@
+name: catalog
+on:
+  push:
+    paths: ["catalog/**", ".github/workflows/catalog.yml"]
+  pull_request:
+    paths: ["catalog/**", ".github/workflows/catalog.yml"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.4.2 }
+      - working-directory: can-adjust_app
+        run: bun install --frozen-lockfile
+      - name: verify signatures, RTN1 images and index.json
+        run: bun can-adjust_app/packages/core/src/cli.ts catalog check catalog

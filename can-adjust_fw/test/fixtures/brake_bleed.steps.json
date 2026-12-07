@@ -1,0 +1,266 @@
+[
+  {
+    "op": "progress",
+    "pct": 0,
+    "text": "Diagnostic session extended"
+  },
+  {
+    "op": "cleanup",
+    "target": {
+      "tx": 1888,
+      "rx": 1896,
+      "ext": false
+    }
+  },
+  {
+    "op": "req",
+    "target": {
+      "tx": 1888,
+      "rx": 1896,
+      "ext": false
+    },
+    "data": "1003",
+    "expect": {
+      "data": "5003"
+    },
+    "note": "Diagnostic session extended"
+  },
+  {
+    "op": "tp_start",
+    "target": {
+      "tx": 1888,
+      "rx": 1896,
+      "ext": false
+    },
+    "intervalMs": 2188
+  },
+  {
+    "op": "req",
+    "target": {
+      "tx": 1888,
+      "rx": 1896,
+      "ext": false
+    },
+    "data": "3101020001",
+    "expect": {
+      "data": "71010200"
+    },
+    "timeoutMs": 5000,
+    "note": "Routine control 0x0200 start"
+  },
+  {
+    "op": "poll",
+    "target": {
+      "tx": 1888,
+      "rx": 1896,
+      "ext": false
+    },
+    "data": "31030200",
+    "until": {
+      "data": "7103020000"
+    },
+    "intervalMs": 502,
+    "max": 20,
+    "note": "Routine control 0x0200 results repeated 6x until the module reported completion"
+  },
+  {
+    "op": "wait",
+    "ms": 153
+  },
+  {
+    "op": "progress",
+    "pct": 24,
+    "text": "Routine control 0x0200 stop"
+  },
+  {
+    "op": "req",
+    "target": {
+      "tx": 1888,
+      "rx": 1896,
+      "ext": false
+    },
+    "data": "3102020001",
+    "expect": {
+      "data": "71020200"
+    },
+    "note": "Routine control 0x0200 stop"
+  },
+  {
+    "op": "wait",
+    "ms": 1561
+  },
+  {
+    "op": "req",
+    "target": {
+      "tx": 1888,
+      "rx": 1896,
+      "ext": false
+    },
+    "data": "3101020002",
+    "expect": {
+      "data": "71010200"
+    },
+    "timeoutMs": 5000,
+    "note": "Routine control 0x0200 start"
+  },
+  {
+    "op": "poll",
+    "target": {
+      "tx": 1888,
+      "rx": 1896,
+      "ext": false
+    },
+    "data": "31030200",
+    "until": {
+      "data": "7103020000"
+    },
+    "intervalMs": 502,
+    "max": 20,
+    "note": "Routine control 0x0200 results repeated 6x until the module reported completion"
+  },
+  {
+    "op": "progress",
+    "pct": 47,
+    "text": "Routine control 0x0200 stop"
+  },
+  {
+    "op": "req",
+    "target": {
+      "tx": 1888,
+      "rx": 1896,
+      "ext": false
+    },
+    "data": "3102020002",
+    "expect": {
+      "data": "71020200"
+    },
+    "note": "Routine control 0x0200 stop"
+  },
+  {
+    "op": "wait",
+    "ms": 1523
+  },
+  {
+    "op": "req",
+    "target": {
+      "tx": 1888,
+      "rx": 1896,
+      "ext": false
+    },
+    "data": "3101020003",
+    "expect": {
+      "data": "71010200"
+    },
+    "timeoutMs": 5000,
+    "note": "Routine control 0x0200 start"
+  },
+  {
+    "op": "poll",
+    "target": {
+      "tx": 1888,
+      "rx": 1896,
+      "ext": false
+    },
+    "data": "31030200",
+    "until": {
+      "data": "7103020000"
+    },
+    "intervalMs": 503,
+    "max": 20,
+    "note": "Routine control 0x0200 results repeated 6x until the module reported completion"
+  },
+  {
+    "op": "progress",
+    "pct": 71,
+    "text": "Routine control 0x0200 stop"
+  },
+  {
+    "op": "req",
+    "target": {
+      "tx": 1888,
+      "rx": 1896,
+      "ext": false
+    },
+    "data": "3102020003",
+    "expect": {
+      "data": "71020200"
+    },
+    "note": "Routine control 0x0200 stop"
+  },
+  {
+    "op": "wait",
+    "ms": 1523
+  },
+  {
+    "op": "req",
+    "target": {
+      "tx": 1888,
+      "rx": 1896,
+      "ext": false
+    },
+    "data": "3101020004",
+    "expect": {
+      "data": "71010200"
+    },
+    "timeoutMs": 5000,
+    "note": "Routine control 0x0200 start"
+  },
+  {
+    "op": "poll",
+    "target": {
+      "tx": 1888,
+      "rx": 1896,
+      "ext": false
+    },
+    "data": "31030200",
+    "until": {
+      "data": "7103020000"
+    },
+    "intervalMs": 502,
+    "max": 20,
+    "note": "Routine control 0x0200 results repeated 6x until the module reported completion"
+  },
+  {
+    "op": "progress",
+    "pct": 94,
+    "text": "Routine control 0x0200 stop"
+  },
+  {
+    "op": "req",
+    "target": {
+      "tx": 1888,
+      "rx": 1896,
+      "ext": false
+    },
+    "data": "3102020004",
+    "expect": {
+      "data": "71020200"
+    },
+    "note": "Routine control 0x0200 stop"
+  },
+  {
+    "op": "wait",
+    "ms": 1523
+  },
+  {
+    "op": "tp_stop"
+  },
+  {
+    "op": "req",
+    "target": {
+      "tx": 1888,
+      "rx": 1896,
+      "ext": false
+    },
+    "data": "1001",
+    "expect": {
+      "data": "5001"
+    },
+    "note": "Diagnostic session default"
+  },
+  {
+    "op": "result",
+    "ok": true,
+    "text": "Completed"
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "name": "@canadjust/core",
+  "version": "0.1.0",
+  "description": "Framework-free can-adjust client: protocol, session crypto, transports, decoders, routine compiler",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "bin": {
+    "canadjust": "src/cli.ts"
+  },
+  "scripts": {
+    "gen": "buf generate ../../../can-adjust_fw/proto --template buf.gen.yaml",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@bufbuild/protobuf": "2",
+    "@noble/ciphers": "^2.4.0",
+    "@noble/curves": "^2.5.0",
+    "@noble/hashes": "^2.5.0"
+  },
+  "devDependencies": {
+    "@bufbuild/buf": "^1.76.0",
+    "@bufbuild/protoc-gen-es": "2",
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2"
+  }
+}

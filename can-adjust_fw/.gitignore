@@ -1,0 +1,12 @@
+build/
+build-*/
+sdkconfig
+sdkconfig.old
+managed_components/
+dependencies.lock
+compile_commands.json
+.cache/
+tools/.venv/
+sim-data/
+__pycache__/
+*.pyc

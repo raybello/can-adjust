@@ -1,0 +1,4 @@
+# can-adjust PCB running the simulator (CAN hardware ignored)
+CONFIG_CA_VARIANT_PCB_SIM=y
+CONFIG_SPIRAM_MODE_QUAD=y
+CONFIG_SPIRAM_SPEED_80M=y
