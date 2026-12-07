@@ -5,6 +5,7 @@ import { connectSources } from './src/connect.ts';
 import { shellSources } from './src/shell.ts';
 import { dashboardSources } from './src/dashboard.ts';
 import { liveSources } from './src/live.ts';
+import { traceSources } from './src/trace.ts';
 import { filesGrants } from './src/files.ts';
 import { drawSurface, surfaces as roster } from './src/surfaces.ts';
 
@@ -28,6 +29,7 @@ const sources: Sources = {
   ...connectSources,
   ...dashboardSources,
   ...liveSources,
+  ...traceSources,
 };
 
 export const answer: Answer = (source, args, store, storage, native) => sources[source](args, store, storage, native);

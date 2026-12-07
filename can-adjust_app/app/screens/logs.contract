@@ -1,10 +1,108 @@
-use Live from "../shapes.contract"
-use Heading from "../parts.contract"
+// Logging: record the stream (app side) with a filter and notes; export and share.
+use Live, Reply, replyText, replyFailed, linkReady from "../shapes.contract"
+use Card, Heading, Empty, Chip, Dim, Mono, Panel from "../parts.contract"
+
+shape Session
+  id: string
+  name: string
+  vehicle: string
+  notes: string
+  frames: number
+  dropped: number
+  when: string
+  seconds: number
 
 component LogsScreen
   props
     live: Live
     tick: number
+  state name = ""
+  state vehicle = ""
+  state notes = ""
+  state bus = -1
+  state ids = ""
+  state format = "candump"
+  resource sessions = logSessions(live.logging) as shape Session[] else empty()
+  mutation started as shape Reply
+  mutation stopped as shape Reply refreshes sessions
+  mutation exported as shape Reply then shareExport
+  mutation deleted as shape Reply refreshes sessions
+
+  action editName(v: string)
+    name = v
+  action editVehicle(v: string)
+    vehicle = v
+  action editNotes(v: string)
+    notes = v
+  action pickBus(b: number)
+    bus = b
+  action editIds(v: string)
+    ids = v
+  action pickFormat(f: string)
+    format = f
+  action start
+    send started = startLogging(name, (vehicle == "" ? live.vin : vehicle), notes, bus, ids)
+  action stop
+    send stopped = stopLogging()
+  action export(id: string)
+    send exported = exportSession(id, format)
+  action shareExport
+    match exported
+      case some(r)
+        if r.ok
+          share(title=(match r.text.split("/").at(-1) { case some(n) => n, case none => "log" }), files=[r.text])
+      case none
+  action remove(id: string)
+    send deleted = deleteSession(id)
+
   view
-    column padding=16 testId="screen-logs"
-      Heading(title="Logs", detail="")
+    scroll flex=1 min-height=0 testId="screen-logs"
+      column gap=12 padding=16 max-width=980
+        Heading(title="Logging", detail="Recording happens in this app, so it works over every link. Gaps where the link dropped frames are marked in the export.")
+        Card(title=(live.logging ? "Recording" : "New session"))
+          if live.logging
+            row gap=12 align-items="baseline"
+              text `${live.logFrames}` font-size=28 font-weight=600 class=Mono testId="log-count"
+              text "frames recorded" class=Dim
+            button press=stop buttonStyle="filled" destructive=true testId="log-stop"
+              text "Stop and save"
+          else
+            row gap=8 flex-wrap="wrap"
+              input value=name input=editName placeholder="Session name" aria-label="Session name" testId="log-name" flex="1 1 12rem" min-width=0
+              input value=vehicle input=editVehicle placeholder=(live.vin == "" ? "Vehicle (VIN or description)" : live.vin) aria-label="Vehicle" testId="log-vehicle" flex="1 1 12rem" min-width=0
+            textarea value=notes input=editNotes placeholder="Notes" aria-label="Notes" rows=2
+            row gap=8 align-items="center" flex-wrap="wrap"
+              row role="radiogroup" aria-label="Bus"
+                for b in [-1, 0, 1] key=b
+                  button role="radio" aria-checked=(bus == b) press=pickBus(b)
+                    text (b == -1 ? "Both buses" : b == 0 ? "Vehicle" : "Tool")
+              input value=ids input=editIds placeholder="Only IDs (optional): 7E0-7EF" aria-label="ID filter" class=Mono flex="1 1 10rem" min-width=0
+              button press=start buttonStyle="filled" disabled=(not linkReady(live)) testId="log-start"
+                text "Start logging"
+          if replyFailed(started)
+            text replyText(started) color="tint.bad" testId="log-error"
+        Card(title="Sessions")
+          row gap=8 align-items="center"
+            text "Export as" class=Dim
+            row role="radiogroup" aria-label="Export format"
+              for f in ["candump", "csv", "asc", "savvycan"] key=f
+                button role="radio" aria-checked=(format == f) press=pickFormat(f) testId=`fmt-${f}`
+                  text (f == "candump" ? "candump" : f == "csv" ? "CSV" : f == "asc" ? "Vector ASC" : "SavvyCAN")
+          if sessions.length == 0
+            text "No sessions yet." class=Dim
+          for s in sessions key=s.id
+            row gap=8 align-items="center" padding="6px 0" border-bottom="1px solid line" flex-wrap="wrap" testId=`session-${s.id}`
+              column flex="1 1 14rem" min-width=0
+                text s.name font-weight=600
+                text `${s.when} · ${s.seconds} s · ${s.frames} frames${s.vehicle != "" ? ` · ${s.vehicle}` : ""}` class=Dim
+                if s.notes != ""
+                  text s.notes class=Dim
+              if s.dropped > 0
+                Chip(label=`${s.dropped} dropped`, tone="warn")
+              button press=export(s.id) testId=`export-${s.id}`
+                image "symbol:share"
+                text "Export"
+              button press=remove(s.id) destructive=true aria-label=`Delete ${s.name}`
+                image "symbol:delete"
+          if replyFailed(exported)
+            text replyText(exported) color="tint.bad"
