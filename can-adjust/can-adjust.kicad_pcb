@@ -8169,14 +8169,14 @@
 		(layer "F.Cu")
 		(uuid "304ddad8-72dd-4a78-a7e6-03206d85feca")
 		(transform
-			(translate 185.8952 87.3654)
+			(translate 186.1952 87.3654)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Harwin Male Horizontal Surface Mount Single Row 2.54mm (0.1 inch) Pitch PCB Connector, M20-89009xx, 9 Pins per row (https://cdn.harwin.com/pdfs/M20-890.pdf)")
 		(tags "connector Harwin M20-890 horizontal")
 		(property "Reference" "J9"
-			(at -0.18 -12.63 0)
+			(at -0.48 -12.63 0)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "f09288d1-8d72-4a8f-bb57-221ff05b536a")
@@ -8188,7 +8188,7 @@
 			)
 		)
 		(property "Value" "Conn_01x09"
-			(at -0.18 12.63 0)
+			(at -0.48 12.63 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b4f63a18-ee8d-439a-8a23-bdf370c4cad4")
@@ -8200,7 +8200,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0.3 0 0)
+			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "fd9ddd37-5fb3-4516-b4e5-70a451e46df9")
@@ -8211,7 +8211,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x09, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 0.3 0 0)
+			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "5e47a8ed-d27d-4809-953c-b4140b7ec6b9")
@@ -8225,7 +8225,7 @@
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "e3d7a101-305c-4e3d-bca4-a5855cce459a")
+			(uuid "b3b543b7-c9ee-438c-9a3a-5324ef0d6365")
 			(effects
 				(font
 					(size 1 1)
