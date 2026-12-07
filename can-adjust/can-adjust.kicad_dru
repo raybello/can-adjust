@@ -9,3 +9,8 @@
 	(condition "A.memberOfFootprint('J9')")
 	(constraint edge_clearance (min 0.3mm))
 )
+
+(rule "J8_edge_header_0p3mm"
+	(condition "A.memberOfFootprint('J8')")
+	(constraint edge_clearance (min 0.3mm))
+)

@@ -1825,7 +1825,7 @@
 		(layer "F.Cu")
 		(uuid "059a915b-ae58-4dc0-9e4d-89102b474e70")
 		(transform
-			(translate 129.420682 87.142045)
+			(translate 128.975 87.16)
 			(rotate 180)
 			(scale 1 1)
 		)
@@ -1881,7 +1881,7 @@
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "fb8d4598-fda4-4f79-a795-bf6442de2370")
+			(uuid "72955bb8-412a-43cf-bbc1-0dcc4adc6902")
 			(effects
 				(font
 					(size 1 1)
