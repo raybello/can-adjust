@@ -3,6 +3,9 @@
 import type { Answer, Draw, Sources } from './app.contract.d.ts';
 import { connectSources } from './src/connect.ts';
 import { shellSources } from './src/shell.ts';
+import { dashboardSources } from './src/dashboard.ts';
+import { liveSources } from './src/live.ts';
+import { filesGrants } from './src/files.ts';
 import { drawSurface, surfaces as roster } from './src/surfaces.ts';
 
 export const grants = [
@@ -17,11 +20,14 @@ export const grants = [
   // pairing keys and the routine author key live in the platform keychain
   'secret.keep pairings',
   'secret.keep author-key',
+  ...filesGrants,
 ].join('\n');
 
 const sources: Sources = {
   ...shellSources,
   ...connectSources,
+  ...dashboardSources,
+  ...liveSources,
 };
 
 export const answer: Answer = (source, args, store, storage, native) => sources[source](args, store, storage, native);
