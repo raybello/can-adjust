@@ -4,4 +4,5 @@
 	(lib (name "USBC") (type "KiCad") (uri "${KIPRJMOD}/Kicad Symbols/USBC") (options "") (descr "Project USB-C footprints"))
 	(lib (name "SOT-23-8") (type "KiCad") (uri "${KIPRJMOD}/Kicad Symbols/SOT-23-8.pretty") (options "") (descr ""))
 	(lib (name "TD301MCANFD") (type "KiCad") (uri "${KIPRJMOD}/Kicad Symbols/TD301MCANFD.pretty") (options "") (descr "Project isolated DC-DC footprint"))
+  (lib (name "CAN_Pads") (type "KiCad") (uri "${KIPRJMOD}/Kicad Symbols/CAN_Pads.pretty") (options "") (descr "Project CAN harness wire pads"))
 )
