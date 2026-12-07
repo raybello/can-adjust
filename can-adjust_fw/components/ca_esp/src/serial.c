@@ -29,21 +29,27 @@ static sim_world_t *s_sim;
 static svc_link_t *s_link;
 static SemaphoreHandle_t s_wmu;
 
-static void write_raw(const void *d, size_t n) {
+/* When no host reads the USB port (the normal case in a car), its TX buffer fills up.
+ * Logs must then never block: they run with locks held (service, BLE) and a 50 ms
+ * stall per line starved BLE responses. Logs are dropped, frames wait briefly. */
+static void write_raw_ticks(const void *d, size_t n, TickType_t wait) {
     const uint8_t *p = d;
     while (n) {
-        int w = usb_serial_jtag_write_bytes(p, n, pdMS_TO_TICKS(50));
+        int w = usb_serial_jtag_write_bytes(p, n, wait);
         if (w <= 0) return; /* host not reading: drop */
         p += w;
         n -= (size_t)w;
     }
 }
 
+static void write_raw(const void *d, size_t n) { write_raw_ticks(d, n, 0); }
+
 static int log_vprintf(const char *fmt, va_list ap) {
     char buf[256];
     int n = vsnprintf(buf, sizeof buf, fmt, ap);
     if (n <= 0) return n;
-    if (s_wmu) xSemaphoreTake(s_wmu, portMAX_DELAY);
+    /* never wait for the lock either: a frame being written must not stall a logger */
+    if (s_wmu && xSemaphoreTake(s_wmu, 0) != pdTRUE) return n;
     write_raw(buf, (size_t)CA_MIN(n, (int)sizeof buf - 1));
     if (s_wmu) xSemaphoreGive(s_wmu);
     return n;
@@ -72,7 +78,7 @@ static int link_send(void *tctx, const uint8_t *rec, size_t len) {
     enc[0] = 0;
     enc[n + 1] = 0;
     xSemaphoreTake(s_wmu, portMAX_DELAY);
-    write_raw(enc, (size_t)n + 2);
+    write_raw_ticks(enc, (size_t)n + 2, pdMS_TO_TICKS(20));
     xSemaphoreGive(s_wmu);
     return CA_OK;
 }
