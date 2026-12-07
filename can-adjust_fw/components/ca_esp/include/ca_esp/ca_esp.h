@@ -35,4 +35,6 @@ int ca_esp_serial_start(svc_t *svc, engine_t *eng, sim_world_t *sim);
 /* ota.c */
 void ca_esp_ota_bind(ca_platform_t *p);
 void ca_esp_ota_mark_valid(void);
+/* true while an image is being received: Wi-Fi reconnect scans are deferred (they starve BLE) */
+bool ca_esp_ota_busy(void);
 const char *ca_esp_running_partition(void);

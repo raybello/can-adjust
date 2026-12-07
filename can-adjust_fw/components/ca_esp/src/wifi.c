@@ -331,6 +331,8 @@ static void conn_task(void *arg) {
     for (;;) {
         vTaskDelay(pdMS_TO_TICKS(1000));
         if (s_profile == CA_PROFILE_BT_ONLY || s_connected || s_scanning) continue;
+        /* a blocking scan takes the shared radio from BLE for seconds: never during an upload */
+        if (ca_esp_ota_busy()) continue;
         uint64_t now = esp_timer_get_time();
         if (now < s_next_try) continue;
         if (s_connecting) { /* timed out */

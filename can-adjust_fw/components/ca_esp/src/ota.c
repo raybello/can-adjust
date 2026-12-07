@@ -23,10 +23,14 @@
 static esp_ota_handle_t s_h;
 static const esp_partition_t *s_part;
 static ca_platform_t *s_plat;
+static volatile bool s_busy;
+
+bool ca_esp_ota_busy(void) { return s_busy; }
 
 static int ota_begin(void *ctx, uint32_t size) {
     s_part = esp_ota_get_next_update_partition(NULL);
     if (!s_part || size > s_part->size) return CA_ERR_NO_SPACE;
+    s_busy = true;
     /* Erase sector by sector while writing: erasing the whole image up front blocks the
      * calling transport task (BLE host) for seconds and can drop the connection. */
     return esp_ota_begin(s_part, OTA_WITH_SEQUENTIAL_WRITES, &s_h) == ESP_OK ? CA_OK : CA_ERR_IO;
@@ -37,6 +41,7 @@ static int ota_write(void *ctx, uint32_t off, const uint8_t *d, uint32_t n) {
 }
 
 static int ota_finish(void *ctx, bool commit) {
+    s_busy = false;
     if (!commit) {
         esp_ota_abort(s_h);
         return CA_OK;

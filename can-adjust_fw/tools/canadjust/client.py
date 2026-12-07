@@ -237,7 +237,20 @@ class BleTransport(Transport):
         chunk = self.mtu - 3
         async with self._tx_lock:
             for i in range(0, len(stream), chunk):
+                await self._wait_ready()
                 await self.cli.write_gatt_char(RX_UUID, stream[i : i + chunk], response=False)
+
+    async def _wait_ready(self) -> None:
+        # CoreBluetooth silently DROPS write-without-response packets queued while
+        # canSendWriteWithoutResponse is false, and bleak does not check it. One lost
+        # fragment desynchronises the length-prefixed stream, so wait for readiness.
+        p = getattr(getattr(self.cli, "_backend", None), "_peripheral", None)
+        if p is None or not hasattr(p, "canSendWriteWithoutResponse"):
+            return
+        for _ in range(2000):
+            if p.canSendWriteWithoutResponse():
+                return
+            await asyncio.sleep(0.002)
 
     async def close(self) -> None:
         await self.cli.disconnect()
