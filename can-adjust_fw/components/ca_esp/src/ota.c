@@ -53,7 +53,15 @@ typedef struct {
 
 static void pull_task(void *arg) {
     pull_t *p = arg;
-    esp_http_client_config_t hc = {.url = p->url, .crt_bundle_attach = esp_crt_bundle_attach, .timeout_ms = 30000, .keep_alive_enable = true};
+    /* GitHub release assets redirect to a signed CDN URL with a very long Location
+     * header: the 512-byte defaults overflow ("HTTP_CLIENT: Out of buffer"). */
+    esp_http_client_config_t hc = {.url = p->url,
+                                   .crt_bundle_attach = esp_crt_bundle_attach,
+                                   .timeout_ms = 30000,
+                                   .keep_alive_enable = true,
+                                   .buffer_size = 4096,
+                                   .buffer_size_tx = 4096,
+                                   .max_redirection_count = 5};
     esp_https_ota_config_t oc = {.http_config = &hc};
     esp_https_ota_handle_t h = NULL;
     esp_err_t e = esp_https_ota_begin(&oc, &h);
