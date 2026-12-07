@@ -243,6 +243,8 @@ statistics (~410 ID updates/s).
 
 > On macOS, the app that runs these tools needs **Bluetooth** and
 > **Local Network** permission (System Settings → Privacy & Security).
+> BLE clients on Apple platforms must respect `canSendWriteWithoutResponse`:
+> CoreBluetooth silently drops write-without-response packets otherwise.
 
 ---
 
@@ -297,8 +299,9 @@ $C tools/ca_client.py --ble <address> ota-pull \
 ```
 
 Validated on the dev board: tampered images are rejected; push works over BLE
-(pipelined, about 65 s for 1.4 MB) and USB serial (about 40 s); the device-side pull
-from GitHub Releases over Wi-Fi works (about 40 s); self-test cancels rollback.
+(pipelined, about 1.5–2 min for 1.4 MB with Wi-Fi up) and USB serial (about 50 s);
+the device-side pull from GitHub Releases over Wi-Fi works (about 40 s and the
+fastest path); self-test cancels rollback.
 
 > Local builds embed the **dev** key (`can-adjust_fw/keys/`, intentionally public).
 > A board flashed with a release accepts only production-signed updates, and vice
