@@ -24,7 +24,9 @@ int ca_esp_ble_start(svc_t *svc, const char *name);
 void ca_esp_ble_info(char *buf, size_t cap);
 
 /* wifi.c */
+/* Fills the Wi-Fi hooks of p: call before svc_create() (the service copies the platform). */
 int ca_esp_wifi_init(svc_t *svc, ca_platform_t *p, const char *hostname, uint16_t port);
+void ca_esp_wifi_attach(svc_t *svc);
 void ca_esp_wifi_profile(ca_profile_t prof);
 
 /* serial.c */

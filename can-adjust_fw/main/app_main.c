@@ -124,12 +124,14 @@ void app_main(void) {
         CA_LOGE(TAG, "engine start failed");
         return;
     }
+    /* platform hooks must be complete before svc_create(), which copies them */
+    ca_esp_wifi_init(NULL, &s_plat, s_plat.device_id, CONFIG_CA_WS_PORT);
     s_svc = svc_create(s_eng, &s_plat, world);
     if (!s_svc) {
         CA_LOGE(TAG, "service start failed");
         return;
     }
-    ca_esp_wifi_init(s_svc, &s_plat, s_plat.device_id, CONFIG_CA_WS_PORT);
+    ca_esp_wifi_attach(s_svc);
     ca_esp_serial_start(s_svc, s_eng, world);
     ca_esp_ble_start(s_svc, s_plat.device_id);
     ca_esp_wifi_profile(svc_profile(s_svc));

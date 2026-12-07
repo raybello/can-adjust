@@ -341,6 +341,8 @@ static void conn_task(void *arg) {
     }
 }
 
+void ca_esp_wifi_attach(svc_t *svc) { s_svc = svc; }
+
 int ca_esp_wifi_init(svc_t *svc, ca_platform_t *p, const char *hostname, uint16_t port) {
     s_svc = svc;
     s_port = port;
