@@ -27,7 +27,8 @@
   },
   "typescript": {
     "sources": {
-      "core": "../packages/core/src"
+      "core": "../packages/core/src",
+      "shared": "../assets"
     }
   }
 }

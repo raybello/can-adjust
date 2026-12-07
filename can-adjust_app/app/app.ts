@@ -6,6 +6,7 @@ import { shellSources } from './src/shell.ts';
 import { dashboardSources } from './src/dashboard.ts';
 import { liveSources } from './src/live.ts';
 import { traceSources } from './src/trace.ts';
+import { scannerGrants, scannerSources } from './src/scanner.ts';
 import { filesGrants } from './src/files.ts';
 import { drawSurface, surfaces as roster } from './src/surfaces.ts';
 
@@ -22,6 +23,7 @@ export const grants = [
   'secret.keep pairings',
   'secret.keep author-key',
   ...filesGrants,
+  ...scannerGrants,
 ].join('\n');
 
 const sources: Sources = {
@@ -30,6 +32,7 @@ const sources: Sources = {
   ...dashboardSources,
   ...liveSources,
   ...traceSources,
+  ...scannerSources,
 };
 
 export const answer: Answer = (source, args, store, storage, native) => sources[source](args, store, storage, native);

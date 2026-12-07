@@ -1,10 +1,303 @@
-use Live from "../shapes.contract"
-use Heading from "../parts.contract"
+// Scanner: the device is the tester (vehicle side). VIN, readiness, modules
+// and their trouble codes, freeze frame, clear with confirmation, live PIDs.
+use Live, Reply, Opt, Kv, replyText, replyFailed, linkReady from "../shapes.contract"
+use Card, Heading, Empty, Chip, KvList, Dim, Mono, Panel from "../parts.contract"
+
+shape Vehicle
+  ok: bool
+  error: string
+  vin: string
+  valid: bool
+  maker: string
+  year: string
+
+shape VpicDecode
+  make: string
+  model: string
+  year: string
+  trim: string
+  body: string
+  engine: string
+  fuel: string
+  plant: string
+  error: string
+
+shape Monitor
+  name: string
+  supported: bool
+  complete: bool
+
+shape ReadinessReply
+  ok: bool
+  error: string
+  mil: bool
+  dtcCount: number
+  compression: bool
+  monitors: Monitor[]
+
+shape Ecu
+  key: string
+  tx: number
+  rx: number
+  ext: bool
+  name: string
+  address: string
+
+shape Code
+  key: string
+  code: string
+  kind: string
+  description: string
+  known: bool
+  user: bool
+  status: string
+  ecu: string
+
+shape CodesReply
+  ok: bool
+  error: string
+  codes: Code[]
+
+shape PolledPid
+  pid: string
+  key: string
+  name: string
+  value: string
+  unit: string
+
+fn vpicRows(v: VpicDecode): Kv[] = [Kv(k="Make", v=v.make), Kv(k="Model", v=v.model), Kv(k="Year", v=v.year), Kv(k="Trim", v=v.trim), Kv(k="Body", v=v.body), Kv(k="Engine", v=v.engine), Kv(k="Fuel", v=v.fuel), Kv(k="Plant", v=v.plant)].filter(r => r.v != "")
 
 component ScannerScreen
   props
     live: Live
     tick: number
+  state ecuTx = 0
+  state ecuRx = 0
+  state ecuExt = false
+  state ecuName = "OBD-II (all emission modules)"
+  state kind = 0
+  state include29 = false
+  state online = false
+  state defCode = ""
+  state defText = ""
+  state pids = []
+  state interval = 250
+  mutation vehicle as shape Vehicle
+  mutation vpic as shape VpicDecode
+  mutation readiness as shape ReadinessReply
+  mutation ecus as shape Ecu[]
+  mutation codes as shape CodesReply
+  mutation cleared as shape Reply then afterClear
+  mutation defined as shape Reply then afterDefine
+  mutation freeze as shape Kv[]
+  mutation supported as shape Opt[]
+  mutation polled as shape Reply
+  mutation dashed as shape Reply
+  resource polling = pollList(floor(tick / 3)) as shape PolledPid[] else empty() transient
+  derive v = match vehicle { case some(x) => x, case none => Vehicle(ok=false, error="", vin="", valid=false, maker="", year="") }
+  derive r = match readiness { case some(x) => x, case none => ReadinessReply(ok=false, error="", mil=false, dtcCount=0, compression=false, monitors=[]) }
+  derive moduleList = match ecus { case some(x) => x, case none => [] }
+  derive codeReply = match codes { case some(x) => x, case none => CodesReply(ok=true, error="", codes=[]) }
+  derive freezeRows = match freeze { case some(x) => x, case none => [] }
+  derive pidOptions = match supported { case some(x) => x, case none => [] }
+  derive decoded = match vpic { case some(x) => x, case none => VpicDecode(make="", model="", year="", trim="", body="", engine="", fuel="", plant="", error="") }
+
+  action readVin
+    send vehicle = readVehicle()
+  action setOnline(b: bool)
+    online = b
+  action lookup
+    send vpic = lookupVin(v.vin)
+  action readMonitors
+    send readiness = readReadinessMon()
+  action set29(b: bool)
+    include29 = b
+  action scan
+    send ecus = scanEcus(include29)
+  action pickObd
+    ecuTx = 0
+    ecuRx = 0
+    ecuExt = false
+    ecuName = "OBD-II (all emission modules)"
+    send codes = readCodes(0, 0, false, kind)
+  action pickEcu(tx: number, rx: number, ext: bool, name: string)
+    ecuTx = tx
+    ecuRx = rx
+    ecuExt = ext
+    ecuName = name
+    send codes = readCodes(tx, rx, ext, kind)
+  action pickKind(k: number)
+    kind = k
+    send codes = readCodes(ecuTx, ecuRx, ecuExt, k)
+  action clear
+    send cleared = clearCodes(ecuTx, ecuRx, ecuExt)
+  action afterClear
+    send codes = readCodes(ecuTx, ecuRx, ecuExt, kind)
+  action startDefine(code: string, text: string)
+    defCode = code
+    defText = text
+    showModal("define-dtc")
+  action editDefCode(s: string)
+    defCode = s
+  action editDefText(s: string)
+    defText = s
+  action saveDefine
+    send defined = defineDtc(defCode, defText)
+  action afterDefine
+    send codes = readCodes(ecuTx, ecuRx, ecuExt, kind)
+  action readFreeze
+    send freeze = freezeFrame()
+  action loadPids
+    send supported = supportedPidList()
+  action togglePid(p: string)
+    pids = pids.includes(p) ? pids.filter(x => x != p) : pids.concat([p])
+  action pickInterval(n: number)
+    interval = n
+  action startPoll
+    send polled = setPolling(pids, interval)
+  action stopPoll
+    send polled = setPolling(pids.filter(x => x == "none"), interval)
+  action toDash(key: string, name: string)
+    send dashed = addWidget("number", key, name)
+
   view
-    column padding=16 testId="screen-scanner"
-      Heading(title="Scanner", detail="")
+    scroll flex=1 min-height=0 testId="screen-scanner"
+      column gap=12 padding=16 max-width=1100
+        Heading(title="Scanner", detail="The device asks the vehicle directly (CAN1). With a scan tool connected and talking, diagnostics wait until it is idle.")
+        if not linkReady(live)
+          Empty(title="No device connected", message="Connect a device on the Connect screen to scan the vehicle.")
+        else
+          row gap=12 flex-wrap="wrap" align-items="flex-start"
+            column flex="1 1 320px" min-width=0
+              Card(title="Vehicle")
+                row gap=8 align-items="center" flex-wrap="wrap"
+                  button press=readVin buttonStyle="filled" disabled=pending(vehicle) testId="read-vin"
+                    text (pending(vehicle) ? "Reading…" : "Read VIN")
+                  row gap=6 align-items="center"
+                    input type="checkbox" switch checked=online change=setOnline aria-label="Decode online with NHTSA vPIC" testId="vpic-online"
+                    text "Decode online (NHTSA vPIC)" class=Dim
+                if v.error != ""
+                  text v.error color="tint.bad" font-size=12
+                if v.vin != ""
+                  text v.vin font-size=20 class=Mono color="text.mono" letter-spacing=1 testId="vin"
+                  row gap=4 flex-wrap="wrap"
+                    Chip(label=(v.valid ? "valid VIN" : "check digit / format?"), tone=(v.valid ? "ok" : "warn"))
+                    Chip(label=v.maker, tone="")
+                    if v.year != ""
+                      Chip(label=`model year ${v.year}`, tone="")
+                  if online
+                    button press=lookup disabled=pending(vpic) testId="vpic"
+                      text (pending(vpic) ? "Looking up…" : "Look up with NHTSA")
+                    if decoded.error != ""
+                      text decoded.error color="tint.warn" font-size=12
+                    KvList(rows=vpicRows(decoded))
+            column flex="1 1 320px" min-width=0
+              Card(title="Readiness monitors")
+                button press=readMonitors disabled=pending(readiness) testId="read-readiness"
+                  text (pending(readiness) ? "Reading…" : "Read readiness")
+                if r.error != ""
+                  text r.error color="tint.bad" font-size=12
+                if r.ok
+                  row gap=6 align-items="center"
+                    Chip(label=(r.mil ? "MIL on" : "MIL off"), tone=(r.mil ? "bad" : "ok"))
+                    Chip(label=`${r.dtcCount} emission codes`, tone=(r.dtcCount > 0 ? "warn" : "ok"))
+                    Chip(label=(r.compression ? "diesel" : "spark ignition"), tone="")
+                  for m in r.monitors.filter(x => x.supported) key=m.name
+                    row gap=8 padding="2px 0" border-bottom="1px solid line"
+                      text m.name flex=1
+                      text (m.complete ? "complete" : "incomplete") color=(m.complete ? "tint.ok" : "tint.warn") testId=`mon-${m.name}`
+          Card(title="Modules and trouble codes")
+            row gap=8 align-items="center" flex-wrap="wrap"
+              button press=scan disabled=pending(ecus) testId="scan-modules"
+                text (pending(ecus) ? "Scanning…" : "Scan modules")
+              row gap=6 align-items="center"
+                input type="checkbox" switch checked=include29 change=set29 aria-label="Include 29-bit addressing"
+                text "Include 29-bit" class=Dim
+            row gap=12 flex-wrap="wrap" align-items="flex-start"
+              column flex="0 1 260px" min-width=0 gap=2
+                button press=pickObd testId="ecu-obd" background-color=(ecuTx == 0 ? "surface.chip" : "transparent") justify-content="flex-start"
+                  text "OBD-II (all emission modules)"
+                for m in moduleList key=m.key
+                  button press=pickEcu(m.tx, m.rx, m.ext, m.name) testId=`ecu-${m.key}` background-color=(ecuTx == m.tx ? "surface.chip" : "transparent") justify-content="flex-start"
+                    column align-items="flex-start"
+                      text m.name
+                      text m.address class=Mono color="text.dim"
+              column flex="1 1 400px" min-width=0 gap=8
+                row gap=8 align-items="center" flex-wrap="wrap"
+                  text ecuName font-weight=600 flex=1
+                  row role="radiogroup" aria-label="Code type"
+                    for k in [0, 1, 2] key=k
+                      button role="radio" aria-checked=(kind == k) press=pickKind(k) testId=`dtc-kind-${k}`
+                        text (k == 0 ? "Stored" : k == 1 ? "Pending" : "Permanent")
+                  button commandfor="confirm-clear" command="show-modal" destructive=true testId="clear-open"
+                    text "Clear codes"
+                if pending(codes)
+                  text "Reading codes…" class=Dim
+                if codeReply.error != ""
+                  text codeReply.error color="tint.bad" font-size=12 testId="codes-error"
+                if not pending(codes) and codeReply.codes.length == 0
+                  text (match codes { case some(x) => "No codes of this type.", case none => "Choose OBD-II or a module to read its codes." }) class=Dim testId="no-codes"
+                for c in codeReply.codes key=c.key
+                  row gap=8 align-items="flex-start" padding="6px 0" border-bottom="1px solid line" testId=`dtc-${c.code}`
+                    text c.code class=Mono font-size=14 color=(c.kind == "permanent" ? "tint.bad" : "tint.warn") width=96
+                    column flex=1 min-width=0
+                      text (c.description == "" ? "No description in the library. Add your own." : c.description) color=(c.known ? "text.main" : "text.dim")
+                      if c.status != ""
+                        text c.status class=Dim
+                    if c.user
+                      Chip(label="yours", tone="info")
+                    button press=startDefine(c.code, c.description) aria-label=`Describe ${c.code}` testId=`dtc-define-${c.code}`
+                      image "symbol:pencil"
+                if replyText(cleared) != ""
+                  text replyText(cleared) color=(replyFailed(cleared) ? "tint.bad" : "tint.ok") font-size=12 testId="clear-reply"
+          row gap=12 flex-wrap="wrap" align-items="flex-start"
+            column flex="1 1 320px" min-width=0
+              Card(title="Freeze frame")
+                button press=readFreeze disabled=pending(freeze) testId="read-freeze"
+                  text (pending(freeze) ? "Reading…" : "Read freeze frame")
+                KvList(rows=freezeRows)
+            column flex="1 1 420px" min-width=0
+              Card(title="Live data (OBD-II PIDs)")
+                row gap=8 align-items="center" flex-wrap="wrap"
+                  button press=loadPids disabled=pending(supported) testId="load-pids"
+                    text (pending(supported) ? "Asking…" : "Supported PIDs")
+                  row role="radiogroup" aria-label="Poll interval"
+                    for n in [100, 250, 1000] key=n
+                      button role="radio" aria-checked=(interval == n) press=pickInterval(n)
+                        text `${n} ms`
+                  button press=startPoll disabled=(pids.length == 0) buttonStyle="filled" testId="poll-start"
+                    text "Poll"
+                  button press=stopPoll testId="poll-stop"
+                    text "Stop"
+                row gap=4 flex-wrap="wrap"
+                  for o in pidOptions key=o.value
+                    button role="checkbox" aria-checked=pids.includes(o.value) press=togglePid(o.value) testId=`pid-${o.value}` font-size=11 background-color=(pids.includes(o.value) ? "surface.chip" : "transparent")
+                      text o.label
+                if replyText(polled) != ""
+                  text replyText(polled) color=(replyFailed(polled) ? "tint.bad" : "text.dim") font-size=12
+                for p in polling key=p.pid
+                  row gap=8 align-items="baseline" padding="3px 0" border-bottom="1px solid line"
+                    text p.name flex=1
+                    text p.value font-size=18 class=Mono color="text.mono" testId=`pidval-${p.pid}`
+                    text p.unit class=Dim width=48
+                    button press=toDash(p.key, p.name) aria-label=`Add ${p.name} to the dashboard` testId=`pid-dash-${p.pid}`
+                      image "symbol:add"
+                if replyText(dashed) != ""
+                  text replyText(dashed) class=Dim
+      dialog id="confirm-clear" role="alertdialog" aria-label=`Clear codes on ${ecuName}?` testId="confirm-clear"
+        text "This erases stored, pending and freeze-frame data and resets readiness monitors. Clear codes only after the repair, engine off, ignition on."
+        button press=clear destructive=true commandfor="confirm-clear" command="close" testId="clear-confirm"
+          text "Clear codes"
+        button commandfor="confirm-clear" command="close" testId="clear-cancel"
+          text "Cancel"
+      dialog id="define-dtc" aria-label="Describe a trouble code" testId="define-dtc"
+        column gap=8 padding=16 min-width="22rem"
+          text "Your description" font-weight=600
+          input value=defCode input=editDefCode aria-label="Code" placeholder="P0301" class=Mono
+          textarea value=defText input=editDefText aria-label="Description" rows=3 placeholder="What the code means on this vehicle"
+          text "Your definitions take precedence over the bundled library and stay on this device. Leave it empty to remove yours." class=Dim
+          row gap=8 justify-content="flex-end"
+            button commandfor="define-dtc" command="close"
+              text "Cancel"
+            button press=saveDefine buttonStyle="filled" commandfor="define-dtc" command="close" testId="dtc-save"
+              text "Save"
