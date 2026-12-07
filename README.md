@@ -296,8 +296,9 @@ $C tools/ca_client.py --ble <address> ota-pull \
    https://github.com/raybello/can-adjust/releases/download/fw-vX.Y.Z/manifest.json devkit-sim
 ```
 
-Validated on the dev board: tampered images are rejected, push works over BLE and
-USB, the device-side pull from GitHub Releases works, and self-test cancels rollback.
+Validated on the dev board: tampered images are rejected; push works over BLE
+(pipelined, about 65 s for 1.4 MB) and USB serial (about 40 s); the device-side pull
+from GitHub Releases over Wi-Fi works (about 40 s); self-test cancels rollback.
 
 > Local builds embed the **dev** key (`can-adjust_fw/keys/`, intentionally public).
 > A board flashed with a release accepts only production-signed updates, and vice

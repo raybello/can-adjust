@@ -291,7 +291,14 @@ class Client:
     async def ota_push(self, img: bytes, sha256: bytes, signature: bytes, version: str, chunk: int = 1800, window: int = 3, progress=None) -> pb.Response:
         """Stream an image with up to `window` chunks in flight (the device processes them in
         order; the first error fails the upload). window=1 is the old stop-and-wait."""
-        await self.request("ota_begin", pb.OtaBegin(size=len(img), sha256=sha256, signature=signature, version=version), timeout=30)
+        begin = pb.OtaBegin(size=len(img), sha256=sha256, signature=signature, version=version)
+        for attempt in range(3):  # a link that just (re)connected can miss the first request
+            try:
+                await self.request("ota_begin", begin, timeout=15)
+                break
+            except asyncio.TimeoutError:
+                if attempt == 2:
+                    raise
         inflight: list[asyncio.Task] = []
         done = 0
         for off in range(0, len(img), chunk):
