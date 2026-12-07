@@ -5807,15 +5807,14 @@
 		)
 	)
 	(symbol
-		(lib_name "Connector_Generic:Conn_01x02")
 		(lib_id "Connector_Generic:Conn_01x02")
 		(at 270.51 80.01 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "71c54fd8-0197-4b9a-8973-93d873926a66")
 		(property "Reference" "J10"
@@ -5843,6 +5842,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Datasheet" ""
 			(at 270.51 80.01 0)
@@ -5860,12 +5864,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
-		)
-		(property "MPN" "DNP-wirepad"
-			(at 270.51 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "1"
 			(uuid "57ecbd46-f7ab-44a6-97c0-f33793c72573")

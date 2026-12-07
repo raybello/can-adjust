@@ -5603,15 +5603,14 @@
 		)
 	)
 	(symbol
-		(lib_name "Connector_Generic:Conn_01x02")
 		(lib_id "Connector_Generic:Conn_01x02")
 		(at 273.05 101.6 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "624435e4-5179-4cd8-954d-f3d301affdba")
 		(property "Reference" "J11"
@@ -5639,6 +5638,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Datasheet" ""
 			(at 273.05 101.6 0)
@@ -5656,12 +5660,17 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
-		)
-		(pin "1"
-			(uuid "7427620d-e7fb-4d30-b1d9-62df6ec17c6c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "2"
 			(uuid "6e883dd3-b932-4085-861c-ca3b7e5b6e75")
+		)
+		(pin "1"
+			(uuid "7427620d-e7fb-4d30-b1d9-62df6ec17c6c")
 		)
 		(instances
 			(project "can-adjust"
