@@ -40,6 +40,8 @@ component LiveScreen
   state sort = "id"
   state search = ""
   state selected = ""
+  state downX = -1000.0
+  state downY = -1000.0
   state sigName = ""
   state sigStart = "0"
   state sigLen = "8"
@@ -59,8 +61,15 @@ component LiveScreen
     sort = s
   action editSearch(v: string)
     search = v
+  action heatDown(e: PointerEvent)
+    downX = e.offsetX
+    downY = e.offsetY
+  // A tap selects; a drag (scrolling the map) does not: the lift must land within 10 pt of the press.
   action tapHeat(e: PointerEvent)
-    send picked = pickId(e.offsetX, e.offsetY)
+    let dx = e.offsetX - downX
+    let dy = e.offsetY - downY
+    if dx * dx + dy * dy <= 100
+      send picked = pickId(e.offsetX, e.offsetY)
   action afterPick
     match picked
       case some(k)
@@ -111,7 +120,9 @@ component LiveScreen
           Empty(title="No live data", message="Connect a device and turn on streaming to see every CAN ID on both buses.")
         else
           scroll flex=1 min-height=0
-            canvas surface=heat(bus, sort, search, selected) height=info.height width="100%" pointerdown=tapHeat testId="heat" aria-label="CAN ID heat map"
+            // Select on the lift, not the press: a drag that scrolls the map cancels the contact
+            // (pointercancel) or lifts away from where it went down, and selects nothing.
+            canvas surface=heat(bus, sort, search, selected) height=info.height width="100%" pointerdown=heatDown pointerup=tapHeat testId="heat" aria-label="CAN ID heat map"
         row gap=12 padding="4px 12px" class=Dim border-top="1px solid line"
           text "Brightness: recency"
           text "Hue: rate (blue slow → red fast)"

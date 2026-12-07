@@ -51,9 +51,34 @@ cd .. && bun install && cd app
 tools/sim.sh &                                  # simulator at ws://127.0.0.1:8730/v1
 bun exact.mjs web                               # http://127.0.0.1:8765/ → Connect → "Simulator on this computer" → Pair
 bun exact.mjs test web                          # contract tests (needs tools/sim.sh)
+bun exact.mjs test macos                        # the same tests on the native macOS host
 bun exact.mjs mac --run                         # macOS
-bun exact.mjs ios --device --run                # iPhone (needs a development profile for io.github.raybello.canadjust)
+DEVELOPMENT_TEAM=<team> bun exact.mjs ios --device --run   # iPhone
 ```
+
+**Signing.** A revoked Apple Development certificate in the keychain makes the macOS
+app fail to launch (`spctl`: `CSSMERR_TP_CERT_REVOKED`); remove it, or build with
+`EXACT_IDENTITY=-` (ad-hoc) for local runs. An iPhone build needs development profiles
+for `io.github.raybello.canadjust` and, for `test ios --device`, Exact's runner
+`com.exact.touches.xctrunner`: let Xcode create them (any project with that bundle ID,
+automatic signing, your team, run once on the phone), then trust the certificate on the
+phone (Settings → General → VPN & Device Management).
+
+**iPhone tests.** `tools/device.test.contract` is the phone's suite (tabs and More instead
+of the rail). The phone reaches the simulator over the LAN: run `tools/sim.sh` on the Mac,
+set the address in that file to the Mac's (`ipconfig getifaddr en0`), allow the simulator
+and `bun` through the macOS firewall, keep the phone unlocked on the same Wi-Fi, and allow
+Local Network on the phone for both ExactTouches-Runner and can-adjust.
+
+```bash
+DEVELOPMENT_TEAM=<team> bun exact.mjs ios --device
+DEVELOPMENT_TEAM=<team> bun exact.mjs test ios --device tools/device.test.contract
+```
+
+**Native hosts and sockets.** On macOS and iOS, `socket.send` is allowed only in a
+mutation's synchronous part, the socket's own mapper, or an answer in flight; a request
+sent after an `await` throws there (the web allows it anywhere). `wsLink` sends at once
+where allowed and otherwise queues the record for the pump (`Conn.flush`).
 
 `CANADJUST_REAL_BLE=1` at build time lets the BLE module use the real radio under
 Exact's test driver (hardware-in-the-loop); without it the driver sees an adapter that is off.

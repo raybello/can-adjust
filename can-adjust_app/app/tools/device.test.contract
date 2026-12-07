@@ -1,0 +1,89 @@
+// On a real iPhone (bun exact.mjs test ios --device tools/device.test.contract).
+// The phone reaches the host simulator over the LAN, not 127.0.0.1: run tools/sim.sh
+// on the Mac and set the address below to the Mac's (ipconfig getifaddr en0).
+// Navigation is the phone's: tabs, and "More" for the rest.
+
+test "phone: every section opens without a device"
+  expect tree has "phone-tabs"
+  expect tree has "screen-dash"
+  tap "tab-live"
+  expect tree has "screen-live"
+  tap "tab-scanner"
+  expect tree has "screen-scanner"
+  tap "tab-functions"
+  expect tree has "screen-functions"
+  tap "tab-device"
+  expect tree has "screen-device"
+  tap "more-trace"
+  expect tree has "screen-trace"
+  tap "tab-device"
+  tap "more-graphs"
+  expect tree has "screen-graphs"
+  tap "tab-device"
+  tap "more-logs"
+  expect tree has "screen-logs"
+  tap "tab-device"
+  tap "more-learn"
+  expect tree has "screen-learn"
+  tap "tab-device"
+  tap "more-rules"
+  expect tree has "screen-rules"
+  tap "device-select"
+  expect tree has "screen-connect"
+
+test "phone: pair with the simulator over Wi-Fi and stream"
+  tap "device-select"
+  type "ws-url" "ws://10.0.0.98:8730/v1"
+  expect text "ws-url" == "ws://10.0.0.98:8730/v1"
+  tap "ws-connect"
+  clock +2500 real
+  expect state live.link == "unpaired"
+  tap "pair"
+  clock +3000 real
+  expect state live.link == "ready"
+  expect state live.sim == true
+  expect state live.streaming == true
+  clock +2000 real
+  expect state live.fps >= 500
+  expect state live.ids >= 20
+  tap "tab-dash"
+  expect tree has "bus-0"
+  tap "tab-live"
+  clock +500 real
+  tap "heat" drag 0 -120 from 30 150
+  clock +800 real
+  expect tree missing "id-detail"
+  tap "heat" at 30 30
+  clock +800 real
+  expect tree has "id-detail"
+
+test "phone: scanner reads the VIN and the stored codes"
+  tap "device-select"
+  type "ws-url" "ws://10.0.0.98:8730/v1"
+  tap "ws-connect"
+  clock +2500 real
+  tap "pair"
+  clock +3000 real
+  tap "tab-scanner"
+  tap "read-vin"
+  clock +2000 real
+  expect text "vin" == "1HGCM82633ASIM001"
+  tap "ecu-obd"
+  clock +2000 real
+  expect tree has "dtc-P0301"
+  expect tree has "dtc-P0420"
+
+test "phone: the read-only preset installs its rules"
+  tap "device-select"
+  type "ws-url" "ws://10.0.0.98:8730/v1"
+  tap "ws-connect"
+  clock +2500 real
+  tap "pair"
+  clock +3000 real
+  tap "tab-device"
+  tap "more-rules"
+  clock +1000 real
+  tap "preset-apply-read-only"
+  clock +2000 real
+  expect text "rules-reply" == "\"Read-only scanner\" is active."
+  expect tree has "rule-22"

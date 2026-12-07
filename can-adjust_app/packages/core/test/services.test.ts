@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import {
   compareVersions, type Ctx2D, decodeDiag, describeRule, drawHeatMap, drawPlot, exportLog, extractRaw, F_EXT, firmwareReleases, type Frame,
-  heatHit, heatLayout, LiveModel, matchTrace, parseCatalog, parseDbc, parseManifest, parseVpic, rateHue, RULE_PRESETS, RuleAction, SignalSet, udsText,
+  heatHit, heatLayout, LiveModel, matchTrace, parseCatalog, parseDbc, parseManifest, parseVpic, rateHue, hslRgb, drawBits, RULE_PRESETS, RuleAction, SignalSet, udsText,
 } from "../src/index.ts";
 
 const fr = (id: number, data: number[], tsUs = 0, flags = 0, bus: 0 | 1 = 0): Frame => ({ id, data: Uint8Array.from(data), tsUs, flags, bus });
@@ -10,7 +10,7 @@ function fakeCtx() {
   const calls: string[] = [];
   const ctx = new Proxy({} as Record<string, unknown>, {
     get: (t, k: string) => (k in t ? t[k] : (...a: unknown[]) => calls.push(`${k}(${a.join(",")})`)),
-    set: (t, k: string, v) => ((t[k] = v), true),
+    set: (t, k: string, v) => (k === "fillStyle" && calls.push(`fillStyle=${v}`), (t[k] = v), true),
   }) as unknown as Ctx2D;
   return { ctx, calls };
 }
@@ -113,6 +113,23 @@ describe("drawing", () => {
     expect(calls.filter((c) => c.startsWith("fillText")).length).toBeGreaterThan(50);
     expect(rateHue(0.01)).toBe(210);
     expect(rateHue(5000)).toBe(0);
+    // Exact's native canvas ignores hsl() strings (iOS drew every cell white): colours are rgb().
+    expect(calls.filter((c) => c.startsWith("fillStyle=hsl"))).toEqual([]);
+    expect(calls.some((c) => /^fillStyle=rgb\(\d+, \d+, \d+\)$/.test(c))).toBe(true);
+  });
+  test("hslRgb matches CSS hsl()", () => {
+    expect(hslRgb(0, 100, 50)).toBe("rgb(255, 0, 0)");
+    expect(hslRgb(120, 100, 25)).toBe("rgb(0, 128, 0)");
+    expect(hslRgb(210, 65, 40)).toBe("rgb(36, 102, 168)");
+    expect(hslRgb(-150, 65, 40)).toBe(hslRgb(210, 65, 40));
+    expect(hslRgb(30, 0, 100)).toBe("rgb(255, 255, 255)");
+  });
+  test("bit flips draw without hsl()", () => {
+    const m = new LiveModel();
+    for (let i = 0; i < 20; i++) m.addFrames([fr(0x100, [i, 255 - i])], 0);
+    const { ctx, calls } = fakeCtx();
+    drawBits(ctx, m.ids.values().next().value, 200, 100, 100);
+    expect(calls.filter((c) => c.startsWith("fillStyle=hsl"))).toEqual([]);
   });
   test("plot with cursor readout", () => {
     const m = new LiveModel();

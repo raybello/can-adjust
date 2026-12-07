@@ -89,6 +89,19 @@ export function heatHit(l: HeatLayout, x: number, y: number): IdEntry | undefine
 }
 
 /** hue from rate: slow (blue) -> fast (red), log scale 0.1..1000 Hz */
+/**
+ * `rgb(r, g, b)` for a hue in degrees and saturation/lightness in percent. Canvas colours are
+ * written as rgb(): Exact's native canvas ignored these cells' `hsl()` strings on iOS, so each
+ * fill kept the previous colour (white) and the heat map drew all white.
+ */
+export function hslRgb(h: number, s: number, l: number): string {
+  const S = Math.max(0, Math.min(100, s)) / 100, L = Math.max(0, Math.min(100, l)) / 100;
+  const k = (n: number) => (n + (((h % 360) + 360) % 360) / 30) % 12;
+  const a = S * Math.min(L, 1 - L);
+  const f = (n: number) => Math.round(255 * (L - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1))));
+  return `rgb(${f(0)}, ${f(8)}, ${f(4)})`;
+}
+
 export function rateHue(rate: number): number {
   const t = Math.max(0, Math.min(1, (Math.log10(Math.max(rate, 0.1)) + 1) / 4));
   return Math.round(210 - t * 210);
@@ -112,7 +125,7 @@ export function drawHeatMap(ctx: Ctx2D, l: HeatLayout, w: number, h: number, now
     if (y > h || y + l.cellH < 0) continue;
     const age = Math.min(1, (now - e.lastSeen) / 5000);
     const light = 10 + (1 - age) * 30;
-    ctx.fillStyle = `hsl(${rateHue(e.rate)}, ${age >= 1 ? 10 : 65}%, ${light}%)`;
+    ctx.fillStyle = hslRgb(rateHue(e.rate), age >= 1 ? 10 : 65, light);
     ctx.fillRect(x + 1, y + 1, l.cellW - 2, l.cellH - 2);
     // changed bytes pulse: one tick per byte along the bottom edge
     const n = Math.min(8, e.data.length);
@@ -156,7 +169,7 @@ export function drawBits(ctx: Ctx2D, e: IdEntry | undefined, w: number, h: numbe
       const flips = e.flips[byte * 8 + bit]!;
       const recent = Math.max(0, 1 - (now - (e.byteChangedAt[byte] ?? 0)) / 400);
       const heat = flips / maxFlip;
-      ctx.fillStyle = flips ? `hsl(${30 - heat * 30}, 80%, ${18 + heat * 32 + recent * 10}%)` : THEME.grid;
+      ctx.fillStyle = flips ? hslRgb(30 - heat * 30, 80, 18 + heat * 32 + recent * 10) : THEME.grid;
       ctx.fillRect(bit * cw + 1, byte * ch + 1, cw - 2, ch - 2);
       ctx.fillStyle = on ? THEME.text : THEME.dim;
       ctx.fillText(on ? "1" : "0", bit * cw + cw / 2, byte * ch + ch / 2 + 3);

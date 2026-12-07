@@ -31,6 +31,8 @@ export interface Conn {
   pairingOpen: boolean;
   profile: Profile;
   authStarted: boolean;
+  /** Sends queued writes. Native hosts allow socket.send only inside an answer in flight, so writes wait for the pump. */
+  flush?: () => void;
 }
 
 export const hub = {
@@ -245,6 +247,7 @@ export function pumpHub(store: Store): void {
     conn.authStarted = true;
     void authenticate(conn, store);
   }
+  conn.flush?.();
 }
 
 /* ------------------------------------------------------------------ the shell's snapshot */

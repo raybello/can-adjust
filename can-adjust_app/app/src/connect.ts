@@ -27,9 +27,32 @@ export const connectSources: Pick<
         if (hub.conn !== conn) return { status: 'stale', error: '' };
         if (event.type === 'open' && socket) {
           conn.link = 'open';
-          conn.t.attach((bytes: Uint8Array) => socket.send(bytes));
+          // Native hosts refuse socket.send after an answer's first await ("only in a mutation's
+          // synchronous source, its socket's own mapper or an answer in flight"), so a request
+          // sent after `await` would throw. Send at once where the host allows it; otherwise
+          // queue, and the pump (liveState answer) and this mapper flush the queue in order.
+          const out: Uint8Array[] = [];
+          conn.t.attach((bytes: Uint8Array) => {
+            if (out.length === 0) {
+              try {
+                socket.send(bytes);
+                return;
+              } catch {
+                // not allowed here: queued below
+              }
+            }
+            out.push(bytes);
+          });
+          conn.flush = () => {
+            try {
+              while (out.length) socket.send(out[0]), out.shift();
+            } catch (e) {
+              log('E', 'ws', `send failed: ${String((e as Error)?.message ?? e)}`);
+            }
+          };
         } else if (event.type === 'message' && event.data instanceof ArrayBuffer) {
           conn.t.push(new Uint8Array(event.data));
+          conn.flush?.();
         } else if (event.type === 'close' || event.type === 'error') {
           const why = event.type === 'error' ? `${event.message ?? 'connection failed'}` : `closed (${event.code ?? ''})`;
           conn.t.closed(why);

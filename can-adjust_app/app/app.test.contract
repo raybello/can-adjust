@@ -35,6 +35,25 @@ test "a phone gets tabs instead of the rail"
   tap "tab-scanner"
   expect tree has "screen-scanner"
 
+test "a phone reaches every section through More"
+  size 390x844
+  tap "tab-device"
+  expect tree has "screen-device"
+  tap "more-trace"
+  expect tree has "screen-trace"
+  tap "tab-device"
+  tap "more-graphs"
+  expect tree has "screen-graphs"
+  tap "tab-device"
+  tap "more-logs"
+  expect tree has "screen-logs"
+  tap "tab-device"
+  tap "more-learn"
+  expect tree has "screen-learn"
+  tap "tab-device"
+  tap "more-rules"
+  expect tree has "screen-rules"
+
 test "pair with the simulator and stream"
   size 1400x900
   tap "device-select"
@@ -53,6 +72,9 @@ test "pair with the simulator and stream"
   expect tree has "bus-0"
   tap "nav-live"
   clock +500 real
+  tap "heat" drag 0 -120 from 30 150
+  clock +800 real
+  expect tree missing "id-detail"
   tap "heat" at 30 30
   clock +800 real
   expect tree has "id-detail"

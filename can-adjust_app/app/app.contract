@@ -55,6 +55,15 @@ fn phoneTabs(): NavItem[] = [
   NavItem(name="functions", path="/functions", label="Functions", symbol="symbol:adjust"),
   NavItem(name="device", path="/device", label="More", symbol="symbol:menu")
 ]
+
+// Sections the phone tab bar leaves out, listed at the top of "More".
+fn moreItems(): NavItem[] = [
+  NavItem(name="trace", path="/trace", label="Trace", symbol="symbol:list"),
+  NavItem(name="graphs", path="/graphs", label="Graphs", symbol="symbol:chart"),
+  NavItem(name="logs", path="/logs", label="Logging", symbol="symbol:document"),
+  NavItem(name="learn", path="/learn", label="Learn", symbol="symbol:history"),
+  NavItem(name="rules", path="/rules", label="Rules", symbol="symbol:filter")
+]
 fn levelTone(l: string): string = l == "E" ? "tint.bad" : l == "W" ? "tint.warn" : l == "I" ? "tint.ok" : "text.dim"
 fn infoRows(l: Live): Kv[] = [
   Kv(k="Device", v=(l.deviceId == "" ? "—" : l.deviceId)),
@@ -165,6 +174,12 @@ component App
             case "rules"
               RulesScreen(live=live, tick=tick)
             case "device"
+              // Phones: the tab bar has room for five sections; "More" reaches the rest from here.
+              nav class=PhoneMore aria-label="More sections" testId="phone-more"
+                for it in moreItems() key=it.name
+                  button press=go(it.path) aria-label=it.label testId=`more-${it.name}` class=MoreButton
+                    image it.symbol
+                    text it.label font-size=12
               DeviceScreen(live=live, tick=tick)
             case "connect"
               ConnectScreen(live=live, tick=tick)
@@ -368,6 +383,23 @@ style PhoneTabs
     border-top="1px solid line"
     background-color="surface.rail"
     padding="4px 0"
+
+style PhoneMore
+  display="none"
+  @media (max-width: 700px)
+    display="flex"
+    flex-wrap="wrap"
+    gap=8
+    padding="8px 12px"
+    border-bottom="1px solid line"
+
+style MoreButton
+  display="flex"
+  align-items="center"
+  gap=6
+  padding="6px 10px"
+  border-radius=8
+  background-color="surface.chip"
 
 style PhoneTab
   display="flex"
