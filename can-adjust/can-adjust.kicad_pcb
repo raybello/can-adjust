@@ -8223,6 +8223,18 @@
 				)
 			)
 		)
+		(property "Description" "Generic connector, single row, 01x09, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e8ec2df6-fc80-4ea8-825e-ab083a15a02d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/7cf1a43a-3eb5-4b65-aefc-7aee41535f25")
 		(sheetname "/")
