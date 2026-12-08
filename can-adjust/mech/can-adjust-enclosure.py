@@ -96,8 +96,9 @@ for half, up, tg in (("top", True, T), ("bot", False, B)):
 # 2b. bottom half only: the cable leaves each connector body downward through its tab, then turns
 # back toward the boards in a channel under the base pocket that opens into the main cavity
 for nm, y0, y1 in (("Male", y_mfl0, f"{y_mfl1} + wire_run"), ("Female", f"{y_ffl0} - wire_run", y_ffl1)):
-    pocket(f"{nm} tab recess", "0 mm", "-tab_l/2 - 1 mm", y_mfl0 if nm == "Male" else y_ffl0,
-           "tab_l/2 + 1 mm", y_mfl1 if nm == "Male" else y_ffl1, "m_fl_h/2 + tab_t + obd_clr", False, targets=B, r="1 mm")
+    # corners r 2 mm so a 1/8" (3.175 mm) end mill (the Carvera Air's standard bits) can cut them
+    pocket(f"{nm} tab recess", "0 mm", "-tab_l/2 - 1.5 mm", y_mfl0 if nm == "Male" else y_ffl0,
+           "tab_l/2 + 1.5 mm", y_mfl1 if nm == "Male" else y_ffl1, "m_fl_h/2 + tab_t + obd_clr", False, targets=B, r="2 mm")
     pocket(f"{nm} cable channel", "0 mm", "-cab_w/2 - obd_clr", y0, "cab_w/2 + obd_clr", y1, "cab_ch", False, targets=B)
 
 # 3. board grooves: `groove` deep into floor/ceiling past the cavity; closed ends locate X
