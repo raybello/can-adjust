@@ -30799,6 +30799,7 @@
 		(property "Reference" "J11"
 			(at 2.3 -2.54 90)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "997f66fa-1089-4f94-92fd-9547494b7967")
 			(effects
 				(font
@@ -31581,6 +31582,7 @@
 		(property "Reference" "J10"
 			(at -2.3 -2.54 90)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "8c77062d-86fd-4675-bf7c-3ed4f002332f")
 			(effects
 				(font
