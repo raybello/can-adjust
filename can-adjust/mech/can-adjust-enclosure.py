@@ -7,7 +7,8 @@ to change the structure.
 Axes: X across, Y front(-) -> rear(+), Z up. The seam is the plane Z = 0.
 Connectors (measured 2026-12-07): flat-cable OBD-II ends whose cable leaves the body's side,
 so the bottom half carries a tab recess and a cable channel under each connector pocket that
-turns the cable back into the main cavity (hence Hb > Ht).
+turns the stripped wires back into the main cavity. Both halves are 20 mm so the seam is
+centred; the cable jacket is stripped at the tab so the wires can turn in wire_bend.
 Layout (the person's, 2026-12-06): male OBD-II plug at the front, the two PCBs standing
 upright (board plane XZ) face to face in the middle, female OBD-II socket at the rear.
 Each board is held by a groove in the floor of the bottom half and one in the ceiling
@@ -41,13 +42,14 @@ P = [  # name, expression
     ("f_open_w", "nose_w + 2*obd_clr"), ("f_open_h", "nose_h + 2*obd_clr"),
     ("f_fl_w", "obd_w + 2*obd_clr"), ("f_fl_h", "obd_h + 2*obd_clr"), ("f_fl_d", "obd_d + obd_clr"),
     ("shroud_l", "12 mm"), ("socket_l", "12 mm"),   # nose length (stand-in models only, not measured)
-    ("cab_ch", "m_fl_h/2 + tab_t + cab_t + 2*obd_clr"),  # cable channel depth below the seam
+    ("wire_bend", "3.5 mm"),                         # room under the tab for the stripped wires to turn
+    ("cab_ch", "m_fl_h/2 + tab_t + obd_clr + wire_bend"),  # cable channel depth below the seam
     ("wire_run", "6 mm"),                            # channel reach into the main cavity
     ("core_l", "41.8 mm"),            # rear face of male base pocket -> front face of female base pocket
     # shell
     ("side_gap", "5 mm"),               # board edge -> cavity side wall: J8/J9 right-angle pins overhang 3.6 mm
     ("cav_w", "pcb_w + 2*side_gap"), ("side", "3 mm"), ("wall", "4 mm"),
-    ("Ht", "16 mm"), ("Hb", "22 mm"), ("r_in", "2.5 mm"), ("r_out", "4 mm"), ("edge_ch", "1 mm"),
+    ("Ht", "20 mm"), ("Hb", "Ht"), ("r_in", "2.5 mm"), ("r_out", "4 mm"), ("edge_ch", "1 mm"),
     ("W", "cav_w + 2*side"),
     ("pcb_y", "(pcb_gap + pcb_t)/2"),  # board mid-plane distance from Y = 0
     ("cav_h", "pcb_h/2 - groove"),     # main cavity depth in each half
@@ -121,8 +123,8 @@ cmds.append({"command": "solid.pattern.rectangular", "params": {
     "dir2": [0, 1, 0], "count2": 2, "spacing2": "core_l + m_fl_d", "name": "Screws"}})
 
 # 5. outside rim chamfers: a pick on the side face's rim takes the whole rounded rim
-cmds.append({"command": "solid.chamfer", "params": {"edges": [[33, 0, 16]], "distance": "edge_ch", "name": "Top rim chamfer"}})
-cmds.append({"command": "solid.chamfer", "params": {"edges": [[33, 0, -22]], "distance": "edge_ch", "name": "Bottom rim chamfer"}})
+cmds.append({"command": "solid.chamfer", "params": {"edges": [[33, 0, 20]], "distance": "edge_ch", "name": "Top rim chamfer"}})
+cmds.append({"command": "solid.chamfer", "params": {"edges": [[33, 0, -20]], "distance": "edge_ch", "name": "Bottom rim chamfer"}})
 
 # 6. stand-in models (separate bodies, not joined to the enclosure)
 for n, yc, body in (("PCB1", "(-pcb_y)", "PCB1 CAN"), ("PCB2", "pcb_y", "PCB2 MCU")):
@@ -141,7 +143,7 @@ for nm, b0, b1, n0, n1, body, nose in (
     pocket(nose, "-nose_h/2", "-nose_w/2", n0, "nose_w/2", n1, "nose_h", True, op="join", r="2 mm", targets=tg)
     pocket(f"{nm} tab", "-obd_h/2 + 0.05", "-tab_l/2", b0, "tab_l/2", b1, "tab_t + 0.05", False, op="join", r="1 mm", targets=tg)
     yc = f"(({b0}) + ({b1}))/2"
-    pocket(f"{nm} cable", "-obd_h/2 - tab_t + 0.05", "-cab_w/2", f"{yc} - cab_t/2", "cab_w/2", f"{yc} + cab_t/2", "cab_t + 0.05", False, op="join", r="1 mm", targets=tg)
+    pocket(f"{nm} cable", "-obd_h/2 - tab_t + 0.05", "-cab_w/2", f"{yc} - cab_t/2", "cab_w/2", f"{yc} + cab_t/2", "wire_bend - 0.5 mm", False, op="join", r="1 mm", targets=tg)
 for bodies, col in ((["Top", "Bottom"], "#b8bcc4"), (["PCB1 CAN", "PCB2 MCU"], "#1f7a3a"), (["OBD male", "OBD female"], "#202226")):
     cmds.append({"command": "appearance.assign", "params": {"bodies": bodies, "color": col}})
 
