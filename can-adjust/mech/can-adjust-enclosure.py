@@ -43,7 +43,8 @@ P = [  # name, expression
     ("wire_run", "6 mm"),                            # channel reach into the main cavity
     ("core_l", "41.8 mm"),            # rear face of male base pocket -> front face of female base pocket
     # shell
-    ("cav_w", "66 mm"), ("side", "8 mm"), ("wall", "4 mm"),
+    ("side_gap", "5 mm"),               # board edge -> cavity side wall: J8/J9 right-angle pins overhang 3.6 mm
+    ("cav_w", "pcb_w + 2*side_gap"), ("side", "3 mm"), ("wall", "4 mm"),
     ("Ht", "16 mm"), ("Hb", "22 mm"), ("r_in", "2.5 mm"), ("r_out", "4 mm"), ("edge_ch", "1 mm"),
     ("W", "cav_w + 2*side"),
     ("pcb_y", "(pcb_gap + pcb_t)/2"),  # board mid-plane distance from Y = 0
@@ -101,8 +102,9 @@ for half, up, tg in (("top", True, T), ("bot", False, B)):
         pocket(f"{n} groove {half}", "0 mm", "-pcb_w/2 - clr", f"{yc} - pcb_t/2 - clr", "pcb_w/2 + clr",
                f"{yc} + pcb_t/2 + clr", "pcb_h/2 + clr", up, targets=tg, r="0.9 mm")
 
-# 4. 4x M3: clearance + counterbore from the bottom face, tap drill in the top half
-xs, ys = "cav_w/2 + side/2", "(-core_l/2 + 4 mm)"
+# 4. 4x M3: clearance + counterbore from the bottom face, tap drill in the top half; the screws sit
+# in the solid corners beside the connector pockets so the side walls can stay thin
+xs, ys = "(m_fl_w/2 + W/2)/2", "(-core_l/2 - m_fl_d/2)"
 def cyl(name, d, z, h, tg):
     cmds.append({"command": "solid.cylinder", "params": {"diameter": d, "height": h, "base": [xs, ys, z], "operation": "cut", "targets": tg, "name": name}})
 cyl("Screw clear", "3.4 mm", "-Hb - 1", "Hb + 1", B)
@@ -110,12 +112,12 @@ cyl("Screw cbore", "6.5 mm", "-Hb - 1", "4.5 mm", B)
 cyl("Screw tap", "2.5 mm", "0 mm", "10 mm", T)
 cmds.append({"command": "solid.pattern.rectangular", "params": {
     "features": ["Screw clear", "Screw cbore", "Screw tap"],
-    "dir1": [-1, 0, 0], "count1": 2, "spacing1": "2*(cav_w/2 + side/2)",
-    "dir2": [0, 1, 0], "count2": 2, "spacing2": "core_l - 8 mm", "name": "Screws"}})
+    "dir1": [-1, 0, 0], "count1": 2, "spacing1": "m_fl_w/2 + W/2",
+    "dir2": [0, 1, 0], "count2": 2, "spacing2": "core_l + m_fl_d", "name": "Screws"}})
 
 # 5. outside rim chamfers: a pick on the side face's rim takes the whole rounded rim
-cmds.append({"command": "solid.chamfer", "params": {"edges": [[41, 0, 16]], "distance": "edge_ch", "name": "Top rim chamfer"}})
-cmds.append({"command": "solid.chamfer", "params": {"edges": [[41, 0, -22]], "distance": "edge_ch", "name": "Bottom rim chamfer"}})
+cmds.append({"command": "solid.chamfer", "params": {"edges": [[33, 0, 16]], "distance": "edge_ch", "name": "Top rim chamfer"}})
+cmds.append({"command": "solid.chamfer", "params": {"edges": [[33, 0, -22]], "distance": "edge_ch", "name": "Bottom rim chamfer"}})
 
 # 6. stand-in models (separate bodies, not joined to the enclosure)
 for n, yc, body in (("PCB1", "(-pcb_y)", "PCB1 CAN"), ("PCB2", "pcb_y", "PCB2 MCU")):
