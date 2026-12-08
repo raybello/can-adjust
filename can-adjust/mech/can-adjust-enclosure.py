@@ -26,6 +26,8 @@ P = [  # name, expression
     ("pcb_gap", "6.8 mm"),            # face to face between the two boards
     ("groove", "1.5 mm"),             # how far each board edge sits in its groove
     ("clr", "0.25 mm"),
+    # M3 threaded inserts, 6 mm long, glued (not heat-set) into the top half
+    ("ins_od", "5 mm"), ("ins_l", "6 mm"), ("ins_gap", "0.1 mm"),  # knurl OD, length, glue gap per side
     # flat-cable OBD-II ends, measured 2026-12-07 (both ends the same moulding):
     # body 45.33 x 22.5 x 10.5 thick, nose 36.5 x 14.5; the 9.8 x 5.2 flat cable leaves the
     # body's long side (sideways, not backwards) through a ~2 mm strain-relief tab.
@@ -102,16 +104,19 @@ for half, up, tg in (("top", True, T), ("bot", False, B)):
         pocket(f"{n} groove {half}", "0 mm", "-pcb_w/2 - clr", f"{yc} - pcb_t/2 - clr", "pcb_w/2 + clr",
                f"{yc} + pcb_t/2 + clr", "pcb_h/2 + clr", up, targets=tg, r="0.9 mm")
 
-# 4. 4x M3: clearance + counterbore from the bottom face, tap drill in the top half; the screws sit
+# 4. 4x M3: clearance + counterbore from the bottom face; in the top half a slip-fit bore for an
+# M3 x 6 threaded insert glued in with epoxy (the block is machined epoxy, so no heat-setting),
+# with a lead-in step at the seam for starting the insert and taking glue squeeze-out. The screws sit
 # in the solid corners beside the connector pockets so the side walls can stay thin
 xs, ys = "(m_fl_w/2 + W/2)/2", "(-core_l/2 - m_fl_d/2)"
 def cyl(name, d, z, h, tg):
     cmds.append({"command": "solid.cylinder", "params": {"diameter": d, "height": h, "base": [xs, ys, z], "operation": "cut", "targets": tg, "name": name}})
 cyl("Screw clear", "3.4 mm", "-Hb - 1", "Hb + 1", B)
 cyl("Screw cbore", "6.5 mm", "-Hb - 1", "4.5 mm", B)
-cyl("Screw tap", "2.5 mm", "0 mm", "10 mm", T)
+cyl("Insert bore", "ins_od + 2*ins_gap", "0 mm", "ins_l + 1 mm", T)
+cyl("Insert lead-in", "ins_od + 2*ins_gap + 0.8 mm", "0 mm", "0.4 mm", T)
 cmds.append({"command": "solid.pattern.rectangular", "params": {
-    "features": ["Screw clear", "Screw cbore", "Screw tap"],
+    "features": ["Screw clear", "Screw cbore", "Insert bore", "Insert lead-in"],
     "dir1": [-1, 0, 0], "count1": 2, "spacing1": "m_fl_w/2 + W/2",
     "dir2": [0, 1, 0], "count2": 2, "spacing2": "core_l + m_fl_d", "name": "Screws"}})
 
