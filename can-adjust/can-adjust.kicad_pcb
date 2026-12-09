@@ -180,7 +180,7 @@
 				)
 			)
 		)
-		(property "Value" "22pF"
+		(property "Value" "22uF"
 			(at 0 1.16 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -219,6 +219,42 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "d4267002-72ed-4d98-a166-3d80a9ea1796")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C22367823"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cb560ae6-b5ea-4d5c-a2eb-722e3f15d5e6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "HGC0402R5226M100NTEJ"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c1d497d1-feac-4339-8753-b654ad8429b0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Chinocera"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "07959255-e43d-4ebf-a6b0-2de5b73f2431")
 			(effects
 				(font
 					(size 1 1)
@@ -385,6 +421,30 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "316a9758-9f41-43ef-8fe7-a7b0f928d8b1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "ESP32-S3FH4R2"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "077f18f4-927c-476a-b682-60d5417fd8ea")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Espressif"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8e730e46-75b6-4bde-992d-a5be2bbaad8e")
 			(effects
 				(font
 					(size 1 1)
@@ -1428,6 +1488,42 @@
 				)
 			)
 		)
+		(property "LCSC" "C15525"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "025b4360-ab9c-4866-8392-76fda46af96c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05A106MQ5NUNC"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "159fc4a2-1e7f-4fc9-8f48-a0d94239b49b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "acc9e735-3254-43ce-924e-59fe8f1dd14b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/16770ae4-1351-4cd4-a3a5-789c4e148962/8dc3a764-46ef-4a69-b186-6a4be865c0c2")
 		(sheetname "/can1/")
@@ -1461,8 +1557,8 @@
 			(uuid "d34421e7-15cd-4109-8d3f-5660813a9e66")
 		)
 		(fp_rect
-			(start -0.91 -0.46)
-			(end 0.91 0.46)
+			(start 0.91 -0.46)
+			(end -0.91 0.46)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -1472,8 +1568,8 @@
 			(uuid "c68b95e0-587a-42fd-ada6-4d24f8e5f05e")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start 0.5 -0.25)
+			(end -0.5 0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -1570,10 +1666,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "97fa22dc-8a7b-4fd1-982a-7e5339595dc3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C1002"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b36ee05c-eeb9-4fd5-952c-c4e211eef600")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "GZ1608D601TF"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cedb4e7e-d12b-48c1-8367-63313737189c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Sunlord"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6e683cb0-c88d-4512-aeb9-10e20d14f688")
 			(effects
 				(font
 					(size 1 1)
@@ -1614,8 +1746,8 @@
 			(uuid "e7723ff4-d393-4d2b-a6d2-42eaf7b18684")
 		)
 		(fp_rect
-			(start -1.48 -0.73)
-			(end 1.48 0.73)
+			(start -1.48 0.73)
+			(end 1.48 -0.73)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -1625,8 +1757,8 @@
 			(uuid "7e2b8261-0b96-4eaa-9eff-04a0aebfaacf")
 		)
 		(fp_rect
-			(start -0.8 -0.4)
-			(end 0.8 0.4)
+			(start -0.8 0.4)
+			(end 0.8 -0.4)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -1736,6 +1868,42 @@
 				)
 			)
 		)
+		(property "LCSC" "C307331"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "03d78e93-433c-4e42-b202-214650c23081")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KB54PNC"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "59bb7784-96cd-43ba-a7ea-8088379580cf")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1b225be3-889d-41e5-9387-fb1490f74aa8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/48b7db3a-c712-44b0-aba9-08d1fef8910d/f9c885be-f444-4384-9af5-6f9869e8896f")
 		(sheetname "/power/")
@@ -1769,8 +1937,8 @@
 			(uuid "ad5b09ba-19f5-45a8-ba51-6d9f4483d94b")
 		)
 		(fp_rect
-			(start -0.91 -0.46)
-			(end 0.91 0.46)
+			(start 0.91 -0.46)
+			(end -0.91 0.46)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -1780,8 +1948,8 @@
 			(uuid "6a9b1ee2-2df3-4aba-935e-ba46f652d01b")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start 0.5 -0.25)
+			(end -0.5 0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -1878,10 +2046,46 @@
 			)
 		)
 		(property "KiLib_Generator" "connector/Harwin"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "72955bb8-412a-43cf-bbc1-0dcc4adc6902")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C3338796"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "49a55740-b422-466d-858a-b2756d1cf7d1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "M20-8900905"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "22125156-8d4d-43a6-94a8-719d08264530")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Harwin"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "961f7a2f-a720-4d50-a148-7fe5cd2046f3")
 			(effects
 				(font
 					(size 1 1)
@@ -2214,6 +2418,42 @@
 				)
 			)
 		)
+		(property "LCSC" "C1525"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9d6d4056-9c89-4f47-ab1e-038a14f57a43")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3349c80e-3fe7-4839-8ec4-12fdf93f1998")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5b6fed8a-352a-41f6-9d7f-4b10d0206365")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/6bf19c05-9c8b-4a99-877d-ed46f2cfe570/cb5929aa-89d0-4a3c-bc56-5940f79734a9")
 		(sheetname "/can2/")
@@ -2420,6 +2660,42 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C116501"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "804069bb-6b9b-41bb-adf6-933a6caa2aa0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "PTS810SJM250SMTRLFS"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5fd56049-1584-4baf-b013-863d2a45e2e0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "C&K"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b2fa864d-c701-487c-a09e-21275503d49e")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -2743,10 +3019,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "3bdd022b-2c73-44d9-b12b-de4f09910967")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C25741"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0429b0f8-f98b-4936-be66-0b1da0ce72ff")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0402WGF1003TCE"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f5edd2bf-9c3b-443c-a0f7-274b14965185")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fcf936ce-fef6-40b4-b648-edd573390a21")
 			(effects
 				(font
 					(size 1 1)
@@ -2787,8 +3099,8 @@
 			(uuid "a5712725-6b61-446b-a656-e5079c984b0c")
 		)
 		(fp_rect
-			(start -0.93 -0.47)
-			(end 0.93 0.47)
+			(start 0.93 0.47)
+			(end -0.93 -0.47)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -2798,8 +3110,8 @@
 			(uuid "4e1992cb-7fff-421b-af34-c1bbaccf9e77")
 		)
 		(fp_rect
-			(start -0.525 -0.27)
-			(end 0.525 0.27)
+			(start 0.525 0.27)
+			(end -0.525 -0.27)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -2961,10 +3273,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "f774c115-0085-4747-9a14-b1c05eb99759")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C17168"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0831285b-c508-49a7-bf9c-4f4fa5276f59")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0402WGF0000TCE"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a51d19b5-5128-4700-b353-f67da4386021")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fcffb215-9e59-4581-9cf8-090d590738c4")
 			(effects
 				(font
 					(size 1 1)
@@ -3005,8 +3353,8 @@
 			(uuid "e805d704-9717-4132-80bd-40ccfb211f28")
 		)
 		(fp_rect
-			(start -0.93 -0.47)
-			(end 0.93 0.47)
+			(start -0.93 0.47)
+			(end 0.93 -0.47)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -3016,8 +3364,8 @@
 			(uuid "dd1a75aa-a326-4734-a8d4-858e8fe86b5a")
 		)
 		(fp_rect
-			(start -0.525 -0.27)
-			(end 0.525 0.27)
+			(start -0.525 0.27)
+			(end 0.525 -0.27)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -3123,6 +3471,30 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "3ec9022a-f471-4ba1-bc54-860681799253")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "GT-USB-7010ASV"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "193f4286-aab2-4823-a6e1-52ce84436845")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "G-Switch"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "59300e9d-326b-4c14-aa8d-3aaf2f0ac6ec")
 			(effects
 				(font
 					(size 1 1)
@@ -3491,7 +3863,7 @@
 				(xyz 1 0.8 1)
 			)
 			(rotate
-				(xyz -0 -0 -0)
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -3517,7 +3889,7 @@
 				)
 			)
 		)
-		(property "Value" "100uF"
+		(property "Value" "100nF"
 			(at 0 1.16 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3552,10 +3924,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "872dc6df-5c89-4c95-af2f-21579ca3db75")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b23ce12a-053e-4186-a1f4-255d150c68a5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6558199e-70cf-422e-9dd1-d2d9ab5adbdc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6ccfe658-df37-4f88-a721-6e8818e1fff9")
 			(effects
 				(font
 					(size 1 1)
@@ -3596,8 +4004,8 @@
 			(uuid "89c0731b-8d45-4bde-aac4-b3e77da27bf6")
 		)
 		(fp_rect
-			(start -0.91 -0.46)
-			(end 0.91 0.46)
+			(start 0.91 0.46)
+			(end -0.91 -0.46)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -3607,8 +4015,8 @@
 			(uuid "48511a8b-49b5-4ffb-8117-282c82083cf5")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start 0.5 0.25)
+			(end -0.5 -0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -3705,10 +4113,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "05807ea8-915c-4dc1-90ee-da8fef59871b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C25744"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "79d81bf2-3abf-40f8-a751-d9f4148c54e8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "428a10ee-7d37-4c27-be8d-bcaefdbd04e0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1712ccfc-9a15-42cc-a71e-7b16a692fd29")
 			(effects
 				(font
 					(size 1 1)
@@ -3749,8 +4193,8 @@
 			(uuid "898d0eb7-e425-4b53-aa3d-8a63de8c7d9e")
 		)
 		(fp_rect
-			(start -0.93 -0.47)
-			(end 0.93 0.47)
+			(start 0.93 0.47)
+			(end -0.93 -0.47)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -3760,8 +4204,8 @@
 			(uuid "469561c7-0933-49c0-94fb-6545ca29b2b9")
 		)
 		(fp_rect
-			(start -0.525 -0.27)
-			(end 0.525 0.27)
+			(start 0.525 0.27)
+			(end -0.525 -0.27)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -3867,6 +4311,30 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "88c197be-3916-42b9-a9e3-3e38074b815c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "SMBJ24CA"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a30481a0-b96c-45bf-9833-f9b68ae4d179")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "WEIDA"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0ccf1d12-e2d7-4520-9011-b212b7e05fef")
 			(effects
 				(font
 					(size 1 1)
@@ -4484,6 +4952,42 @@
 				)
 			)
 		)
+		(property "LCSC" "C621396"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a3e93345-6ed8-45ea-b4b4-bde14a1b9e69")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "MCP2518FDT-H/QBB"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c60580c3-f29d-4150-818e-c7c91bd2a106")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Microchip"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b9725889-0b07-4326-950a-be794f8b7edd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "DFN*1EP*3x4.5mm*P0.65mm*")
 		(path "/16770ae4-1351-4cd4-a3a5-789c4e148962/7ef4bfee-bdce-4b49-a5bc-f455df3a9a4d")
 		(sheetname "/can1/")
@@ -4894,6 +5398,30 @@
 				)
 			)
 		)
+		(property "MPN" "K2B400000810"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8b9064b0-0e8b-444e-a1fe-c1a304aedc69")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "KYX"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eda8f833-f873-4c6d-9333-eb74801536db")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "Crystal*")
 		(path "/6bf19c05-9c8b-4a99-877d-ed46f2cfe570/a95d4fe3-4b65-45b9-a77b-24c23fc8fe98")
 		(sheetname "/can2/")
@@ -4927,8 +5455,8 @@
 			(uuid "522b2fbd-0b23-4a24-b0bc-40eb070c245d")
 		)
 		(fp_rect
-			(start -1.5 -1.3)
-			(end 1.5 1.3)
+			(start 1.5 -1.3)
+			(end -1.5 1.3)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -5147,6 +5675,30 @@
 				)
 			)
 		)
+		(property "MPN" "TLCMI3225-2-101TF"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "50f23836-7691-4ef8-9f0c-fc09210904b4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Shenzhen Top-Flight Tech"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fa875e32-51af-48ed-810e-752fc1b6f182")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "Choke*Schaffner*RN102*")
 		(path "/16770ae4-1351-4cd4-a3a5-789c4e148962/e8282fcd-0a8f-4ffb-b0d2-f0f844b7582f")
 		(sheetname "/can1/")
@@ -5323,6 +5875,42 @@
 				)
 			)
 		)
+		(property "LCSC" "C1547"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dfabd30b-2144-41b7-897c-55c552a76f3f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0402CG120J500NT"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a686d6a4-4984-44b0-852a-0f2493738cbd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "FH"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e8583c7f-a1f9-4664-a856-425664546728")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/16770ae4-1351-4cd4-a3a5-789c4e148962/f36c24f0-5352-473b-934b-8033ea76ceed")
 		(sheetname "/can1/")
@@ -5464,6 +6052,42 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C111566"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7cd5658b-a032-4f44-8423-48d676e30014")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "ESD9B5.0ST5G"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b78f9dd1-f436-45c1-9ce6-2b066754ed07")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "onsemi"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "612239dc-6713-4e68-9be6-6dc375dcb5a4")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -5785,7 +6409,7 @@
 				)
 			)
 		)
-		(property "Value" "~"
+		(property "Value" "600R@100MHz"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5824,6 +6448,42 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "b038910c-8222-467f-bafa-b8265aed2da9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C1002"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d19ad94a-cb2b-4487-a947-fb65e4c6cd42")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "GZ1608D601TF"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "17503849-3123-4531-9890-2edc38211ccd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Sunlord"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f81546cc-c4b5-44c9-a63b-a419fbdf0916")
 			(effects
 				(font
 					(size 1 1)
@@ -5973,7 +6633,7 @@
 			)
 		)
 		(property "KiLib_Generator" "package/gullwing"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "16301b8b-e232-48b6-b684-3c80a83e8a1a")
@@ -5990,6 +6650,30 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b12d04c2-16b1-4f23-8ca4-ff1eab2d1a90")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "MS4553S"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "be2c51d1-cc14-45c8-b39e-e2385b76d47e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Hangzhou Ruimeng"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f164ab9c-846b-400e-8dcc-f6a6b749ef58")
 			(effects
 				(font
 					(size 1 1)
@@ -6374,6 +7058,42 @@
 				)
 			)
 		)
+		(property "LCSC" "C25754"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2140712d-b584-4888-ae43-403465b847f3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0402WGF1302TCE"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f4458236-49f4-4a52-8415-6e47ffcb7209")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "03a33eab-933a-420f-a72f-82f3fe00e3c9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/48b7db3a-c712-44b0-aba9-08d1fef8910d/6bb74262-a8d4-419a-ac56-fd761370fae6")
 		(sheetname "/power/")
@@ -6407,8 +7127,8 @@
 			(uuid "2c81e2a2-8977-41e4-b9f5-7a5d05c6c56e")
 		)
 		(fp_rect
-			(start -0.93 -0.47)
-			(end 0.93 0.47)
+			(start 0.93 -0.47)
+			(end -0.93 0.47)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -6418,8 +7138,8 @@
 			(uuid "c057a887-d00e-4b07-b893-c51def9bdeb2")
 		)
 		(fp_rect
-			(start -0.525 -0.27)
-			(end 0.525 0.27)
+			(start 0.525 -0.27)
+			(end -0.525 0.27)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -6516,10 +7236,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "d2fc0663-5a51-4782-8d83-db70a0088673")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C25765"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4ef1e5ab-dc0a-455f-9e22-25c1e9029967")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0402WGF2002TCE"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5890a350-9ce5-4fed-9b61-733156a50b5f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a42aa981-9de3-4c3b-8bd5-928aaa8d9527")
 			(effects
 				(font
 					(size 1 1)
@@ -6560,8 +7316,8 @@
 			(uuid "893049f2-6f4e-471a-af09-1f8dca04347d")
 		)
 		(fp_rect
-			(start -0.93 -0.47)
-			(end 0.93 0.47)
+			(start -0.93 0.47)
+			(end 0.93 -0.47)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -6571,8 +7327,8 @@
 			(uuid "8384d933-a83d-42cc-8c93-0545b1e4386d")
 		)
 		(fp_rect
-			(start -0.525 -0.27)
-			(end 0.525 0.27)
+			(start -0.525 0.27)
+			(end 0.525 -0.27)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -6669,10 +7425,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "c689d432-8656-4a1c-8d79-11160863485f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C15525"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "de1f665a-dd78-4d73-a87d-23263bb7af99")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05A106MQ5NUNC"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "40981c70-2eb5-4b18-8e0d-63cf7c735edb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0ca9049e-7e42-4b0a-901f-49be52da5156")
 			(effects
 				(font
 					(size 1 1)
@@ -6713,8 +7505,8 @@
 			(uuid "33c3620c-63e5-4823-90a9-c4a56474dc5b")
 		)
 		(fp_rect
-			(start -0.91 -0.46)
-			(end 0.91 0.46)
+			(start 0.91 0.46)
+			(end -0.91 -0.46)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -6724,8 +7516,8 @@
 			(uuid "03dc96a0-a89e-4eee-afdd-89f24d8572bb")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start 0.5 0.25)
+			(end -0.5 -0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -6886,7 +7678,7 @@
 			)
 		)
 		(property "KiLib_Generator" "crystal_resonator_oscillator"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "33f8872b-df8d-49e9-a3ab-a549134a4a6c")
@@ -6903,6 +7695,30 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "beeacb9d-5a49-4f0b-9a26-082cef5df33f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "K2B400000810"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "18655765-4f67-4e3b-87b7-0c569899f33c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "KYX"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "21c6fa7b-d427-43af-af67-f87482dddb14")
 			(effects
 				(font
 					(size 1 1)
@@ -6943,8 +7759,8 @@
 			(uuid "1810e59c-a2f6-4d2c-b8aa-90c8db1c12a4")
 		)
 		(fp_rect
-			(start -1.5 -1.3)
-			(end 1.5 1.3)
+			(start -1.5 1.3)
+			(end 1.5 -1.3)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -7151,6 +7967,42 @@
 				)
 			)
 		)
+		(property "LCSC" "C52923"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f25286d4-5964-4093-8400-ed25ea1095e5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05A105KA5NQNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0eee1b73-3f40-4447-a1c5-818dbd74c274")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7f01840a-ec69-4c39-b0a8-d476868e6ad8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/8e249e4e-803a-415e-914f-39aac99fd24b/2348c109-3391-4601-98af-3715656c404a")
 		(sheetname "/mcu/")
@@ -7288,6 +8140,42 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e8ec2df6-fc80-4ea8-825e-ab083a15a02d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C3338796"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bb9557e4-67f2-4679-b686-aa2ca448b506")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "M20-8900905"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b353c713-ba58-440d-b6db-3d49af816690")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Harwin"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4914da85-8e8d-4255-befd-cc6f20d7bf00")
 			(effects
 				(font
 					(size 1 1)
@@ -7484,7 +8372,7 @@
 				)
 			)
 		)
-		(property "Value" "100uF"
+		(property "Value" "100nF"
 			(at 0 1.16 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7523,6 +8411,42 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "4c63cc19-b418-4977-ad4d-6dcd8c880112")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d3c5a510-48dd-493e-a48c-272226f254bb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3d2f4adb-d3fb-4808-b768-3c843b830939")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fcc0a15c-0074-4af8-8bc7-2bd0de076cbc")
 			(effects
 				(font
 					(size 1 1)
@@ -7683,6 +8607,42 @@
 				)
 			)
 		)
+		(property "LCSC" "C4125"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "011c0062-1887-4303-a8a6-baca466dc8cd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0402WGF4990TCE"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a7d451b6-1fb4-4ea3-8c84-cde9a4a53519")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b9fe4e35-f8a0-4331-9564-2b57a2aabdc6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/8e249e4e-803a-415e-914f-39aac99fd24b/64e2fe51-aaac-4ac6-ab15-7f8d6f1bdf88")
 		(sheetname "/mcu/")
@@ -7716,8 +8676,8 @@
 			(uuid "72afb1a8-e088-46f1-a908-5554c947a127")
 		)
 		(fp_rect
-			(start -0.93 -0.47)
-			(end 0.93 0.47)
+			(start 0.93 -0.47)
+			(end -0.93 0.47)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -7727,8 +8687,8 @@
 			(uuid "81bb9ce2-50fa-4693-8efb-ddc11264616d")
 		)
 		(fp_rect
-			(start -0.525 -0.27)
-			(end 0.525 0.27)
+			(start 0.525 -0.27)
+			(end -0.525 0.27)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -7890,10 +8850,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "28a72a09-b7d3-45cd-9e93-8a167e820522")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C23733"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "34d34099-02aa-4047-ab55-25af0de7e686")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05A475MP5NRNC"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ee107307-f1ed-4500-b558-a46079c4eda5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5ea94dc6-5d13-4129-abe7-d0c2af7674dc")
 			(effects
 				(font
 					(size 1 1)
@@ -7934,8 +8930,8 @@
 			(uuid "738679c8-9a24-4cfd-b173-d9dab467c4ea")
 		)
 		(fp_rect
-			(start -0.91 -0.46)
-			(end 0.91 0.46)
+			(start -0.91 0.46)
+			(end 0.91 -0.46)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -7945,8 +8941,8 @@
 			(uuid "03e452d8-3e0b-46cb-a0df-34bbd07fc840")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start -0.5 0.25)
+			(end 0.5 -0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -8043,10 +9039,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "7e5400b5-baec-47cd-bd13-dd3a141d3fdb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C25744"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "aac10587-1880-44e6-a541-f42c5a15ca4d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "32c36be2-3cb3-45b5-8926-0e91858f5918")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6a259850-02ff-4260-a6c1-dc02ccc0843a")
 			(effects
 				(font
 					(size 1 1)
@@ -8087,8 +9119,8 @@
 			(uuid "fd474675-aa9b-4f13-8990-3d697ffb200f")
 		)
 		(fp_rect
-			(start -0.93 -0.47)
-			(end 0.93 0.47)
+			(start -0.93 0.47)
+			(end 0.93 -0.47)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -8098,8 +9130,8 @@
 			(uuid "b769ce92-318c-4c67-a1a0-a7324312ea0d")
 		)
 		(fp_rect
-			(start -0.525 -0.27)
-			(end 0.525 0.27)
+			(start -0.525 0.27)
+			(end 0.525 -0.27)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -8205,6 +9237,30 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "a6698640-8be8-4aeb-8e90-8f18e0681837")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "SMBJ24CA"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2904a206-2148-41bd-8d4d-401d318d6e9f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "WEIDA"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8e545f61-8eed-483d-b201-cee2f28d7c0d")
 			(effects
 				(font
 					(size 1 1)
@@ -8513,6 +9569,42 @@
 				)
 			)
 		)
+		(property "LCSC" "C19077558"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "65a80a35-7bd5-4c0c-831f-bb57fbe869fb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "SMBJ5.0A"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e26dc22b-6449-4d33-95d7-50dd13964216")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "hongjiacheng"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3ff0af42-6c8f-4f1f-a22c-38df4af26828")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
 		(path "/48b7db3a-c712-44b0-aba9-08d1fef8910d/822000f1-a124-4c9a-91ca-4493025d2511")
 		(sheetname "/power/")
@@ -8796,6 +9888,42 @@
 				)
 			)
 		)
+		(property "LCSC" "C25744"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f90875c6-7a32-4482-b898-aedcd965b92c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c503659f-f8fc-4728-ba26-1542f4856640")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "08e7b18f-291e-4964-ac22-835a78eacf6f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/6bf19c05-9c8b-4a99-877d-ed46f2cfe570/1ac3c34c-f073-4429-8c95-f8fd597ae3c8")
 		(sheetname "/can2/")
@@ -8829,8 +9957,8 @@
 			(uuid "ec711a5f-b4be-4be6-a7d4-3359e1722bb9")
 		)
 		(fp_rect
-			(start -0.93 -0.47)
-			(end 0.93 0.47)
+			(start 0.93 -0.47)
+			(end -0.93 0.47)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -8840,8 +9968,8 @@
 			(uuid "261d6b71-ef15-4045-8a4c-4d53b23a28af")
 		)
 		(fp_rect
-			(start -0.525 -0.27)
-			(end 0.525 0.27)
+			(start 0.525 -0.27)
+			(end -0.525 0.27)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -8938,10 +10066,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "98c6bc5d-fae3-49f4-997e-3514222b5eae")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b8628217-f7a1-4c29-ad7f-52acc0b32415")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b05a3653-e242-43cd-be27-1b25c2b1d8e5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bf85e345-edf2-4cd5-b502-7ec191e8c836")
 			(effects
 				(font
 					(size 1 1)
@@ -8982,8 +10146,8 @@
 			(uuid "ff0e8f13-f2ae-40e7-bbe3-d71cf5825a3b")
 		)
 		(fp_rect
-			(start -0.91 -0.46)
-			(end 0.91 0.46)
+			(start 0.91 0.46)
+			(end -0.91 -0.46)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -8993,8 +10157,8 @@
 			(uuid "d4cbbd0c-f97c-4084-a9bf-cff20341e789")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start 0.5 0.25)
+			(end -0.5 -0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -9091,10 +10255,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "abb19841-a002-479a-b78b-50a848cc1186")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C15525"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "395f75e9-40e1-47ea-834c-72148319163e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05A106MQ5NUNC"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "50368edd-077f-404e-abab-90de4dbeaa76")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "76408011-8214-447c-9f62-a3e7ebb99ec7")
 			(effects
 				(font
 					(size 1 1)
@@ -9135,8 +10335,8 @@
 			(uuid "0d9ac1be-d762-4a2e-ba42-bd51d8d5127e")
 		)
 		(fp_rect
-			(start -0.91 -0.46)
-			(end 0.91 0.46)
+			(start 0.91 0.46)
+			(end -0.91 -0.46)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -9146,8 +10346,8 @@
 			(uuid "8395a132-7f36-4838-8afb-e2ccf33e1870")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start 0.5 0.25)
+			(end -0.5 -0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -9266,6 +10466,42 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "15525027-771f-4739-9882-266270f6e24d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C19077586"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "25a3c5af-ee07-4988-baf4-0baf5dded60d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "SMBJ33A"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c7a953b1-9d7d-4c6b-9cf7-20df5fac2392")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "hongjiacheng"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "609031d6-7d2c-4bfa-b9fd-dc4e77cd62da")
 			(effects
 				(font
 					(size 1 1)
@@ -9545,10 +10781,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "bd381d38-15f2-48c6-8d0f-b391db567eb8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C15525"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "162e0b43-6351-4d10-9662-82852e834050")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05A106MQ5NUNC"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "66971610-ebe9-4d07-a0a0-a39fd2fe2d0f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "705feab5-0cc0-4d7b-b559-8a74d6b03e8e")
 			(effects
 				(font
 					(size 1 1)
@@ -9589,8 +10861,8 @@
 			(uuid "b731d72e-b2c3-4f9a-9cc8-f1e96895303e")
 		)
 		(fp_rect
-			(start -0.91 -0.46)
-			(end 0.91 0.46)
+			(start -0.91 0.46)
+			(end 0.91 -0.46)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -9600,8 +10872,8 @@
 			(uuid "7c26365a-3053-44a9-acb3-08df11ca8788")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start -0.5 0.25)
+			(end 0.5 -0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -9707,6 +10979,30 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "2cbf980b-71cb-40fe-85be-7831b309e9f8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "SMBJ24CA"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b5602679-3a62-4471-b56b-580a6990511e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "WEIDA"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "331d664e-c1cc-47be-8e9f-d484d5878fff")
 			(effects
 				(font
 					(size 1 1)
@@ -10132,6 +11428,30 @@
 				)
 			)
 		)
+		(property "MPN" "TD501MCANFD"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b19162fd-6e5f-40c1-99f8-77adc85b6f01")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Taisko"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c90f88ac-83a2-43bd-b5df-a4ff80650b89")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "SOP*6.62x9.15mm*P2.54mm*")
 		(path "/16770ae4-1351-4cd4-a3a5-789c4e148962/38bd670c-c2b4-40dc-8d48-3f821f6d3ec5")
 		(sheetname "/can1/")
@@ -10453,6 +11773,42 @@
 				)
 			)
 		)
+		(property "LCSC" "C32949"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9400a90c-293f-4170-87b8-a6d993fd02c7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05C100JB5NNNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "54add7d6-3df2-4ce9-babb-810fd21ea891")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7634cfc5-2016-42fd-afb9-dc8888730bd3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/8e249e4e-803a-415e-914f-39aac99fd24b/2cca7254-d091-401b-b1eb-2abd9dfabe9a")
 		(sheetname "/mcu/")
@@ -10595,10 +11951,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "0f10ab9c-a9e9-434b-988a-43325331f2df")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C25741"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "42fd1265-c4ce-4b8c-be4f-064ec9a0f507")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0402WGF1003TCE"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "daea0ced-5503-491e-bd54-2b9c01974290")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e67602ae-59de-4b34-8893-8fe4da49bd0b")
 			(effects
 				(font
 					(size 1 1)
@@ -10639,8 +12031,8 @@
 			(uuid "ef66f8be-cc64-4c00-9f6e-2c8016fef627")
 		)
 		(fp_rect
-			(start -0.93 -0.47)
-			(end 0.93 0.47)
+			(start -0.93 0.47)
+			(end 0.93 -0.47)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -10650,8 +12042,8 @@
 			(uuid "f4cf4906-d90b-4a37-bb6f-da7252c34b08")
 		)
 		(fp_rect
-			(start -0.525 -0.27)
-			(end 0.525 0.27)
+			(start -0.525 0.27)
+			(end 0.525 -0.27)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -10748,10 +12140,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "f25081e4-a34e-4a84-b20c-b68dd59ca33a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C17168"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "81dbb0aa-0a4a-4cc5-b12d-5b309cc75b71")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0402WGF0000TCE"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8a1f3db3-2d49-447a-aa91-e13fe33acdf5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d5878d83-d388-460a-addf-63f4b8f44922")
 			(effects
 				(font
 					(size 1 1)
@@ -10792,8 +12220,8 @@
 			(uuid "1f5af6a9-d440-44f9-83e5-210f406a3463")
 		)
 		(fp_rect
-			(start -0.93 -0.47)
-			(end 0.93 0.47)
+			(start -0.93 0.47)
+			(end 0.93 -0.47)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -10803,8 +12231,8 @@
 			(uuid "8ae01e65-511c-4db6-bf7f-3b0c176f2eff")
 		)
 		(fp_rect
-			(start -0.525 -0.27)
-			(end 0.525 0.27)
+			(start -0.525 0.27)
+			(end 0.525 -0.27)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -10912,6 +12340,42 @@
 				)
 			)
 		)
+		(property "LCSC" "C1525"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b71c2410-8c25-4663-8e78-1b44940c11d7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ea0ec03e-e40c-4932-b74c-cf8993034dd7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "82dfd319-23fd-4bdd-abbc-b614e4899ab1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/16770ae4-1351-4cd4-a3a5-789c4e148962/880e8143-f0e2-4155-ae4e-e2ce1261a7e8")
 		(sheetname "/can1/")
@@ -10945,8 +12409,8 @@
 			(uuid "6621fdc3-b054-418e-82fe-2f0aa862be89")
 		)
 		(fp_rect
-			(start -0.91 -0.46)
-			(end 0.91 0.46)
+			(start 0.91 -0.46)
+			(end -0.91 0.46)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -10956,8 +12420,8 @@
 			(uuid "6fa5ddfd-fdb7-4a26-b424-571505a8d492")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start 0.5 -0.25)
+			(end -0.5 0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -11058,6 +12522,42 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "ec0a7a5a-a6e4-4df7-962e-7881dadbb44f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C25744"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ac22d9a5-e9e7-49dd-b980-59e96da44298")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5c735c0e-63ce-4f7e-a076-7b7ea952f312")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ce110a4b-19ac-41e6-8e98-fa6b192e62cf")
 			(effects
 				(font
 					(size 1 1)
@@ -11207,10 +12707,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "66c505a0-776b-42f9-a194-03f3804cd07e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C25905"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e4df0ef1-c101-4be1-adf7-84072f6330f8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0402WGF5101TCE"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "89ce48b0-17c0-4800-b98b-f0ba9ca15b37")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a88af8ff-5391-442a-9a9a-1135f2fd28a5")
 			(effects
 				(font
 					(size 1 1)
@@ -11251,8 +12787,8 @@
 			(uuid "b6878f70-fe96-469c-860a-5db297a33092")
 		)
 		(fp_rect
-			(start -0.93 -0.47)
-			(end 0.93 0.47)
+			(start -0.93 0.47)
+			(end 0.93 -0.47)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -11262,8 +12798,8 @@
 			(uuid "0227e3aa-109e-4de7-bfbc-c26b7841fb06")
 		)
 		(fp_rect
-			(start -0.525 -0.27)
-			(end 0.525 0.27)
+			(start -0.525 0.27)
+			(end 0.525 -0.27)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -11566,6 +13102,42 @@
 				)
 			)
 		)
+		(property "LCSC" "C1525"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "83999745-b0d1-495d-a99a-b4fcc1f8c4f9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ca94daed-97be-4d0f-b332-420147d5c74c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ca0d7566-255e-428a-82a0-adff35d1c016")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/8e249e4e-803a-415e-914f-39aac99fd24b/3db1531c-b63b-4e4b-9dd1-5a9a6ca661fe")
 		(sheetname "/mcu/")
@@ -11599,8 +13171,8 @@
 			(uuid "aceb03bd-b0c3-45ac-a9d5-c26a54e7e55d")
 		)
 		(fp_rect
-			(start -0.91 -0.46)
-			(end 0.91 0.46)
+			(start 0.91 -0.46)
+			(end -0.91 0.46)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -11610,8 +13182,8 @@
 			(uuid "01e6c468-46d9-4937-81a1-07863aec853d")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start 0.5 -0.25)
+			(end -0.5 0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -11719,6 +13291,42 @@
 				)
 			)
 		)
+		(property "LCSC" "C4125"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "102a628b-2d3c-4f3a-9ac0-4b0f9cd133fe")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0402WGF4990TCE"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6a7955f8-bee6-4c81-9929-84122a085136")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cb61f7bb-2661-48f5-a19f-df4f8f89a3df")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/8e249e4e-803a-415e-914f-39aac99fd24b/a5461d6e-908e-4de8-9297-41f780c9e8ad")
 		(sheetname "/mcu/")
@@ -11752,8 +13360,8 @@
 			(uuid "6b9a4ecc-c8c8-41a3-9fa7-f68d1bbc674a")
 		)
 		(fp_rect
-			(start -0.93 -0.47)
-			(end 0.93 0.47)
+			(start 0.93 -0.47)
+			(end -0.93 0.47)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -11763,8 +13371,8 @@
 			(uuid "5d61a0a1-e169-4b20-9342-6a19a89247f9")
 		)
 		(fp_rect
-			(start -0.525 -0.27)
-			(end 0.525 0.27)
+			(start 0.525 -0.27)
+			(end -0.525 0.27)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -11861,10 +13469,46 @@
 			)
 		)
 		(property "KiLib_Generator" "package/gullwing"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "07f73998-84ac-448a-8868-12cd28ce4087")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C485517"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dba5ac37-c5b9-4aad-81e1-3497fa845ef9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "TLV75733PDBVR"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "604c66f3-c4f6-4fa6-b6cf-bf98efffa5f0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b4aa0274-d9e6-4bb6-81f7-b4a46e7c316a")
 			(effects
 				(font
 					(size 1 1)
@@ -12269,6 +13913,42 @@
 				)
 			)
 		)
+		(property "LCSC" "C15525"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ba9bfcbb-73b9-497e-a825-1e55b2a4c39f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05A106MQ5NUNC"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "91885e72-b067-4fdd-b953-4dd13d631c46")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b4ce4c34-1f6e-491e-b887-188b3f04e17d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/48b7db3a-c712-44b0-aba9-08d1fef8910d/e664e5bd-20b3-4e31-9161-efd643cc8e8f")
 		(sheetname "/power/")
@@ -12302,8 +13982,8 @@
 			(uuid "b440359b-f5be-4cdf-99d6-80889b3aa537")
 		)
 		(fp_rect
-			(start -0.91 -0.46)
-			(end 0.91 0.46)
+			(start 0.91 -0.46)
+			(end -0.91 0.46)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -12313,8 +13993,8 @@
 			(uuid "64fa0ec7-5ff2-4cd9-a46e-48624618b3c1")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start 0.5 -0.25)
+			(end -0.5 0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -12410,6 +14090,42 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C2041827"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5b5fc24d-aa22-47ec-9c44-cb2e269df9bf")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "B82462G4103M000"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0782dfa9-f2a3-44ca-9d3d-90568968b6a6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "TDK"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7ed09136-3437-4ba8-9ceb-8cd203ee0e1b")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -12703,6 +14419,30 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "99792f38-65f2-4a59-a093-98e7f2a98042")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "TD501MCANFD"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "130b3486-a1a3-417d-b904-b2f6589d5260")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Taisko"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0b10f017-3e4d-4da5-b018-75d862c1a3f6")
 			(effects
 				(font
 					(size 1 1)
@@ -13020,10 +14760,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "3797a4f2-a2a1-462a-8568-58af4b817c00")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C1550"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "397c3daf-ec26-482a-96d3-716cc8026150")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0402CG1R0C500NT"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "16dcef58-35fe-4616-b0dc-ff6b508ec7d2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "FH"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "537ac1b5-0f17-40f6-bdfe-dafd19eb5e22")
 			(effects
 				(font
 					(size 1 1)
@@ -13064,8 +14840,8 @@
 			(uuid "f7976f09-d8b6-417e-8935-52a9935c9390")
 		)
 		(fp_rect
-			(start -0.91 -0.46)
-			(end 0.91 0.46)
+			(start 0.91 0.46)
+			(end -0.91 -0.46)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -13075,8 +14851,8 @@
 			(uuid "33cdd61b-4daf-48b6-aa79-f009e6af27f8")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start 0.5 0.25)
+			(end -0.5 -0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -13173,10 +14949,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "d68fb319-658d-4d15-ba31-b9cb32061faf")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C52923"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6c3ed1fe-2d24-43fe-a81a-2711b9eb94ab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05A105KA5NQNC"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0798de8e-c5e7-42f1-bfee-ff5abbba33fb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "13d62c81-2abd-41b7-a0ac-12618de07204")
 			(effects
 				(font
 					(size 1 1)
@@ -13217,8 +15029,8 @@
 			(uuid "b0436749-a371-42f2-94dd-a9f7b67e9754")
 		)
 		(fp_rect
-			(start -0.91 -0.46)
-			(end 0.91 0.46)
+			(start 0.91 0.46)
+			(end -0.91 -0.46)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -13228,8 +15040,8 @@
 			(uuid "07bdae5e-0d51-4429-a305-4ad3aa9e5642")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start 0.5 0.25)
+			(end -0.5 -0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -13326,10 +15138,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "86e9c706-6a1f-4c07-beb5-5a97c7760d90")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C23733"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "91b93a8b-79ee-4761-9d6a-cd3c1fc26042")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05A475MP5NRNC"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a181c6e1-4a2a-448f-8a1f-6d668af6a5fb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "514665f5-02ce-4281-a21d-2029b985528e")
 			(effects
 				(font
 					(size 1 1)
@@ -13370,8 +15218,8 @@
 			(uuid "79a484f5-ba18-4e77-a33d-3e250eefa26b")
 		)
 		(fp_rect
-			(start -0.91 -0.46)
-			(end 0.91 0.46)
+			(start -0.91 0.46)
+			(end 0.91 -0.46)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -13381,8 +15229,8 @@
 			(uuid "9900c6ae-73a8-4964-b1a0-ff4caad4d47b")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start -0.5 0.25)
+			(end 0.5 -0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -13548,6 +15396,42 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "64c79d98-b970-49aa-8cbd-28de4896d6c1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C415703"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c3bcdf78-26ae-403e-9f9a-762f98d8da5e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "GRM155R60J226ME11D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "166fdb35-165b-43f1-87e4-4609448518f0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cb423955-cdd5-49a4-a97e-bcf68d352661")
 			(effects
 				(font
 					(size 1 1)
@@ -13892,10 +15776,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "7dd89eaf-89b9-4a12-87a9-499d4782227e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fdf0ed72-7253-4cdb-9b85-11bde1a06dd6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4bfc8865-b4f8-4b02-8ad4-2ae9095f7479")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fa40c7e1-9a36-47c9-9143-f23a83d8e08b")
 			(effects
 				(font
 					(size 1 1)
@@ -13936,8 +15856,8 @@
 			(uuid "e6777ba5-891a-4d64-a71b-96ff51de879a")
 		)
 		(fp_rect
-			(start -0.91 -0.46)
-			(end 0.91 0.46)
+			(start -0.91 0.46)
+			(end 0.91 -0.46)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -13947,8 +15867,8 @@
 			(uuid "abe17210-f49c-4672-b5c3-f978c0daaca9")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start -0.5 0.25)
+			(end 0.5 -0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -14044,6 +15964,42 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C7420362"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ba6ff81a-4380-4e7e-aa75-b09f5f5ce497")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "SS24"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1da835ba-505d-46f2-9c4b-c17563ceed57")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "hongjiacheng"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "36715d14-6d7f-4773-8493-4727f8906c7f")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -14320,10 +16276,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "aa4520f5-3ecf-4d84-b175-536bc012378b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C25744"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "34122cea-1b32-4c17-a5f6-4af5184a4325")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bd3773b8-0cdc-4c8d-be13-ee5c49f3ce2f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5beeaa1b-e04c-4782-b2ef-75d264534d3e")
 			(effects
 				(font
 					(size 1 1)
@@ -14364,8 +16356,8 @@
 			(uuid "be96b33d-4df8-49d7-baf7-4766b5ac81b1")
 		)
 		(fp_rect
-			(start -0.93 -0.47)
-			(end 0.93 0.47)
+			(start -0.93 0.47)
+			(end 0.93 -0.47)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -14375,8 +16367,8 @@
 			(uuid "0a9e6123-6837-4ec3-ae95-42833125551e")
 		)
 		(fp_rect
-			(start -0.525 -0.27)
-			(end 0.525 0.27)
+			(start -0.525 0.27)
+			(end 0.525 -0.27)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -14482,6 +16474,30 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "3aad2d10-870e-4801-bdda-d31973e40af7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "SMBJ24CA"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7b2d80bd-3509-4350-af2b-f793fb8e72f2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "WEIDA"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "91d9ce03-b518-4177-b832-bc03e9df82fa")
 			(effects
 				(font
 					(size 1 1)
@@ -14825,6 +16841,42 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C111566"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f58230ba-4c47-4222-bc68-96278cf2d3ad")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "ESD9B5.0ST5G"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5bad204f-08d1-43ec-80dc-92af89c491e2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "onsemi"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3d57ca87-b65b-446a-9eea-89f190cbf5e9")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -15181,10 +17233,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "e53186a4-5e48-43dc-a473-94ec2523966e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "93e1785d-aea0-4ccf-92e7-5c5f3309505d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "22af987a-5a32-4881-a6ce-c079b1bc9b3e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "59fb2d4b-28a9-442c-a192-310913a44105")
 			(effects
 				(font
 					(size 1 1)
@@ -15225,8 +17313,8 @@
 			(uuid "2a6af4ab-d525-4011-b7cf-911f7207faf2")
 		)
 		(fp_rect
-			(start -0.91 -0.46)
-			(end 0.91 0.46)
+			(start -0.91 0.46)
+			(end 0.91 -0.46)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -15236,8 +17324,8 @@
 			(uuid "0110a67c-3827-4cab-a1fe-55bae1fc85cf")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start -0.5 0.25)
+			(end 0.5 -0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -15334,10 +17422,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "9d4567d2-42f9-4db8-9ac7-ac9c388db436")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C25741"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ac0202a1-39ef-492c-a6d2-72933f88b57b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0402WGF1003TCE"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c9b46754-fcb9-4995-9ae7-e656bc4051d4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "796581c6-e363-432e-8dce-10ba93b0534e")
 			(effects
 				(font
 					(size 1 1)
@@ -15378,8 +17502,8 @@
 			(uuid "a38ef2e3-c60a-426e-8746-97ce5a7e5884")
 		)
 		(fp_rect
-			(start -0.93 -0.47)
-			(end 0.93 0.47)
+			(start -0.93 0.47)
+			(end 0.93 -0.47)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -15389,8 +17513,8 @@
 			(uuid "bc39daf0-1acf-452a-bcc6-4575f98428c9")
 		)
 		(fp_rect
-			(start -0.525 -0.27)
-			(end 0.525 0.27)
+			(start -0.525 0.27)
+			(end 0.525 -0.27)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -15628,6 +17752,42 @@
 				)
 			)
 		)
+		(property "LCSC" "C163118"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b8661b0c-7ca0-434c-a237-565a4390f51d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CFS06V3T1R0"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7e456323-8eb5-42cf-8359-b53a91bd0ea1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "TA-I Tech"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9cbdb5be-ce03-434e-9db3-796443195fa5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "*Fuse*")
 		(path "/48b7db3a-c712-44b0-aba9-08d1fef8910d/95b147cd-46a9-4c40-85b7-d1bf08fc32ea")
 		(sheetname "/power/")
@@ -15661,8 +17821,8 @@
 			(uuid "362f93d0-cd89-4910-8f98-4f3585a93e9b")
 		)
 		(fp_rect
-			(start -1.48 -0.73)
-			(end 1.48 0.73)
+			(start 1.48 -0.73)
+			(end -1.48 0.73)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -15672,8 +17832,8 @@
 			(uuid "faa2a20f-3282-4c2a-af42-a98fcce830d8")
 		)
 		(fp_rect
-			(start -0.8 -0.4)
-			(end 0.8 0.4)
+			(start 0.8 -0.4)
+			(end -0.8 0.4)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -15770,10 +17930,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "669021d7-250e-41f1-9762-a0f2d6c17dc1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1e176545-dffe-4722-8078-6f9a71e77d97")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "56870212-62a4-4b2d-8d5a-90115198cacd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4f9c336e-0d16-42a0-89c8-e107ccc51ccf")
 			(effects
 				(font
 					(size 1 1)
@@ -15814,8 +18010,8 @@
 			(uuid "bf2d38b3-85fc-449c-8df7-c05e5f911a8d")
 		)
 		(fp_rect
-			(start -0.91 -0.46)
-			(end 0.91 0.46)
+			(start -0.91 0.46)
+			(end 0.91 -0.46)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -15825,8 +18021,8 @@
 			(uuid "77dad167-80e5-4529-93d3-59909bac6fb2")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start -0.5 0.25)
+			(end 0.5 -0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -15923,10 +18119,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "d394c9f5-1536-4c7e-8950-8c10208fdeb9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C32949"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2389b528-4fc3-4b24-8297-9fa90c1df306")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05C100JB5NNNC"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "727a1770-4ce8-4ba6-8298-c1d52a431378")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ffaba8ce-31fb-426a-879c-5a03a2b62b94")
 			(effects
 				(font
 					(size 1 1)
@@ -15967,8 +18199,8 @@
 			(uuid "a9d7432c-a530-4717-95e4-9e79f1d7b0b4")
 		)
 		(fp_rect
-			(start -0.91 -0.46)
-			(end 0.91 0.46)
+			(start -0.91 0.46)
+			(end 0.91 -0.46)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -15978,8 +18210,8 @@
 			(uuid "7d698ed3-cbae-4be7-9264-08a4faf8a070")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start -0.5 0.25)
+			(end 0.5 -0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -16141,10 +18373,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "0b1daaf7-d59b-4bb7-9288-3c4d9782e17c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C23733"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "71d4f298-255e-4131-8678-5f0cfbb4ba2b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05A475MP5NRNC"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e916807d-8991-4f0a-9761-6d2cbe5ca4c7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "06a893cc-e813-4c07-90e4-e934b8d7fb7e")
 			(effects
 				(font
 					(size 1 1)
@@ -16185,8 +18453,8 @@
 			(uuid "f722a1e9-bb91-4ab2-87f4-f1b6b5667549")
 		)
 		(fp_rect
-			(start -0.91 -0.46)
-			(end 0.91 0.46)
+			(start -0.91 0.46)
+			(end 0.91 -0.46)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -16196,8 +18464,8 @@
 			(uuid "588b4559-000d-4e14-9d30-f864a9d96819")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start -0.5 0.25)
+			(end 0.5 -0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -16363,6 +18631,42 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "947a373e-f639-44e5-ad6e-1fc6a1a912fe")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C1547"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "22c88ea8-59a3-44a5-93ae-9eca8ff4b70d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0402CG120J500NT"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a449de41-6d1c-43fd-8d7c-2b495ed69c6a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "FH"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "37fbf9e3-acb4-49cf-b0c2-1c6b803c20c8")
 			(effects
 				(font
 					(size 1 1)
@@ -16588,6 +18892,42 @@
 				)
 			)
 		)
+		(property "LCSC" "C341784"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "12a4139d-0e4c-43ab-8d4d-b824f482e80f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "LQW15AN24NJ00D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "846f4b6b-001d-4148-8198-fdb05779986a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5c0e3bd8-f7ca-41e5-8167-176c16dd33e0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "Choke_* *Coil* Inductor_* L_*")
 		(path "/8e249e4e-803a-415e-914f-39aac99fd24b/e6ae2a27-3272-4ab0-9992-c1cf2f080cb7")
 		(sheetname "/mcu/")
@@ -16714,6 +19054,42 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "48750dda-73bf-4d5e-b5c3-c7021955fedf")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C22787"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "feed91a6-de21-41f2-9b78-c06846a63ee7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1200T5E"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d55b4356-2173-4a72-b568-c54291fd28b5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2514ac59-b7eb-4eba-b050-2ba448300c88")
 			(effects
 				(font
 					(size 1 1)
@@ -17055,10 +19431,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "45225542-3593-440f-a0bf-ec7cb661bda5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C15525"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0fe493fa-c88e-478f-a7c2-630ee187c16b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05A106MQ5NUNC"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2a6c6a9f-f7f0-4b3d-b817-2b762507935d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a44a33d4-47eb-45f5-8e42-1bcc552dd976")
 			(effects
 				(font
 					(size 1 1)
@@ -17099,8 +19511,8 @@
 			(uuid "ad8b8d8f-ef4d-412c-87f5-907700504eb7")
 		)
 		(fp_rect
-			(start -0.91 -0.46)
-			(end 0.91 0.46)
+			(start 0.91 0.46)
+			(end -0.91 -0.46)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -17110,8 +19522,8 @@
 			(uuid "f6d1ca6c-4e74-49a8-81b5-cdf1aa13c9a4")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start 0.5 0.25)
+			(end -0.5 -0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -17284,6 +19696,42 @@
 				)
 			)
 		)
+		(property "LCSC" "C23733"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e746dce2-b071-4972-b6b8-e4b37ca24abc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05A475MP5NRNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e1b7a0cf-74e5-4289-acb3-29617c5d3844")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7ddab961-e33c-4f9d-ab82-f998a892bce9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/48b7db3a-c712-44b0-aba9-08d1fef8910d/65b5d5e5-fc13-43ee-810b-7484bf1c54fd")
 		(sheetname "/power/")
@@ -17391,7 +19839,7 @@
 				)
 			)
 		)
-		(property "Value" "22pF"
+		(property "Value" "22uF"
 			(at 0 1.16 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17430,6 +19878,42 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "b42fb110-eaff-4f4b-98f6-6331490232a0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C22367823"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "016cf8a5-c923-4c8f-826d-d05461dc3ffc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "HGC0402R5226M100NTEJ"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2a7a7ae2-4e8c-4ca4-bdf2-4a1c8d34a0a0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Chinocera"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3dd9b60d-7438-4180-bc71-a88e01eaa74c")
 			(effects
 				(font
 					(size 1 1)
@@ -17644,10 +20128,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "50739077-5643-48fe-adb2-f4893d5d1423")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C23733"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0f68fe33-181a-49a1-8bc9-236ef30b5f85")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05A475MP5NRNC"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eb202ddc-1fcc-419f-b6f3-5d878bb4b598")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1e402833-8659-4c48-8d16-fee023752ecc")
 			(effects
 				(font
 					(size 1 1)
@@ -17688,8 +20208,8 @@
 			(uuid "dd0f417e-d84d-4363-bfd0-b520c36112c9")
 		)
 		(fp_rect
-			(start -0.91 -0.46)
-			(end 0.91 0.46)
+			(start -0.91 0.46)
+			(end 0.91 -0.46)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -17699,8 +20219,8 @@
 			(uuid "b32c7066-fcc7-46b0-9cb3-05bbfed9f065")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start -0.5 0.25)
+			(end 0.5 -0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -17806,6 +20326,30 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "864c57a8-b785-4728-a585-2cffd3a7302d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "SMBJ24CA"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "12aa8c74-1a68-483a-8aa9-33133cf24aa5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "WEIDA"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "98e8c129-f069-449a-b0c6-2c9cfbb6821f")
 			(effects
 				(font
 					(size 1 1)
@@ -18084,6 +20628,42 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C111566"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9b206e91-a4d6-4c27-bba5-002e87b9199f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "ESD9B5.0ST5G"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "44293bb2-6bbb-4f4f-8541-c1ae396fce84")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "onsemi"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c090df7b-2a08-423c-8a0d-29a3d3ea168f")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -18405,7 +20985,7 @@
 				)
 			)
 		)
-		(property "Value" "100uF"
+		(property "Value" "100nF"
 			(at 0 1.16 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18444,6 +21024,42 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "92a27837-2dcf-45bb-a9f1-29e94dacd473")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "17456f7f-be93-4d24-b86b-a6ecb3afa901")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d5117618-5186-4baa-8c8c-9bf5ded1fab3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "90ad88b1-0040-4603-9bcb-12c744941dea")
 			(effects
 				(font
 					(size 1 1)
@@ -18623,7 +21239,7 @@
 				)
 			)
 		)
-		(property "Value" "2450AT18A100E"
+		(property "Value" "ANT3216LL00R2400A"
 			(at 0 1.85 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18658,10 +21274,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "975217f1-7ba0-4da5-8885-d07128ae4b7a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C293767"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "189c0e62-d60e-4031-9802-8b194dddd82e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "ANT3216LL00R2400A"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "12843edb-9125-4903-9363-2f1bea936399")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "49c50627-01ea-449b-932e-08457f1544c8")
 			(effects
 				(font
 					(size 1 1)
@@ -18711,8 +21363,8 @@
 			(uuid "516e9156-a028-4868-a8f8-00911752221b")
 		)
 		(fp_rect
-			(start -2.3 -1.15)
-			(end 2.3 1.15)
+			(start 2.3 1.15)
+			(end -2.3 -1.15)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -18943,6 +21595,30 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "5be92b01-244f-4d79-a71c-c664b815b25c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "MS4553S"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6de4653b-6f50-40e4-9da4-8ea5f0953ad2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Hangzhou Ruimeng"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "92319fe7-f227-4faa-8d01-308bd82a37d8")
 			(effects
 				(font
 					(size 1 1)
@@ -19316,10 +21992,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "8586fb8b-d872-43d2-bb29-0a025100d6a6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C25905"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "99f88ea9-4e53-4bba-ba56-3600399c16f9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0402WGF5101TCE"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "02cadd7d-13c2-4b6a-8ebc-b06970e789b4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2fb2f3bb-355f-4efd-bec1-79d96e2645bc")
 			(effects
 				(font
 					(size 1 1)
@@ -19360,8 +22072,8 @@
 			(uuid "77c934b3-821f-41a2-8102-e3c126dcaed0")
 		)
 		(fp_rect
-			(start -0.93 -0.47)
-			(end 0.93 0.47)
+			(start -0.93 0.47)
+			(end 0.93 -0.47)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -19371,8 +22083,8 @@
 			(uuid "932a7eb2-0ba3-497f-963e-d7c7fa7291b9")
 		)
 		(fp_rect
-			(start -0.525 -0.27)
-			(end 0.525 0.27)
+			(start -0.525 0.27)
+			(end 0.525 -0.27)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -19468,7 +22180,7 @@
 			)
 		)
 		(property "KiLib_Generator" "crystal_resonator_oscillator"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "7eeb3d5d-b14e-489c-bf3a-b2f482e41ad2")
@@ -19485,6 +22197,30 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "95c68040-dff9-42fb-a031-5a22fdb4bf59")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "K2B400000810"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "93222f27-bb29-4480-ac06-182a0c1541b2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "KYX"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3d359e99-3959-45b0-bb04-e271fb36082b")
 			(effects
 				(font
 					(size 1 1)
@@ -19525,8 +22261,8 @@
 			(uuid "4e17bb93-ae4b-40fa-a16e-66346a159a44")
 		)
 		(fp_rect
-			(start -1.5 -1.3)
-			(end 1.5 1.3)
+			(start -1.5 1.3)
+			(end 1.5 -1.3)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -19657,10 +22393,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "d965e9ec-9bdd-490c-b87a-af31bf8cc6d9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C25744"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "97ea8fec-4230-448b-bd2a-13c9043b31cb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6ec1f42f-f520-429f-9472-0100be083efc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "db9a6117-64e1-425c-b2de-cf417f88816c")
 			(effects
 				(font
 					(size 1 1)
@@ -19701,8 +22473,8 @@
 			(uuid "53ba35c3-d7ba-4f38-adb1-9d6932a36787")
 		)
 		(fp_rect
-			(start -0.93 -0.47)
-			(end 0.93 0.47)
+			(start 0.93 0.47)
+			(end -0.93 -0.47)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -19712,8 +22484,8 @@
 			(uuid "260f63ab-7003-4468-a78d-cbb0084fd877")
 		)
 		(fp_rect
-			(start -0.525 -0.27)
-			(end 0.525 0.27)
+			(start 0.525 0.27)
+			(end -0.525 -0.27)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -19875,10 +22647,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "717735ae-6f93-4191-b6fd-7e98f0d1f7ab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "764ce66e-8975-4bf0-97aa-9598985a8acb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c881d96b-eab7-4e4d-97ba-57bc958113ee")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "35dfe8f6-bac2-4865-b2c7-16c37c2b9b46")
 			(effects
 				(font
 					(size 1 1)
@@ -19919,8 +22727,8 @@
 			(uuid "59637d05-59e8-46ef-9edd-99584a162cf1")
 		)
 		(fp_rect
-			(start -0.91 -0.46)
-			(end 0.91 0.46)
+			(start -0.91 0.46)
+			(end 0.91 -0.46)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -19930,8 +22738,8 @@
 			(uuid "581300df-cbec-44f4-8959-a1177bb917aa")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start -0.5 0.25)
+			(end 0.5 -0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -20028,10 +22836,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "b659acf4-384b-45dc-8fe7-45d35c1ba03e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "668977f2-56a6-49cc-8cfe-5ff54a77d388")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fe6195ca-081b-4d2c-9ffb-5662e292dc34")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f0a49215-2b88-4c47-afb8-4a693c67e0f8")
 			(effects
 				(font
 					(size 1 1)
@@ -20072,8 +22916,8 @@
 			(uuid "330373d1-ad1f-44ba-8ec5-12a42dfbaece")
 		)
 		(fp_rect
-			(start -0.91 -0.46)
-			(end 0.91 0.46)
+			(start 0.91 0.46)
+			(end -0.91 -0.46)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -20083,8 +22927,8 @@
 			(uuid "5b412f1e-992e-4b65-9d1f-baf445676944")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start 0.5 0.25)
+			(end -0.5 -0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -20246,10 +23090,46 @@
 			)
 		)
 		(property "KiLib_Generator" "connector/pin_header_socket"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "861e298f-658d-4b5d-a609-e7453417ab60")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C474920"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8ee8e2b0-c495-4669-ae35-7ce1b6451803")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "KF128-2.54-2P"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f8da491d-9760-4da8-858d-b588c282875d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Cixi Kefa"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "55715d8a-15ea-483c-a860-06b1cdb3551d")
 			(effects
 				(font
 					(size 1 1)
@@ -20330,8 +23210,8 @@
 			(uuid "1116d0d3-2a46-43c8-a3a0-efb4c3227c08")
 		)
 		(fp_rect
-			(start -1.77 -1.77)
-			(end 1.77 4.32)
+			(start -1.77 4.32)
+			(end 1.77 -1.77)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -20482,10 +23362,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "ba2903fb-4910-4540-8f2f-fcf81fa91cb4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C1555"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8293e6ec-e5d3-448d-b65d-a0146fb2f5d6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0402CG220J500NT"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "182814d4-b162-46f8-a2bd-6860c3d350d7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "FH"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8adde948-045c-41ae-a608-216a8e4869a1")
 			(effects
 				(font
 					(size 1 1)
@@ -20526,8 +23442,8 @@
 			(uuid "6cc51baf-68b4-4613-b5d8-38d4196ed8d2")
 		)
 		(fp_rect
-			(start -0.91 -0.46)
-			(end 0.91 0.46)
+			(start -0.91 0.46)
+			(end 0.91 -0.46)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -20537,8 +23453,8 @@
 			(uuid "4958d6b1-a18e-476b-99a3-a39579ae5bb3")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start -0.5 0.25)
+			(end 0.5 -0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -20634,7 +23550,7 @@
 			)
 		)
 		(property "KiLib_Generator" "crystal_resonator_oscillator"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "1aff1a14-817e-4fd9-830c-d76e2d3f9fbc")
@@ -20651,6 +23567,30 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "3ddd6a35-20a9-4b0f-8212-b394a0c088b0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "TLCMI3225-2-101TF"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8089c02c-601f-4880-a3ca-1b5355ab0983")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Shenzhen Top-Flight Tech"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c3872df9-200e-475e-86ec-40a45670ac04")
 			(effects
 				(font
 					(size 1 1)
@@ -20691,8 +23631,8 @@
 			(uuid "19516fb2-4ed2-47bc-9d2d-76363086da7d")
 		)
 		(fp_rect
-			(start -2.1 -1.75)
-			(end 2.1 1.75)
+			(start 2.1 1.75)
+			(end -2.1 -1.75)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -20899,6 +23839,42 @@
 				)
 			)
 		)
+		(property "LCSC" "C25744"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f0603997-21b2-4d24-bd62-1d6622ef06c7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f00382e9-af4b-4ee6-baca-80e530697a0c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "27e13762-822e-49d4-84f3-9b75f3c8369a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/16770ae4-1351-4cd4-a3a5-789c4e148962/8968b9d5-0adb-4381-8657-263c83c84252")
 		(sheetname "/can1/")
@@ -21045,6 +24021,42 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "20449bd1-b807-4552-8469-ac2f72111503")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "90712c29-0665-453a-adf4-77651e334492")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5ef15975-35b8-4f93-bf9d-55b3bb73d925")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a771f58b-dec1-4d04-8112-a9894d3f9835")
 			(effects
 				(font
 					(size 1 1)
@@ -21259,10 +24271,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "2b179152-b5d4-47d8-a22b-4c2317019cbe")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C22787"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d575baa6-ee32-442f-84ab-02e7d1fbdb65")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1200T5E"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a4edc867-aa80-41f4-879e-ae46bb0737b1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "faf4772d-8284-49ee-9899-379d58335aa7")
 			(effects
 				(font
 					(size 1 1)
@@ -21303,8 +24351,8 @@
 			(uuid "e7afdc7a-8625-4f23-a038-5ab20520ca7d")
 		)
 		(fp_rect
-			(start -1.65 -0.73)
-			(end 1.65 0.73)
+			(start 1.65 0.73)
+			(end -1.65 -0.73)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -21314,8 +24362,8 @@
 			(uuid "87e1cdbc-448c-4d3d-bab8-5d365ad45729")
 		)
 		(fp_rect
-			(start -0.8 -0.4125)
-			(end 0.8 0.4125)
+			(start 0.8 0.4125)
+			(end -0.8 -0.4125)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -21423,6 +24471,42 @@
 				)
 			)
 		)
+		(property "LCSC" "C25744"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c226b58d-3270-4e45-a1d1-edb90c9a0a3c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ff161553-ef72-42f0-be3c-ee4d64e7886b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "65593a38-1262-4cd0-aeb1-8a15a368172e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/8e249e4e-803a-415e-914f-39aac99fd24b/700a778e-c5e7-4919-8c98-f46191e9ea4f")
 		(sheetname "/mcu/")
@@ -21456,8 +24540,8 @@
 			(uuid "1e97cd9f-a7c7-4b21-889e-ae7057e20625")
 		)
 		(fp_rect
-			(start -0.93 -0.47)
-			(end 0.93 0.47)
+			(start 0.93 -0.47)
+			(end -0.93 0.47)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -21467,8 +24551,8 @@
 			(uuid "8bd15ba9-6dcb-47f5-b140-e34fd765c21c")
 		)
 		(fp_rect
-			(start -0.525 -0.27)
-			(end 0.525 0.27)
+			(start 0.525 -0.27)
+			(end -0.525 0.27)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -21641,6 +24725,42 @@
 				)
 			)
 		)
+		(property "LCSC" "C15195"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f7932610-a64e-48ff-9a72-3d1fbc8b3fcc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05B103KB5NNNC"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7bdfcc00-1d38-4b86-baee-f23756be027d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "700a0b02-b805-49cf-916a-1f7e9f4de24b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/48b7db3a-c712-44b0-aba9-08d1fef8910d/698214e8-fef7-483d-85f1-f14f29946baa")
 		(sheetname "/power/")
@@ -21674,8 +24794,8 @@
 			(uuid "3e1f41ea-7818-434a-9619-687ed7611bd7")
 		)
 		(fp_rect
-			(start -0.91 -0.46)
-			(end 0.91 0.46)
+			(start 0.91 -0.46)
+			(end -0.91 0.46)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -21685,8 +24805,8 @@
 			(uuid "64f5014b-08d8-45cb-8d97-5bbe61c56396")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start 0.5 -0.25)
+			(end -0.5 0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -21782,6 +24902,42 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C111566"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "55f57ce1-9a46-4186-85db-d5531f47e8a8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "ESD9B5.0ST5G"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ef3aca18-23a3-4611-a493-8a3a9def8c5f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "onsemi"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "357eb70a-d3f3-4228-8f8a-4107879078c7")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -22149,6 +25305,42 @@
 				)
 			)
 		)
+		(property "LCSC" "C15525"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "965c7fee-8ed4-439b-bdeb-9dabc9926da4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05A106MQ5NUNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2232f8b2-062c-4571-853a-3c4946728361")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "18048080-fbd9-47c3-80a1-0c90117db8fb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/48b7db3a-c712-44b0-aba9-08d1fef8910d/df21fdc1-60b5-4ac5-a61c-6f0c825ee901")
 		(sheetname "/power/")
@@ -22291,10 +25483,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "fd3e2961-c7dc-4976-9701-3ca4834c1a05")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C25744"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "346bb9aa-5388-4e9a-a013-7589af591cf2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "26396754-a32d-40f2-bd73-a6c4bd6fe8e0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c48d393d-93e6-42fe-a0c8-ade951e2e091")
 			(effects
 				(font
 					(size 1 1)
@@ -22335,8 +25563,8 @@
 			(uuid "50048152-92c6-455c-9275-b2b97cafcd6f")
 		)
 		(fp_rect
-			(start -0.93 -0.47)
-			(end 0.93 0.47)
+			(start 0.93 0.47)
+			(end -0.93 -0.47)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -22346,8 +25574,8 @@
 			(uuid "bc19d38b-3d23-47c0-a4c4-1abc001eae36")
 		)
 		(fp_rect
-			(start -0.525 -0.27)
-			(end 0.525 0.27)
+			(start 0.525 0.27)
+			(end -0.525 -0.27)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -22444,10 +25672,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "7fa83b3a-ef40-42e1-a551-6417c5e35ce4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C5452416"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "55712de9-b0ea-4c9d-840d-f3d3f075d720")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "LQG15HS3N9B02D"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2639fa6c-c790-4073-b70b-87b9dbb0444f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "16b42c58-e8bb-47ea-a87c-7bb68b86ad42")
 			(effects
 				(font
 					(size 1 1)
@@ -22468,8 +25732,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
-			(start -0.93 -0.47)
-			(end 0.93 0.47)
+			(start 0.93 0.47)
+			(end -0.93 -0.47)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -22479,8 +25743,8 @@
 			(uuid "f688ff17-b81c-43a6-81b6-1877c1ee8593")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start 0.5 0.25)
+			(end -0.5 -0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -22588,6 +25852,42 @@
 				)
 			)
 		)
+		(property "LCSC" "C307331"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "81e397a0-769c-4670-a0cb-268ea95c7a45")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KB54PNC"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a2fda1ce-94d2-43fe-94c7-b4b241b0f792")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "32be2621-f495-4453-ac5c-70c3a096ea7f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/48b7db3a-c712-44b0-aba9-08d1fef8910d/6a4e43f1-e8ce-4182-b4d6-a5e8ce00bdd9")
 		(sheetname "/power/")
@@ -22621,8 +25921,8 @@
 			(uuid "24cc81a7-991a-4ddc-88cf-ddf8953ac105")
 		)
 		(fp_rect
-			(start -0.91 -0.46)
-			(end 0.91 0.46)
+			(start 0.91 -0.46)
+			(end -0.91 0.46)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -22632,8 +25932,8 @@
 			(uuid "b8c6302f-b2fc-45e6-9fdf-541f91d1321f")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start 0.5 -0.25)
+			(end -0.5 0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -22734,6 +26034,42 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "7a3d82b9-3ca9-44f5-bcbc-4dffc0e21fb8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C15525"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ea5fc7ce-66f8-498f-afa2-824e07ad1a19")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05A106MQ5NUNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d4b5fb13-a39f-4ac5-9ef2-40fa3ea07348")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6e5cb5d0-98d5-4eb9-b449-f78b847374e8")
 			(effects
 				(font
 					(size 1 1)
@@ -22957,6 +26293,30 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "53ab19da-1ee6-4f52-85d4-c2b66cf492e0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "SMBJ24CA"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "394e651d-b0bb-42ba-a62d-3cf33c4ca356")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "WEIDA"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f5e2d02a-fb75-495d-87d6-81ab44894681")
 			(effects
 				(font
 					(size 1 1)
@@ -23247,6 +26607,42 @@
 				)
 			)
 		)
+		(property "LCSC" "C18216"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4a4ff4c9-2f96-4149-933f-7eb14d4c289d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "LQG15HS2N0S02D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ddb98c3e-c1bd-4dd2-b5da-9e41eb862aff")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3ce1df25-58be-4e92-95af-be4453733b0d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "Choke_* *Coil* Inductor_* L_*")
 		(path "/8e249e4e-803a-415e-914f-39aac99fd24b/1cffca7f-35c9-49cf-b3f8-4991a7ff56de")
 		(sheetname "/mcu/")
@@ -23368,6 +26764,42 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C116501"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e7b6c9f2-e5ed-40ce-b70f-9b489f08f0e9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "PTS810SJM250SMTRLFS"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "929dd6cd-0ff6-4e7f-94fb-5e3a793e9c4f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "C&K"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4b81d86d-c2cb-4def-87fa-4dde43e4cd76")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -23702,6 +27134,42 @@
 				)
 			)
 		)
+		(property "LCSC" "C23733"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "decb29fc-22d5-4b73-8bf1-2bb8080a0624")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05A475MP5NRNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9147633f-6f88-4eca-a94b-50de21a1e0e8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cbc8f089-8f84-45d6-a725-39a55e86cc46")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/48b7db3a-c712-44b0-aba9-08d1fef8910d/6855742b-9e3e-4bd1-b840-89e780cc32c0")
 		(sheetname "/power/")
@@ -23920,6 +27388,42 @@
 				)
 			)
 		)
+		(property "LCSC" "C25744"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5631cbfd-9da8-46d0-9356-cc8ab9932a21")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d4305c0e-b31c-4efa-a415-a7a14e78d23a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eeff9812-ba2d-441f-be7d-51549ebfe2f8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/6bf19c05-9c8b-4a99-877d-ed46f2cfe570/bfc2420b-52f4-482b-a0d0-2dd82b0cf1ed")
 		(sheetname "/can2/")
@@ -24061,6 +27565,42 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C7420362"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "30f2a7df-c927-48cb-a21d-cd9414ed25bd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "SS24"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6300d2d3-bea9-41e3-ba54-a7f8d490c07d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "hongjiacheng"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4b340b8c-0b3b-41ea-8161-41b8a521c165")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -24402,10 +27942,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "0b81c783-07f1-425b-8bed-8f657dff9578")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ef5ce909-7e8e-4d3a-9afe-ca326b9e83cf")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b94b2352-9f2d-44c9-a40a-7a2475003585")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "26df94be-0a43-4a7e-b778-7cf475be123f")
 			(effects
 				(font
 					(size 1 1)
@@ -24446,8 +28022,8 @@
 			(uuid "2e5fe0ce-4df8-4f8f-bdd6-78b4a0ed2462")
 		)
 		(fp_rect
-			(start -0.91 -0.46)
-			(end 0.91 0.46)
+			(start -0.91 0.46)
+			(end 0.91 -0.46)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -24457,8 +28033,8 @@
 			(uuid "8fcf13e4-0c74-4ddf-984b-ead422c42c73")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start -0.5 0.25)
+			(end 0.5 -0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -24555,10 +28131,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "8d2dd5c6-04e6-44d6-846b-b363c53eb1a2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C1547"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "abbedb89-af82-4e99-9c1e-5aa7db687837")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0402CG120J500NT"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4169169b-d68a-4346-972a-cbdb8e4add72")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "FH"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "28b15bd5-63af-48f0-911d-797b82c42da8")
 			(effects
 				(font
 					(size 1 1)
@@ -24599,8 +28211,8 @@
 			(uuid "c92bef6b-c0ab-47cb-a62f-f481519270a9")
 		)
 		(fp_rect
-			(start -0.91 -0.46)
-			(end 0.91 0.46)
+			(start 0.91 0.46)
+			(end -0.91 -0.46)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -24610,8 +28222,8 @@
 			(uuid "3e750ae5-e19b-414f-b91e-e79d4d11196c")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start 0.5 0.25)
+			(end -0.5 -0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -24707,6 +28319,42 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C7420362"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3b644f40-3ed6-4b53-a749-bd56d47f63a5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "SS24"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "140e8405-b2f4-4f91-936d-9e707b7cbfcf")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "hongjiacheng"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dc279bd7-ba83-43a1-b461-910d4cb3bc15")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -24992,6 +28640,42 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "330be109-13ae-45f3-a80b-fa0fb4294de3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C621396"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a34a9633-585f-4358-9541-9c7eef60cb8e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "MCP2518FDT-H/QBB"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "54019445-30f1-4524-8374-e4f40a1c3e53")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Microchip"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4fabd430-24fe-4d68-99ce-f75a3587deba")
 			(effects
 				(font
 					(size 1 1)
@@ -25386,10 +29070,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "2e00167e-fc9e-43eb-81c5-f8ab3793c93a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C15525"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c3ca0c63-7b06-4e7f-811c-c91dc889c38c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05A106MQ5NUNC"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a24d44f2-09ba-474f-9173-cf5277455346")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dee71565-b4c0-473d-a3a5-6e9862926e3f")
 			(effects
 				(font
 					(size 1 1)
@@ -25430,8 +29150,8 @@
 			(uuid "25b70f2e-2b1f-4789-8b15-6b4e9b3b85a6")
 		)
 		(fp_rect
-			(start -0.91 -0.46)
-			(end 0.91 0.46)
+			(start -0.91 0.46)
+			(end 0.91 -0.46)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -25441,8 +29161,8 @@
 			(uuid "9e318a53-4722-4d83-af46-5657bc4cd522")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start -0.5 0.25)
+			(end 0.5 -0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -25539,10 +29259,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "5cd29a68-8c5e-4310-b0be-4afe61f4bbe3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C25744"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9cf7ae70-67a2-4ac1-acef-5becdf481138")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3cdaf902-a1da-4718-80a0-ff212c428bd6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4a48041b-64c2-47f7-b429-511228949eca")
 			(effects
 				(font
 					(size 1 1)
@@ -25583,8 +29339,8 @@
 			(uuid "5946761e-52de-4273-a5ec-c381f1c1eb9d")
 		)
 		(fp_rect
-			(start -0.93 -0.47)
-			(end 0.93 0.47)
+			(start 0.93 0.47)
+			(end -0.93 -0.47)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -25594,8 +29350,8 @@
 			(uuid "6331fca3-a860-4875-8261-c2a7cd3845f1")
 		)
 		(fp_rect
-			(start -0.525 -0.27)
-			(end 0.525 0.27)
+			(start 0.525 0.27)
+			(end -0.525 -0.27)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -25822,10 +29578,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "884631c3-de04-49f7-8ba6-3091278a6dd7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C1547"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5cb5ebab-141e-4f21-ac8b-95689388fb4a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0402CG120J500NT"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cd5d7515-4c61-4006-a376-01a97c88290a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "FH"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9eb88dd8-1119-4e17-922a-9ccff9a10549")
 			(effects
 				(font
 					(size 1 1)
@@ -25866,8 +29658,8 @@
 			(uuid "ec29da02-d710-4e7b-a679-673e42302416")
 		)
 		(fp_rect
-			(start -0.91 -0.46)
-			(end 0.91 0.46)
+			(start 0.91 0.46)
+			(end -0.91 -0.46)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -25877,8 +29669,8 @@
 			(uuid "f20fa971-9b98-4a0f-ad8a-dc9f1c83a19f")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start 0.5 0.25)
+			(end -0.5 -0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -26051,6 +29843,42 @@
 				)
 			)
 		)
+		(property "LCSC" "C1525"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8fa7f5b3-c777-4796-9fe4-76fbab5118d4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "259dee65-e806-4e7a-bd73-e281fd5ae279")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "88a86b07-3a41-4372-995c-cb19ba27b771")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/6bf19c05-9c8b-4a99-877d-ed46f2cfe570/4c881490-e012-46c3-9f0c-27c3a064090e")
 		(sheetname "/can2/")
@@ -26158,7 +29986,7 @@
 				)
 			)
 		)
-		(property "Value" "~"
+		(property "Value" "SY8303AIC"
 			(at 0 2.4 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -26197,6 +30025,42 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "c36806aa-1a51-4153-bae1-17dd7f687b49")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C97054"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ba77cbeb-dee6-4ecd-a7df-afd467c61c53")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "SY8303AIC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "78ae309d-de1c-45b7-a570-165e60926379")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Silergy"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0a29bbd8-3b6c-4fe3-b25e-55dd3d5813bb")
 			(effects
 				(font
 					(size 1 1)
@@ -26591,6 +30455,42 @@
 				)
 			)
 		)
+		(property "LCSC" "C25744"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0912a207-b4a1-4719-9427-eab4556ff1bc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fb0f11ad-61e6-4013-a96c-db5ea93cf88e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "023eada2-2c29-4673-b1f0-9bb4062e62d5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/16770ae4-1351-4cd4-a3a5-789c4e148962/b8a51d40-9781-4a4f-82b7-1229e3af3ca3")
 		(sheetname "/can1/")
@@ -26698,7 +30598,7 @@
 				)
 			)
 		)
-		(property "Value" "~"
+		(property "Value" "600R@100MHz"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -26733,10 +30633,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "45e93ff2-aa9f-411c-b71d-4628de7ffcde")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C1002"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e2973c9b-ab6b-451c-b89c-267f75c5fbf5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "GZ1608D601TF"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3903cecf-a203-48f5-bb95-a82fb9509ce9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Sunlord"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cd3d27f8-a2f2-4d50-9d0d-7a27c04b49a8")
 			(effects
 				(font
 					(size 1 1)
@@ -26777,8 +30713,8 @@
 			(uuid "a7db9b86-89f0-4fb0-b4b4-c160d1111fde")
 		)
 		(fp_rect
-			(start -1.48 -0.73)
-			(end 1.48 0.73)
+			(start 1.48 0.73)
+			(end -1.48 -0.73)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -26788,8 +30724,8 @@
 			(uuid "6dc4680e-baa4-4f28-81c5-651358b6f8e2")
 		)
 		(fp_rect
-			(start -0.8 -0.4)
-			(end 0.8 0.4)
+			(start 0.8 0.4)
+			(end -0.8 -0.4)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -26851,7 +30787,7 @@
 				)
 			)
 		)
-		(property "Value" "100uF"
+		(property "Value" "100nF"
 			(at 0 1.16 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -26886,10 +30822,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "403c08ed-6e1e-4d6d-ab27-917740905f36")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b428bcd4-4885-4642-9abf-be7f83c61473")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2ef73c01-11e2-4e16-873d-d93c8ecb8fde")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ad49543a-9a37-44ef-b4de-258d961c6f1e")
 			(effects
 				(font
 					(size 1 1)
@@ -26930,8 +30902,8 @@
 			(uuid "04f86943-01ee-49cd-965d-2c5f34b2bde7")
 		)
 		(fp_rect
-			(start -0.91 -0.46)
-			(end 0.91 0.46)
+			(start 0.91 0.46)
+			(end -0.91 -0.46)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -26941,8 +30913,8 @@
 			(uuid "1f024c9c-b450-42ff-809b-a8438bd3b7e9")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start 0.5 0.25)
+			(end -0.5 -0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -27039,10 +31011,46 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "dec8e61f-1409-4ff7-a627-1bdeaa87b1de")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C113054"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3043aa5a-a60e-4e9c-a27c-7697f2f92df3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "LQG15HN2N7S02D"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d78011f8-53b3-45e6-8387-828ceb0304ce")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cd9af610-79c2-4316-b14b-426089e241dd")
 			(effects
 				(font
 					(size 1 1)
@@ -27063,8 +31071,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
-			(start -0.93 -0.47)
-			(end 0.93 0.47)
+			(start -0.93 0.47)
+			(end 0.93 -0.47)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -27074,8 +31082,8 @@
 			(uuid "14cb6f19-1555-4f59-9d39-56c67c87829d")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start -0.5 0.25)
+			(end 0.5 -0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -27306,6 +31314,42 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "a92bcf11-79b5-4798-b0f6-54b502aa6b5d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C25741"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3c89c04e-1a7a-4ff9-b6aa-6e12627bcc03")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "0402WGF1003TCE"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9c920bbf-7f48-4765-a70f-e0585ef3ec42")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9f8fbd87-e351-40e7-a2a4-92174f49038d")
 			(effects
 				(font
 					(size 1 1)
@@ -27589,6 +31633,42 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "8ca641cd-1b2b-4500-b0ba-00a93395f96b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a15ce224-c465-4c46-b938-dd873dd54a01")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fe9abd08-16a1-4952-b157-bbb8ae7f4690")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "02e43b2b-81e7-4e87-9562-bca93f73a101")
 			(effects
 				(font
 					(size 1 1)
@@ -28333,10 +32413,49 @@
 			)
 		)
 		(property "KiLib_Generator" "connector/Harwin"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "B.SilkS")
 			(hide yes)
 			(uuid "5c85a6b3-27a0-4575-ab39-f7193de9d577")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C3338796"
+			(at 0 0 270)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ecfdc239-0ea5-43d0-9bd3-6a768941dc9f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "M20-8900905"
+			(at 0 0 270)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "dd566119-032e-448f-95c2-75a3d5547bf9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Harwin"
+			(at 0 0 270)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1a27a0cd-4077-4719-910e-8c2fbdf90986")
 			(effects
 				(font
 					(size 1 1)
@@ -28900,10 +33019,49 @@
 			)
 		)
 		(property "KiLib_Generator" "connector/Harwin"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "B.SilkS")
 			(hide yes)
 			(uuid "5d81e5a9-926a-4987-b25e-75b560bad8be")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C3338796"
+			(at 0 0 270)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "02b5ab71-ce49-4fdb-a0d1-847b5fff2ffc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "M20-8900905"
+			(at 0 0 270)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a52d032f-9a3f-4a2e-b8c6-a154284a6e7f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Harwin"
+			(at 0 0 270)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "12abb650-7c33-420d-9e57-269844d207aa")
 			(effects
 				(font
 					(size 1 1)
