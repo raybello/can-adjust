@@ -5103,7 +5103,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Connector_Generic:Conn_01x03")
 		(lib_id "Connector_Generic:Conn_01x03")
 		(at 273.05 104.14 0)
 		(unit 1)
@@ -5139,6 +5138,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Datasheet" ""
 			(at 273.05 104.14 0)
@@ -5156,6 +5160,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "3"
 			(uuid "7207ca78-8442-4b8f-bc03-52d44f9027d7")
