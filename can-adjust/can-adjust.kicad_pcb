@@ -4287,6 +4287,42 @@
 				)
 			)
 		)
+		(property "LCSC" "C138687"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "17bcfc51-98af-4b26-9268-e2de3eb018e7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL32B106KBJNNNE"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1ca5e769-aecf-4bcb-8650-db696e56da5f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6fa74867-4bd3-4b4f-a7a8-824c44ec603c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "CP_*")
 		(path "/48b7db3a-c712-44b0-aba9-08d1fef8910d/a30be8c2-7b8b-48eb-a48f-07ccbb34181a")
 		(sheetname "/power/")
@@ -16831,6 +16867,42 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "0769cc2c-47e6-4428-b001-bf57444fbb28")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C138687"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "74bb9678-d8a7-418a-b57a-e6650155a6d2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "CL32B106KBJNNNE"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "52c3b976-e000-49f4-83b3-1a9addcd2feb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9389bda3-3af6-4873-89e9-43ddbd4c733a")
 			(effects
 				(font
 					(size 1 1)
