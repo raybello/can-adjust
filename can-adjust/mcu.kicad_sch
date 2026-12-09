@@ -2912,6 +2912,12 @@
 		(uuid "b3a0e20c-b6fa-4602-a641-77fa2acca031")
 	)
 	(junction
+		(at 101.6 68.58)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c6460c05-3a9a-4792-b98d-950e20e4f3cd")
+	)
+	(junction
 		(at 181.61 140.97)
 		(diameter 0)
 		(color 0 0 0 0)
