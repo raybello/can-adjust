@@ -4905,7 +4905,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "220uF/50V"
+		(property "Value" "10uF/50V"
 			(at 120.65 50.2538 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4916,7 +4916,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D4.0mm_P2.00mm"
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
 			(at 118.11 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -4948,6 +4948,24 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(property "LCSC" "C138687"
+			(at 118.11 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "CL32B106KBJNNNE"
+			(at 118.11 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 118.11 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
 		)
 		(pin "1"
 			(uuid "ff09c2ae-5f9b-4e78-af19-566a2895215b")
@@ -9369,7 +9387,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "330uF/50V"
+		(property "Value" "10uF/50V"
 			(at 137.16 50.2538 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9380,7 +9398,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D4.0mm_P2.00mm"
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
 			(at 134.62 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -9412,6 +9430,24 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(property "LCSC" "C138687"
+			(at 134.62 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "CL32B106KBJNNNE"
+			(at 134.62 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 134.62 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
 		)
 		(pin "1"
 			(uuid "5a3ca89d-2c57-46d7-9c2f-a3ff32212ef6")
