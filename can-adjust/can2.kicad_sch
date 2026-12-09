@@ -4522,6 +4522,24 @@
 				)
 			)
 		)
+		(property "LCSC" "C23733"
+			(at 209.55 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "CL05A475MP5NRNC"
+			(at 209.55 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 209.55 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "1"
 			(uuid "78facef2-781c-43df-80b0-001a5befde6c")
 		)
@@ -4603,6 +4621,24 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(property "LCSC" "C1547"
+			(at 34.29 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "0402CG120J500NT"
+			(at 34.29 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "FH"
+			(at 34.29 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
 		)
 		(pin "1"
 			(uuid "b45af4ba-9321-4fd4-872c-beb3a7132792")
@@ -4687,6 +4723,24 @@
 				)
 			)
 		)
+		(property "LCSC" "C22787"
+			(at 261.62 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "0603WAF1200T5E"
+			(at 261.62 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 261.62 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "1"
 			(uuid "10586b0a-7253-4585-a51b-5a52efd8ce0f")
 		)
@@ -4768,6 +4822,24 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(property "LCSC" "C23733"
+			(at 199.39 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "CL05A475MP5NRNC"
+			(at 199.39 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 199.39 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
 		)
 		(pin "1"
 			(uuid "8c3cc7c9-b1ef-470e-967b-dcafb48fb0db")
@@ -4927,6 +4999,24 @@
 				)
 			)
 		)
+		(property "LCSC" "C25744"
+			(at 99.06 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 99.06 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 99.06 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "2"
 			(uuid "6b4fd324-4dde-4469-9a6f-ddf3c677f022")
 		)
@@ -5008,6 +5098,24 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(property "LCSC" "C25744"
+			(at 22.86 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 22.86 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 22.86 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
 		)
 		(pin "2"
 			(uuid "5d12c030-760f-42d0-9e7b-28d70050708e")
@@ -5251,6 +5359,24 @@
 				)
 			)
 		)
+		(property "LCSC" "C15525"
+			(at 53.34 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "CL05A106MQ5NUNC"
+			(at 53.34 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 53.34 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "1"
 			(uuid "14d6f2d6-5590-4e78-9205-9b4c4cbdd415")
 		)
@@ -5345,6 +5471,24 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(property "LCSC" "C621396"
+			(at 63.5 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "MCP2518FDT-H/QBB"
+			(at 63.5 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "Microchip"
+			(at 63.5 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
 		)
 		(pin "15"
 			(uuid "cd54d0cb-8613-4156-a46e-26d0fd3b5f98")
@@ -5545,6 +5689,24 @@
 				)
 			)
 		)
+		(property "LCSC" "C1525"
+			(at 175.26 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 175.26 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 175.26 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "1"
 			(uuid "d7a4ff90-b9b7-441f-a5a4-d8cb1fd868bc")
 		)
@@ -5636,6 +5798,18 @@
 				)
 			)
 		)
+		(property "MPN" "SMBJ24CA"
+			(at 275.59 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "WEIDA"
+			(at 275.59 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "1"
 			(uuid "cf8a6822-a2ab-4ea1-882b-1a4a290ff479")
 		)
@@ -5717,6 +5891,24 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(property "LCSC" "C1547"
+			(at 44.45 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "0402CG120J500NT"
+			(at 44.45 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "FH"
+			(at 44.45 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
 		)
 		(pin "1"
 			(uuid "89fc779a-d8f9-4392-8e6a-0f0fa8c1a921")
@@ -5808,6 +6000,18 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(property "MPN" "TLCMI3225-2-101TF"
+			(at 240.03 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "Shenzhen Top-Flight Tech"
+			(at 240.03 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
 		)
 		(pin "1"
 			(uuid "f11e1aa2-2112-494d-bee9-666b64d395ca")
@@ -5907,6 +6111,18 @@
 				)
 			)
 		)
+		(property "MPN" "TD501MCANFD"
+			(at 208.28 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "Taisko"
+			(at 208.28 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "6"
 			(uuid "981275b1-79f6-45ad-af30-1f82d05b971a")
 		)
@@ -6001,6 +6217,24 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(property "LCSC" "C25741"
+			(at 151.13 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "0402WGF1003TCE"
+			(at 151.13 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 151.13 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
 		)
 		(pin "2"
 			(uuid "e7f3a3cd-a09b-4161-abd2-2643b0ee6ae1")
@@ -6273,7 +6507,7 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "600R@100MHz"
 			(at 214.5919 46.99 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6315,6 +6549,24 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(property "LCSC" "C1002"
+			(at 214.63 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "GZ1608D601TF"
+			(at 214.63 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "Sunlord"
+			(at 214.63 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
 		)
 		(pin "1"
 			(uuid "b68d5a39-49c1-4e42-b495-b6278d1bac95")
@@ -6487,6 +6739,18 @@
 				)
 			)
 		)
+		(property "MPN" "MS4553S"
+			(at 134.62 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "Hangzhou Ruimeng"
+			(at 134.62 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "3"
 			(uuid "3fdc55d5-576f-4969-bcd9-75e7e7dbae43")
 		)
@@ -6617,6 +6881,18 @@
 				)
 			)
 		)
+		(property "MPN" "K2B400000810"
+			(at 39.37 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "KYX"
+			(at 39.37 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "2"
 			(uuid "30ec3aa5-d01b-4d60-9dde-e78819fd06c1")
 		)
@@ -6704,6 +6980,24 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(property "LCSC" "C1525"
+			(at 41.91 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 41.91 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 41.91 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
 		)
 		(pin "1"
 			(uuid "87839ea1-b466-40aa-b523-4dbfd4796d06")
@@ -6796,6 +7090,18 @@
 				)
 			)
 		)
+		(property "MPN" "SMBJ24CA"
+			(at 255.27 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "WEIDA"
+			(at 255.27 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "1"
 			(uuid "a654ae5b-ee67-4bfa-a1b1-5adb9842f6e7")
 		)
@@ -6877,6 +7183,24 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(property "LCSC" "C25744"
+			(at 106.68 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 106.68 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 106.68 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
 		)
 		(pin "2"
 			(uuid "4cf4a5ba-6bcd-4e96-a28f-722c5b2523eb")
@@ -6969,6 +7293,18 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(property "MPN" "SMBJ24CA"
+			(at 255.27 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "WEIDA"
+			(at 255.27 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
 		)
 		(pin "1"
 			(uuid "e685c159-a34d-47fa-94f2-8d133b281902")
@@ -7130,6 +7466,24 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(property "LCSC" "C1525"
+			(at 116.84 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 116.84 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 116.84 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
 		)
 		(pin "2"
 			(uuid "eb425602-513a-4f37-be58-e21187bf3e67")
@@ -7447,6 +7801,24 @@
 				)
 			)
 		)
+		(property "LCSC" "C1525"
+			(at 187.96 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 187.96 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 187.96 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "1"
 			(uuid "ffb51658-3812-43af-9eff-bd563592c18f")
 		)
@@ -7683,6 +8055,24 @@
 				)
 			)
 		)
+		(property "LCSC" "C25744"
+			(at 99.06 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "0402WGF1002TCE"
+			(at 99.06 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 99.06 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "2"
 			(uuid "b0ab5572-ef8b-48bd-a6ac-1824caf90262")
 		)
@@ -7763,6 +8153,24 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(property "LCSC" "C15525"
+			(at 154.94 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "MPN" "CL05A106MQ5NUNC"
+			(at 154.94 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 154.94 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
 		)
 		(pin "2"
 			(uuid "acd34daa-0210-4b61-9034-1578a93acb96")
