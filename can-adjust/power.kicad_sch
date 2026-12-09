@@ -3061,12 +3061,6 @@
 		(uuid "bb7f1800-1e3c-4abb-ba31-597ff83081c4")
 	)
 	(junction
-		(at 101.6 45.72)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "bdd19eb5-ec91-40cb-8981-af0fa05118ac")
-	)
-	(junction
 		(at 121.92 81.28)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3187,26 +3181,6 @@
 			(type default)
 		)
 		(uuid "0c4bcfdc-f2fe-4b99-9d54-fa99b3533d4e")
-	)
-	(wire
-		(pts
-			(xy 101.6 45.72) (xy 101.6 46.99)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0e61e772-289d-4635-b490-2ae005690938")
-	)
-	(wire
-		(pts
-			(xy 101.6 45.72) (xy 118.11 45.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0e70fc7a-4fee-4644-9709-45bbd8356588")
 	)
 	(wire
 		(pts
@@ -3890,7 +3864,7 @@
 	)
 	(wire
 		(pts
-			(xy 90.17 45.72) (xy 101.6 45.72)
+			(xy 90.17 45.72) (xy 118.11 45.72)
 		)
 		(stroke
 			(width 0)
@@ -4954,18 +4928,33 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "MPN" "CL32B106KBJNNNE"
 			(at 118.11 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Manufacturer" "Samsung"
 			(at 118.11 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "1"
 			(uuid "ff09c2ae-5f9b-4e78-af19-566a2895215b")
@@ -6638,88 +6627,6 @@
 			(project "can-adjust"
 				(path "/31ead29c-f2a0-4b36-8c80-915269651b22/48b7db3a-c712-44b0-aba9-08d1fef8910d"
 					(reference "D8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C_Polarized_Small")
-		(at 101.6 49.53 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "4af19bac-1fbb-4fa5-b4e4-b0dd9af75217")
-		(property "Reference" "C37"
-			(at 104.14 47.7138 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100uF/50V"
-			(at 104.14 50.2538 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D4.0mm_P2.00mm"
-			(at 101.6 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 101.6 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Polarized capacitor, small symbol"
-			(at 101.6 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6eab4ace-8809-4957-9dbc-4e68e63adf09")
-		)
-		(pin "2"
-			(uuid "61ba220b-7812-42c2-845f-a592f53e9750")
-		)
-		(instances
-			(project "can-adjust"
-				(path "/31ead29c-f2a0-4b36-8c80-915269651b22/48b7db3a-c712-44b0-aba9-08d1fef8910d"
-					(reference "C37")
 					(unit 1)
 				)
 			)
@@ -9436,18 +9343,33 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "MPN" "CL32B106KBJNNNE"
 			(at 134.62 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Manufacturer" "Samsung"
 			(at 134.62 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "1"
 			(uuid "5a3ca89d-2c57-46d7-9c2f-a3ff32212ef6")
