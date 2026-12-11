@@ -1,6 +1,6 @@
 // Graphs: several signals on one time axis; follow live or pause and move a cursor.
 use Live, Reply, Opt, replyText, replyFailed from "../shapes.contract"
-use Heading, Chip, Dim, Mono, Panel from "../parts.contract"
+use Heading, Chip, Dim, Mono, Panel, BtnPrimary, BtnSecondary, BtnIcon from "../parts.contract"
 
 shape GraphSeries
   key: string
@@ -60,7 +60,7 @@ component GraphsScreen
           for s in [10, 30, 60, 300] key=s
             button role="radio" aria-checked=(windowS == s) press=pickWindow(s) testId=`graph-window-${s}`
               text (s < 60 ? `${s} s` : `${s / 60} min`)
-        button press=togglePause testId="graph-pause"
+        button press=togglePause testId="graph-pause" class=BtnSecondary
           image (paused ? "symbol:play" : "symbol:pause")
           text (paused ? "Follow live" : "Pause")
         row flex=1
@@ -68,7 +68,7 @@ component GraphsScreen
           option "Add a signal…" value=""
           for o in options key=o.value
             option o.label value=o.value
-        button press=add disabled=(adding == "") testId="graph-add"
+        button press=add disabled=(adding == "") testId="graph-add" class=BtnPrimary
           text "Add"
       row gap=6 flex-wrap="wrap"
         for s in series key=s.key
@@ -88,7 +88,7 @@ component GraphsScreen
             button role="radio" aria-checked=(dbcBus == b) press=pickBus(b)
               text (b == -1 ? "Either bus" : b == 0 ? "Vehicle" : "Tool")
         input type="file" id="dbc" change=pickDbc display="none" aria-label="DBC file"
-        button press=chooseDbc testId="dbc-import"
+        button press=chooseDbc testId="dbc-import" class=BtnSecondary
           text "Import .dbc…"
         if replyText(imported) != ""
           text replyText(imported) color=(replyFailed(imported) ? "tint.bad" : "tint.ok") font-size=12

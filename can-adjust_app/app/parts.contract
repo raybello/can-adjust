@@ -4,11 +4,70 @@ use Kv from "./shapes.contract"
 style Panel
   background-color="surface.panel"
   border="1px solid line"
-  border-radius=8
-  padding=12
+  border-radius=10
+  padding=14
   display="flex"
   flex-direction="column"
-  gap=8
+  gap=10
+
+style BtnPrimary
+  display="flex"
+  align-items="center"
+  justify-content="center"
+  gap=6
+  background-color="AccentColor"
+  color="text.on-accent"
+  border="1px solid AccentColor"
+  border-radius=7
+  padding="6px 14px"
+  font-weight=600
+  font-size=13
+
+style BtnSecondary
+  display="flex"
+  align-items="center"
+  justify-content="center"
+  gap=6
+  background-color="surface.control"
+  color="text.main"
+  border="1px solid line.control"
+  border-radius=7
+  padding="6px 12px"
+  font-weight=500
+  font-size=13
+
+style BtnDanger
+  display="flex"
+  align-items="center"
+  justify-content="center"
+  gap=6
+  background-color="surface.control"
+  color="tint.bad"
+  border="1px solid tint.bad"
+  border-radius=7
+  padding="6px 12px"
+  font-weight=600
+  font-size=13
+
+style BtnIcon
+  display="flex"
+  align-items="center"
+  justify-content="center"
+  background-color="surface.control"
+  color="text.main"
+  border="1px solid line.control"
+  border-radius=7
+  padding="4px 8px"
+  min-width=30
+  min-height=30
+
+style SegmentTrack
+  display="flex"
+  gap=2
+  padding=3
+  background-color="surface.app"
+  border="1px solid line"
+  border-radius=8
 
 style Mono
   font-family="ui-monospace, Menlo, monospace"
@@ -20,11 +79,12 @@ style Dim
 
 style ChipBox
   background-color="surface.chip"
-  border="1px solid line"
-  border-radius=4
-  padding="1px 6px"
+  border="1px solid line.control"
+  border-radius=5
+  padding="2px 8px"
   font-family="ui-monospace, Menlo, monospace"
   font-size=11
+  font-weight=500
 
 // A titled card (Info / Bus / ... in the inspector, sections on screens).
 component Card
@@ -42,7 +102,7 @@ component KvRow
     k: string
     v: string
   view
-    row gap=8 align-items="baseline" padding="3px 0" border-bottom="1px solid line"
+    row gap=8 align-items="baseline" padding="4px 0" border-bottom="1px solid line"
       text k class=Dim flex=1 min-width=0
       text v class=Mono color="text.mono" text-align="right"
 
@@ -61,7 +121,7 @@ component Chip
     tone: string
   view
     text label class=ChipBox color=(tone == "bad" ? "tint.bad" : tone == "warn" ? "tint.warn" : tone == "ok" ? "tint.ok" : tone == "info" ? "tint.info" : "text.main")
-      border-color=(tone == "bad" ? "tint.bad" : tone == "warn" ? "tint.warn" : tone == "ok" ? "tint.ok" : tone == "info" ? "tint.info" : "line")
+      border-color=(tone == "bad" ? "tint.bad" : tone == "warn" ? "tint.warn" : tone == "ok" ? "tint.ok" : tone == "info" ? "tint.info" : "line.control")
 
 // A section heading inside a screen.
 component Heading
@@ -69,8 +129,8 @@ component Heading
     title: string
     detail: string
   view
-    column gap=2 padding-bottom=4
-      text title font-size=18 font-weight=600 role="heading" aria-level=2
+    column gap=4 padding-bottom=6
+      text title font-size=20 font-weight=700 role="heading" aria-level=2
       if detail != ""
         text detail class=Dim
 
@@ -81,7 +141,7 @@ component Empty
     message: string
   slot
   view
-    column align-items="center" justify-content="center" gap=8 padding=32 text-align="center" flex=1
-      text title font-weight=600 font-size=15
+    column align-items="center" justify-content="center" gap=10 padding=32 text-align="center" flex=1
+      text title font-weight=600 font-size=16
       text message class=Dim max-width="28rem"
       children

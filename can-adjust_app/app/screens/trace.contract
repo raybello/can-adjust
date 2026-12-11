@@ -1,7 +1,7 @@
 // Live → Trace: the frame stream, newest last, with filters, pause and an
 // ISO-TP / UDS decoded view of diagnostic traffic.
 use Live, Reply, linkReady from "../shapes.contract"
-use Heading, Empty, Chip, Dim, Mono from "../parts.contract"
+use Heading, Empty, Chip, Dim, Mono, BtnSecondary from "../parts.contract"
 
 shape TraceRow
   key: string
@@ -39,8 +39,9 @@ component TraceScreen
   action setDecoded(b: bool)
     decoded = b
   action togglePause
-    paused = not paused
-    send pausedReply = tracePause(not paused)
+    let next = not paused
+    paused = next
+    send pausedReply = tracePause(next)
 
   view
     column flex=1 min-height=0 testId="screen-trace"
@@ -55,11 +56,11 @@ component TraceScreen
         row gap=6 align-items="center"
           input type="checkbox" switch checked=decoded change=setDecoded aria-label="Decoded ISO-TP / UDS view" testId="trace-decoded"
           text "Decoded UDS"
-        button press=togglePause testId="trace-pause"
+        button press=togglePause testId="trace-pause" class=BtnSecondary
           image (paused ? "symbol:play" : "symbol:pause")
           text (paused ? "Resume" : "Pause")
         row flex=1
-        text (decoded ? `${page.rows.length} messages` : `${page.total} frames`) class=Dim testId="trace-count"
+        text (decoded ? `${page.rows.length} ${page.rows.length == 1 ? "message" : "messages"}` : `${page.total} ${page.total == 1 ? "frame" : "frames"}`) class=Dim testId="trace-count"
       row gap=0 class=Head
         text "time s" width=96
         text "bus" width=52

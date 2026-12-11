@@ -1,6 +1,6 @@
 // Home: connection, mode, per-bus cards and the person's own widgets.
 use Live, Reply, Opt, replyText, replyFailed, transportLabel, linkReady from "../shapes.contract"
-use Card, Chip, Heading, Empty, Dim, Mono, Panel from "../parts.contract"
+use Card, Chip, Heading, Empty, Dim, Mono, Panel, BtnPrimary, BtnSecondary, BtnIcon from "../parts.contract"
 
 shape Widget
   id: string
@@ -54,7 +54,7 @@ component DashboardScreen
           text replyText(moded) color="tint.bad"
         if not linkReady(live)
           Empty(title="Connect a device", message="Pair with a can-adjust device over Bluetooth, Wi-Fi or USB, or start the simulator on this computer.")
-            button press=connect buttonStyle="filled" testId="dash-connect"
+            button press=connect class=BtnPrimary testId="dash-connect"
               text "Connect"
         else
           row gap=12 flex-wrap="wrap"
@@ -80,13 +80,13 @@ component DashboardScreen
                 text `${live.latencyUs} µs` font-size=26 font-weight=600 class=Mono
                 text "p99 latency" class=Dim
               row gap=12 class=Dim
-                text `${live.fps} frames/s to this app`
-                text `${live.ids} IDs`
+                text `${live.fps} ${live.fps == 1 ? "frame/s" : "frames/s"} to this app`
+                text `${live.ids} ${live.ids == 1 ? "ID" : "IDs"}`
                 if live.toolActive
                   Chip(label="scan tool active", tone="warn")
           row gap=8 align-items="center"
             text "Widgets" font-weight=600 font-size=15 flex=1
-            button commandfor="add-widget" command="show-modal" testId="widget-add-open"
+            button commandfor="add-widget" command="show-modal" testId="widget-add-open" class=BtnSecondary
               image "symbol:add"
               text "Add widget"
           if widgets.length == 0
@@ -96,7 +96,7 @@ component DashboardScreen
               column class=Panel flex="1 1 220px" min-width=0 max-width="24rem" testId=`widget-${w.id}`
                 row gap=6 align-items="center"
                   text w.title font-weight=600 flex=1 min-width=0 overflow="hidden" text-overflow="ellipsis" white-space="nowrap"
-                  button press=remove(w.id) aria-label=`Remove ${w.title}` testId=`widget-remove-${w.id}`
+                  button press=remove(w.id) aria-label=`Remove ${w.title}` testId=`widget-remove-${w.id}` class=BtnIcon
                     image "symbol:close"
                 row gap=4 align-items="baseline"
                   text w.value font-size=(w.kind == "number" ? 40 : 22) font-weight=600 class=Mono testId=`widget-value-${w.id}`
@@ -118,7 +118,7 @@ component DashboardScreen
                 text (k == "gauge" ? "Gauge" : k == "number" ? "Number" : k == "spark" ? "Sparkline" : "Bar")
           input value=title input=editTitle placeholder="Title (optional)" aria-label="Widget title" testId="widget-title"
           row gap=8 justify-content="flex-end"
-            button commandfor="add-widget" command="close"
+            button commandfor="add-widget" command="close" class=BtnSecondary
               text "Cancel"
-            button press=add disabled=(key == "") buttonStyle="filled" commandfor="add-widget" command="close" testId="widget-add"
+            button press=add disabled=(key == "") class=BtnPrimary commandfor="add-widget" command="close" testId="widget-add"
               text "Add"

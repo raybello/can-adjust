@@ -1,7 +1,7 @@
 // Functions: the routines stored on the device for each vehicle, by system,
 // with their safety flags up front; a run view with progress, prompts and abort.
 use Live, Reply, replyText, replyFailed, linkReady from "../shapes.contract"
-use Card, Heading, Empty, Chip, Dim, Mono, Panel from "../parts.contract"
+use Card, Heading, Empty, Chip, Dim, Mono, Panel, BtnPrimary, BtnSecondary, BtnDanger, BtnIcon from "../parts.contract"
 
 shape VehicleRow
   vin: string
@@ -91,7 +91,7 @@ component FunctionsScreen
               column flex=1 min-width=0 gap=2
                 text "Routine active on vehicle" font-weight=600 color="tint.bad"
                 text `${live.routine.text} (${live.routine.progress}%)` class=Dim
-              button press=abort destructive=true testId="abort-banner"
+              button press=abort destructive=true testId="abort-banner" class=BtnDanger
                 text "Abort now"
           if not linkReady(live)
             Empty(title="No device connected", message="Connect a device to see its routines.")
@@ -126,11 +126,11 @@ component FunctionsScreen
                       for f in r.flags.filter(x => x != "modifies vehicle" and x != "security access") key=f
                         Chip(label=f, tone="")
                       Chip(label=`${r.size} B`, tone="")
-                  button press=open(r) buttonStyle="filled" testId=`run-open-${r.name}`
+                  button press=open(r) class=BtnPrimary testId=`run-open-${r.name}`
                     text "Open"
-                  button press=export(r.uuid) aria-label=`Export ${r.name}`
+                  button press=export(r.uuid) aria-label=`Export ${r.name}` class=BtnIcon
                     image "symbol:share"
-                  button press=remove(r.uuid) destructive=true aria-label=`Delete ${r.name}`
+                  button press=remove(r.uuid) destructive=true aria-label=`Delete ${r.name}` class=BtnIcon
                     image "symbol:delete"
       if chosen != ""
         column class=RunPanel testId="run-panel"
@@ -161,9 +161,9 @@ component FunctionsScreen
             input type="checkbox" switch checked=skipVin change=setSkip aria-label="Skip the VIN check"
             text "Skip the VIN check" class=Dim
           row gap=8
-            button press=run buttonStyle="filled" disabled=(not understood or (chosenSafetyCritical and not safetyConfirmed) or live.routine.active) testId="run"
+            button press=run class=BtnPrimary disabled=(not understood or (chosenSafetyCritical and not safetyConfirmed) or live.routine.active) testId="run"
               text "Run"
-            button press=abort destructive=true disabled=(not live.routine.active) testId="abort"
+            button press=abort destructive=true disabled=(not live.routine.active) testId="abort" class=BtnDanger
               text "Abort"
           if replyFailed(ran)
             text replyText(ran) color="tint.bad" font-size=12
