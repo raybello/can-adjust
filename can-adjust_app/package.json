@@ -8,6 +8,10 @@
   "scripts": {
     "gen": "bun run --cwd packages/core gen",
     "test": "bun run --cwd packages/core test",
-    "typecheck": "bun run --cwd packages/core typecheck"
+    "typecheck": "bun run --cwd packages/core typecheck",
+    "dtc:status": "bun tools/dtc-bundle.ts --status",
+    "dtc:strip": "bun tools/dtc-bundle.ts --strip",
+    "dtc:restore": "bun tools/dtc-bundle.ts --restore",
+    "dtc:check": "bun tools/dtc-bundle.ts --check-distributable"
   }
 }

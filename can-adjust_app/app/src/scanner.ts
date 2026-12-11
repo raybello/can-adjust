@@ -1,7 +1,7 @@
 // Scanner: VIN (+ NHTSA vPIC), readiness, modules and their DTCs with
 // descriptions (bundled library + the person's own definitions), freeze
 // frame, clearing, live PIDs.
-import { decodePid, decodeReadiness, decodeVin, DtcDatabase, dtcStatus, dtcText, parseVpic, PID_BY_ID, PIDS, supportedPids, vpicUrl } from '../core/index.ts';
+import { decodePid, decodeReadiness, decodeVin, DtcDatabase, dtcStatus, dtcText, isValidDtcCode, normalizeDtcCode, parseVpic, PID_BY_ID, PIDS, supportedPids, vpicUrl } from '../core/index.ts';
 import type { Sources, Storage } from '../app.contract.d.ts';
 import dtcLibrary from '../shared/dtc.json';
 import { client, hub, log } from './hub.ts';
@@ -10,15 +10,18 @@ import { readJson, writeJson } from './files.ts';
 
 export const scannerGrants = ['net.fetch https://vpic.nhtsa.dot.gov'];
 
+/** Distributable builds set CANADJUST_DISTRIBUTABLE=1 to exclude the dev-only DTC gist. */
+const DISTRIBUTABLE = (import.meta.env.CANADJUST_DISTRIBUTABLE ?? '0') === '1';
+
 const USER_DTC = 'app:/data/dtc-user.json';
-const db = new DtcDatabase(dtcLibrary as Record<string, string>);
+const db = new DtcDatabase(DISTRIBUTABLE ? {} : (dtcLibrary as Record<string, string>));
 let userLoaded = false;
 let userDefs: Record<string, string> = {};
 async function loadUser(storage: Storage): Promise<void> {
   if (userLoaded) return;
   userLoaded = true;
   userDefs = await readJson<Record<string, string>>(storage, USER_DTC, {});
-  for (const [k, v] of Object.entries(userDefs)) db.define(k, v);
+  db.importUser(userDefs, { replace: true });
 }
 
 const hex = (n: number, w = 3) => n.toString(16).toUpperCase().padStart(w, '0');
@@ -109,14 +112,18 @@ export const scannerSources: Pick<
 
   defineDtc: async ([code, text], _store, storage) => {
     await loadUser(storage);
-    const c = code.trim().toUpperCase();
-    if (!/^[PCBU][0-9A-F]{4}(-[0-9A-F]{2})?$/.test(c)) return fail('A code looks like P0301 or B1000-11.');
-    if (text.trim()) {
-      userDefs[c] = text.trim();
-      db.define(c, text.trim());
-    } else delete userDefs[c];
+    const c = normalizeDtcCode(code);
+    if (!isValidDtcCode(c)) return fail('A code looks like P0301 or B1000-11.');
+    const trimmed = text.trim();
+    if (trimmed) {
+      userDefs[c] = trimmed;
+      db.define(c, trimmed);
+    } else {
+      delete userDefs[c];
+      db.remove(c);
+    }
     await writeJson(storage, USER_DTC, userDefs);
-    return ok(`Saved your description for ${c}.`);
+    return ok(trimmed ? `Saved your description for ${c}.` : `Removed your description for ${c}.`);
   },
 
   freezeFrame: async () => {

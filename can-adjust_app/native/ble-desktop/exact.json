@@ -1,0 +1,10 @@
+{
+  "name": "@canadjust/ble-desktop",
+  "version": "0.1.0",
+  "native": {
+    "rust": "shim/lib.rs",
+    "class": "CanAdjustBle",
+    "link": "canadjust_ble",
+    "library": {}
+  }
+}
