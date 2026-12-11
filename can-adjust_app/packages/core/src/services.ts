@@ -274,3 +274,101 @@ export function exportLog(fmt: LogFormat, frames: Frame[], gaps: { index: number
   for (const g of [...gaps].sort((a, b) => b.index - a.index)) lines.splice(header + Math.min(g.index, frames.length), 0, marker(g));
   return lines.join("\n");
 }
+
+/* ------------------------------------------------------------------ security gateway (SGW) detection */
+export interface ScannedModule {
+  txId: number;
+  rxId: number;
+  ext: boolean;
+  nrc?: number;
+  blocked?: boolean;
+}
+
+export interface ModuleScanSummary {
+  modules: ScannedModule[];
+  accessibleCount: number;
+  blockedCount: number;
+  gatewaySuspected: boolean;
+  gatewayNote: string;
+}
+
+/**
+ * Distinguish "no response" (ignition off / silent bus) from a security gateway
+ * (SGW) blocking non-OBD module access (NRC 0x33 or only OBD 0x7E0..0x7E7 answering).
+ */
+export function analyzeModuleScan(scan: {
+  modules: readonly ScannedModule[];
+  gatewaySuspected?: boolean;
+  gatewayNote?: string;
+}): ModuleScanSummary {
+  const modules = scan.modules.map((m) => ({
+    txId: m.txId,
+    rxId: m.rxId,
+    ext: m.ext,
+    nrc: m.nrc ?? 0,
+    blocked: m.blocked || m.nrc === 0x33,
+  }));
+  const isObd = (m: ScannedModule) =>
+    (!m.ext && m.txId >= 0x7e0 && m.txId <= 0x7e7) ||
+    (m.ext && ((m.rxId & 0x1fffff00) >>> 0) === 0x18daf100 && ((m.rxId & 0xff) === 0x10 || (m.rxId & 0xff) === 0x18));
+
+  let blockedCount = 0;
+  let obdCount = 0;
+  let accessibleNonObd = 0;
+  for (const m of modules) {
+    if (m.blocked) blockedCount++;
+    else if (isObd(m)) obdCount++;
+    else accessibleNonObd++;
+  }
+  const accessibleCount = obdCount + accessibleNonObd;
+
+  let gatewaySuspected = Boolean(scan.gatewaySuspected);
+  let gatewayNote = scan.gatewayNote ?? "";
+  if (!gatewaySuspected) {
+    if (blockedCount > 0) {
+      gatewaySuspected = true;
+      gatewayNote =
+        `Security gateway (SGW) detected: ${blockedCount} non-OBD module${blockedCount === 1 ? "" : "s"} returned NRC 0x33 (access denied). ` +
+        "OBD-II remains available; connect behind the gateway for full UDS access.";
+    } else if (obdCount > 0 && accessibleNonObd === 0) {
+      gatewaySuspected = true;
+      gatewayNote =
+        `Only OBD-II powertrain module${obdCount === 1 ? "" : "s"} responded (0x7E8+). ` +
+        "A security gateway (SGW) may be blocking non-OBD module access from the OBD port.";
+    }
+  }
+  return { modules, accessibleCount, blockedCount, gatewaySuspected, gatewayNote };
+}
+
+/* ------------------------------------------------------------------ safety-critical routine classification */
+export interface RoutineSafetyInfo {
+  safetyCritical: boolean;
+  modifiesVehicle: boolean;
+  securityAccess: boolean;
+  requiresExtraConfirm: boolean;
+  warning: string;
+}
+
+const SAFETY_CRITICAL_RE = /\b(brake|brakes|abs|epb|parking\s*brake|bleed|caliper|airbag|srs|steering|eps)\b/i;
+
+/**
+ * Classify safety-critical routines (brakes, EPB, ABS, SRS, steering, or MODIFIES_VEHICLE)
+ * so the UI enforces explicit confirmation and guaranteed cleanup disclosures.
+ */
+export function classifyRoutineSafety(input: { name: string; system: string; flags: number }): RoutineSafetyInfo {
+  const securityAccess = (input.flags & 0x01) !== 0;
+  const modifiesVehicle = (input.flags & 0x02) !== 0;
+  const safetyCritical = input.system === "ABS" || SAFETY_CRITICAL_RE.test(input.name);
+  const requiresExtraConfirm = safetyCritical || modifiesVehicle;
+  let warning = "";
+  if (safetyCritical) {
+    warning =
+      "Safety-critical brake / EPB / chassis procedure. Verify wheel chocks, stationary vehicle, and service manual steps. " +
+      "Live preconditions are monitored continuously; Abort or disconnect stops tester present and returns modules to default session (0x10 01).";
+  } else if (modifiesVehicle) {
+    warning =
+      "This routine writes vehicle data, runs module routines, or resets modules. " +
+      "Abort is always available and returns touched modules to their default session.";
+  }
+  return { safetyCritical, modifiesVehicle, securityAccess, requiresExtraConfirm, warning };
+}

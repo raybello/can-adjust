@@ -45,6 +45,7 @@ canadjust.v1.DiagResponse.data max_size:4095
 canadjust.v1.RawRequest.data max_size:4095
 canadjust.v1.RawResult.responses max_count:8
 canadjust.v1.Modules.modules max_count:48
+canadjust.v1.Modules.gateway_note max_size:160
 canadjust.v1.ReadVinRsp.vin max_size:18
 canadjust.v1.Dtc.text max_size:12
 canadjust.v1.DtcList.dtcs max_count:64

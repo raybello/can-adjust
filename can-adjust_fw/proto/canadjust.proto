@@ -192,8 +192,8 @@ message RawRequest {          // generic: functional (OBD) or physical (UDS/KWP)
 }
 message RawResult { Status status = 1; repeated DiagResponse responses = 2; }
 message ScanModules { bool include_29bit = 1; }
-message Module { uint32 tx_id = 1; uint32 rx_id = 2; bool ext = 3; }
-message Modules { repeated Module modules = 1; }
+message Module { uint32 tx_id = 1; uint32 rx_id = 2; bool ext = 3; uint32 nrc = 4; bool blocked = 5; }
+message Modules { repeated Module modules = 1; bool gateway_suspected = 2; string gateway_note = 3; }
 message ReadVinRsp { string vin = 1; }
 message Dtc { uint32 code = 1; uint32 status = 2; uint32 ecu = 3; bool uds = 4; string text = 5; }
 message ReadDtc { uint32 kind = 1; uint32 tx_id = 2; uint32 rx_id = 3; bool ext = 4; } // kind: 0 stored 1 pending 2 permanent; tx_id 0 => OBD functional

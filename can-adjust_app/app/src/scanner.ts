@@ -1,7 +1,7 @@
 // Scanner: VIN (+ NHTSA vPIC), readiness, modules and their DTCs with
 // descriptions (bundled library + the person's own definitions), freeze
 // frame, clearing, live PIDs.
-import { decodePid, decodeReadiness, decodeVin, DtcDatabase, dtcStatus, dtcText, parseVpic, PID_BY_ID, PIDS, supportedPids, vpicUrl } from '../core/index.ts';
+import { analyzeModuleScan, decodePid, decodeReadiness, decodeVin, DtcDatabase, dtcStatus, dtcText, parseVpic, PID_BY_ID, PIDS, supportedPids, vpicUrl } from '../core/index.ts';
 import type { Sources, Storage } from '../app.contract.d.ts';
 import dtcLibrary from '../shared/dtc.json';
 import { client, hub, log } from './hub.ts';
@@ -71,9 +71,23 @@ export const scannerSources: Pick<
 
   scanEcus: async ([include29]) => {
     const r = await client().scanModules(include29);
-    modules = r.modules.map((m) => ({ txId: m.txId, rxId: m.rxId, ext: m.ext }));
-    log('I', 'scan', `${modules.length} modules answered`);
-    return modules.map((m) => ({ key: `${m.ext ? 'x' : ''}${m.txId}`, tx: m.txId, rx: m.rxId, ext: m.ext, name: moduleName(m.txId, m.ext), address: m.ext ? `${hex(m.txId, 8)} → ${hex(m.rxId, 8)}` : `${hex(m.txId)} → ${hex(m.rxId)}` }));
+    const summary = analyzeModuleScan(r);
+    modules = summary.modules.map((m) => ({ txId: m.txId, rxId: m.rxId, ext: m.ext }));
+    log('I', 'scan', `${summary.accessibleCount} accessible, ${summary.blockedCount} gateway-blocked${summary.gatewaySuspected ? ' (SGW suspected)' : ''}`);
+    return {
+      gatewaySuspected: summary.gatewaySuspected,
+      gatewayNote: summary.gatewayNote,
+      modules: summary.modules.map((m) => ({
+        key: `${m.ext ? 'x' : ''}${m.txId}`,
+        tx: m.txId,
+        rx: m.rxId,
+        ext: m.ext,
+        blocked: !!m.blocked,
+        nrc: m.nrc ? `NRC 0x${m.nrc.toString(16).toUpperCase().padStart(2, '0')}` : '',
+        name: moduleName(m.txId, m.ext),
+        address: m.ext ? `${hex(m.txId, 8)} → ${hex(m.rxId, 8)}` : `${hex(m.txId)} → ${hex(m.rxId)}`,
+      })),
+    };
   },
 
   readCodes: async ([tx, rx, ext, kind], _store, storage) => {

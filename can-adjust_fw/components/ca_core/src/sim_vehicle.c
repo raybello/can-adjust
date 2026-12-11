@@ -555,6 +555,11 @@ static void uds_request(ecu_t *e, const uint8_t *q, uint32_t n, bool functional)
 static void ecu_request(ecu_t *e, const uint8_t *q, uint32_t n, bool functional) {
     if (!n) return;
     e->requests++;
+    if (e->veh->cfg.sgw && !e->obd) {
+        /* Security gateway (SGW) blocks direct UDS access to non-OBD modules from the OBD port. */
+        if (!functional) nrc(e, q[0], 0x33);
+        return;
+    }
     bool obd_sid = q[0] >= 0x01 && q[0] <= 0x0A;
     if (obd_sid) {
         if (e->obd) obd_request(e, q, n, functional);
@@ -732,10 +737,10 @@ void sim_vehicle_step(sim_vehicle_t *v, uint64_t now) {
 int sim_vehicle_state(const sim_vehicle_t *v, char *buf, size_t cap) {
     return snprintf(buf, cap,
                     "bleed_mask=%u;bleed_active=%d;epb_service=%d;epb_busy=%d;oil_life=%d;oil_reset=%d;mil=%d;"
-                    "clears=%u;resets=%u;engine_dtcs=%d;abs_dtcs=%d;speed=%.0f;rpm=%.0f",
+                    "clears=%u;resets=%u;engine_dtcs=%d;abs_dtcs=%d;speed=%.0f;rpm=%.0f;sgw=%d",
                     v->bleed_mask, v->bleed_active, v->epb_service, v->epb_op != 0, v->oil_life, v->oil_reset, v->mil,
                     (unsigned)v->clears, (unsigned)v->resets, v->ecu[SIM_ECU_ENGINE].ndtc, v->ecu[SIM_ECU_ABS].ndtc,
-                    v->speed, v->rpm);
+                    v->speed, v->rpm, v->cfg.sgw);
 }
 
 const char *sim_vehicle_vin(const sim_vehicle_t *v) { return v->vin; }

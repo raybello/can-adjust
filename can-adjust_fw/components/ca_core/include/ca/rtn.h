@@ -130,6 +130,8 @@ typedef struct rtn_vm {
     uint32_t pc;
     int phase; /* 0 preconditions, 1 program, 2 cleanup */
     int pre_step;
+    bool pre_recheck;       /* live precondition check in flight during phase 1 */
+    uint64_t next_pre_check; /* next live precondition check timestamp (us) */
     bool waiting_diag, waiting_time, waiting_input, req_done;
     uint64_t wake_at, deadline, started;
     int diag_status;
@@ -163,6 +165,7 @@ uint64_t rtn_vm_poll(rtn_vm_t *vm, uint64_t now);
 void rtn_vm_on_diag_done(rtn_vm_t *vm, int status);
 int rtn_vm_input(rtn_vm_t *vm, uint32_t choice);
 void rtn_vm_abort(rtn_vm_t *vm);
+void rtn_vm_abort_reason(rtn_vm_t *vm, const char *reason);
 bool rtn_vm_active(const rtn_vm_t *vm);
 void rtn_vm_free(rtn_vm_t *vm);
 const char *rtn_result_str(rtn_result_t r);
