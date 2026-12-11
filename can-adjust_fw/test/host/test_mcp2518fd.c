@@ -320,6 +320,218 @@ static void test_timestamps_monotonic(void) {
     }
 }
 
+/* --------------------------------------------------------- errata tests */
+
+/* ERRATA-01: SPI SCK must not exceed 0.85 * SYSCLK/2 (17 MHz @ 40 MHz SYSCLK). */
+static void test_errata_01_spi_clock_limit(void) {
+    TEST_ASSERT_EQUAL_UINT32(17000000u, mcp_max_spi_hz(40000000u));
+    TEST_ASSERT_EQUAL_UINT32(8500000u, mcp_max_spi_hz(20000000u));
+    emu[0].errata_check_spi_clk = true;
+    /* Within limit: READ_CRC succeeds with zero violations */
+    emu[0].spi_hz = mcp_max_spi_hz(40000000u);
+    uint8_t buf[4];
+    TEST_ASSERT_EQUAL(CA_OK, mcp_read_crc(&drv[0], MCP_C1CON, buf, 4));
+    TEST_ASSERT_EQUAL_UINT32(0, emu[0].errata_spi_clk_violations);
+    /* Exceeding limit (20 MHz > 17 MHz): emulator models bit-slip -> CA_ERR_CRC */
+    emu[0].spi_hz = 20000000u;
+    TEST_ASSERT_EQUAL(CA_ERR_CRC, mcp_read_crc(&drv[0], MCP_C1CON, buf, 4));
+    TEST_ASSERT_EQUAL_UINT32(1, emu[0].errata_spi_clk_violations);
+    TEST_ASSERT_EQUAL_UINT32(1, drv[0].stats.spi_crc_errors);
+}
+
+/* ERRATA-02: CRC-protected config writes (WRITE_SAFE / WRITE_CRC / READ_CRC). */
+static void test_errata_02_crc_protected_config_and_write_crc(void) {
+    emu[0].errata_require_safe_cfg = true;
+    configure(0, 500000, 2000000, true, MCP_OP_NORMAL);
+    /* Driver must configure IOCON, C1NBTCFG, C1DBTCFG via WRITE_SAFE only */
+    TEST_ASSERT_EQUAL_UINT32(0, emu[0].errata_unsafe_cfg_writes);
+
+    /* Direct WRITE_CRC to RAM (word-aligned) + READ_CRC round-trip */
+    uint8_t wr[8] = {0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88};
+    uint8_t rd[8] = {0};
+    TEST_ASSERT_EQUAL(CA_OK, mcp_write_crc(&drv[0], MCP_RAM_START + 0x700, wr, 8));
+    TEST_ASSERT_EQUAL(CA_OK, mcp_read_crc(&drv[0], MCP_RAM_START + 0x700, rd, 8));
+    TEST_ASSERT_EQUAL_UINT8_ARRAY(wr, rd, 8);
+    /* Non-word-aligned RAM length rejected by driver */
+    TEST_ASSERT_EQUAL(CA_ERR_INVALID, mcp_write_crc(&drv[0], MCP_RAM_START + 0x700, wr, 3));
+
+    /* Corrupted WRITE_CRC sets SPICRCIF, which mcp_poll_status() counts & clears */
+    uint8_t bad[10] = {(MCP_INS_WRITE_CRC << 4) | 0x4, 0x00, 1, 0xAA, 0xBB, 0xCC, 0xDD, 0x00, 0x00};
+    uint8_t dummy[10];
+    mcp_emu_spi(&emu[0], bad, dummy, 9);
+    uint32_t before_crc_err = drv[0].stats.spi_crc_errors;
+    TEST_ASSERT_EQUAL(CA_OK, mcp_poll_status(&drv[0]));
+    TEST_ASSERT_EQUAL_UINT32(before_crc_err + 1, drv[0].stats.spi_crc_errors);
+    uint32_t crc_reg = 0;
+    TEST_ASSERT_EQUAL(CA_OK, mcp_read32(&drv[0], MCP_CRC, &crc_reg));
+    TEST_ASSERT_EQUAL_HEX32(0, crc_reg & (MCP_CRC_CRCERRIF | MCP_CRC_FERRIF));
+}
+
+/* ERRATA-03: Message RAM must be zero-initialized before enabling ECC; ECC DED handling. */
+static void test_errata_03_ram_ecc_init_and_ded_fault(void) {
+    emu[0].errata_ram_ecc = true;
+    /* Uninitialized RAM read with ECC enabled triggers ECCIF + DEDIF */
+    TEST_ASSERT_EQUAL(CA_OK, mcp_write32(&drv[0], MCP_ECCCON, MCP_ECCCON_ECCEN));
+    uint8_t tmp[4];
+    TEST_ASSERT_EQUAL(CA_OK, mcp_read(&drv[0], MCP_RAM_START, tmp, 4));
+    uint32_t eccstat = 0;
+    TEST_ASSERT_EQUAL(CA_OK, mcp_read32(&drv[0], MCP_ECCSTAT, &eccstat));
+    TEST_ASSERT_TRUE(eccstat & MCP_ECCSTAT_DEDIF);
+    /* mcp_poll_status() counts and clears ECCIF/ECCSTAT */
+    TEST_ASSERT_EQUAL(CA_OK, mcp_poll_status(&drv[0]));
+    TEST_ASSERT_TRUE(drv[0].stats.sys_errors >= 1);
+    TEST_ASSERT_EQUAL(CA_OK, mcp_read32(&drv[0], MCP_ECCSTAT, &eccstat));
+    TEST_ASSERT_EQUAL_HEX32(0, eccstat & (MCP_ECCSTAT_SECIF | MCP_ECCSTAT_DEDIF));
+
+    /* Driver's mcp_configure() runs ram_init() before enabling ECC: zero ECC faults across all 2 KB */
+    TEST_ASSERT_EQUAL(CA_OK, mcp_reset(&drv[0]));
+    configure(0, 500000, 0, false, MCP_OP_NORMAL);
+    uint32_t sys_before = drv[0].stats.sys_errors;
+    for (uint16_t off = 0; off < MCP_RAM_SIZE; off += 64) {
+        uint8_t blk[64];
+        TEST_ASSERT_EQUAL(CA_OK, mcp_read(&drv[0], (uint16_t)(MCP_RAM_START + off), blk, sizeof blk));
+    }
+    TEST_ASSERT_EQUAL(CA_OK, mcp_poll_status(&drv[0]));
+    TEST_ASSERT_EQUAL_UINT32(sys_before, drv[0].stats.sys_errors);
+
+    /* Injected DED fault on a subsequent RAM read is reported & cleared */
+    emu[0].errata_inject_ecc_ded = true;
+    TEST_ASSERT_EQUAL(CA_OK, mcp_read(&drv[0], MCP_RAM_START + 16, tmp, 4));
+    TEST_ASSERT_EQUAL(CA_OK, mcp_poll_status(&drv[0]));
+    TEST_ASSERT_EQUAL_UINT32(sys_before + 1, drv[0].stats.sys_errors);
+}
+
+/* ERRATA-04: OSC.OSCRDY startup delay after RESET. */
+static void test_errata_04_osc_startup_oscrdy_delay(void) {
+    mcp_spi_t s = {spi, &emu[0]};
+    /* 5 reads before OSCRDY asserts: mcp_init() polls and succeeds */
+    emu[0].errata_osc_delay_reads = 5;
+    TEST_ASSERT_EQUAL(CA_OK, mcp_init(&drv[0], &s, 0));
+    TEST_ASSERT_TRUE(drv[0].ready);
+    TEST_ASSERT_EQUAL(MCP_MODE_CONFIG, drv[0].opmode);
+
+    /* Stuck oscillator (>100 polls): mcp_init() fails cleanly with CA_ERR_IO */
+    emu[0].errata_osc_delay_reads = 150;
+    TEST_ASSERT_EQUAL(CA_ERR_IO, mcp_init(&drv[0], &s, 0));
+    TEST_ASSERT_FALSE(drv[0].ready);
+    emu[0].errata_osc_delay_reads = 0;
+}
+
+/* ERRATA-05: Single-byte writes to byte 1 for UINC/TXREQ outside Config mode. */
+static void test_errata_05_fifo_single_byte_uinc_txreq(void) {
+    emu[0].errata_check_fifo_byte1 = true;
+    emu[1].errata_check_fifo_byte1 = true;
+    configure(0, 500000, 0, false, MCP_OP_NORMAL);
+    configure(1, 500000, 0, false, MCP_OP_NORMAL);
+
+    ca_frame_t f = mk(0x321, false, 8, false, false), r, echo;
+    TEST_ASSERT_EQUAL(CA_OK, mcp_tx(&drv[0], &f));
+    advance(1000);
+    TEST_ASSERT_EQUAL(1, mcp_rx(&drv[1], &r));
+    TEST_ASSERT_EQUAL(1, mcp_tef(&drv[0], &echo));
+    TEST_ASSERT_EQUAL_UINT32(0, emu[0].errata_fifo_wide_writes);
+    TEST_ASSERT_EQUAL_UINT32(0, emu[1].errata_fifo_wide_writes);
+
+    /* Confirm emulator catches a wide 32-bit write setting UINC */
+    TEST_ASSERT_EQUAL(CA_OK, mcp_write32(&drv[0], MCP_C1TXQCON, MCP_FIFO_UINC | MCP_FIFO_TXREQ));
+    TEST_ASSERT_EQUAL_UINT32(1, emu[0].errata_fifo_wide_writes);
+}
+
+/* ERRATA-06: RX FIFO overflow sticky RXOVIF clear and coherent drain recovery. */
+static void test_errata_06_rx_overflow_sticky_clear_and_drain(void) {
+    configure(0, 500000, 0, false, MCP_OP_NORMAL);
+    configure(1, 500000, 0, false, MCP_OP_NORMAL);
+    /* Fill 32-deep RX FIFO + trigger overflow with 6 extra frames */
+    for (int i = 0; i < 38; i++) {
+        ca_frame_t f = mk((uint32_t)(0x400 + i), false, 8, false, false);
+        while (mcp_tx(&drv[0], &f) == CA_ERR_AGAIN) advance(200);
+        advance(250);
+    }
+    advance(5000);
+    /* C1INT.RXOVIF must be latched before drain */
+    uint32_t inten = 0;
+    TEST_ASSERT_EQUAL(CA_OK, mcp_read32(&drv[1], MCP_C1INT, &inten));
+    TEST_ASSERT_TRUE(inten & MCP_INT_RXOVIF);
+
+    /* First mcp_rx() clears sticky RXOVIF and returns oldest valid frame (0x400) */
+    ca_frame_t r;
+    TEST_ASSERT_EQUAL(1, mcp_rx(&drv[1], &r));
+    TEST_ASSERT_EQUAL_HEX32(0x400, r.id);
+    TEST_ASSERT_EQUAL_UINT32(1, drv[1].stats.rx_overflows);
+    TEST_ASSERT_EQUAL(CA_OK, mcp_read32(&drv[1], MCP_C1INT, &inten));
+    TEST_ASSERT_FALSE(inten & MCP_INT_RXOVIF);
+
+    /* Remaining 31 valid frames drain in exact FIFO order */
+    for (int i = 1; i < 32; i++) {
+        TEST_ASSERT_EQUAL(1, mcp_rx(&drv[1], &r));
+        TEST_ASSERT_EQUAL_HEX32((uint32_t)(0x400 + i), r.id);
+    }
+    TEST_ASSERT_EQUAL(0, mcp_rx(&drv[1], &r));
+
+    /* Post-recovery reception works cleanly */
+    ca_frame_t post = mk(0x555, false, 4, false, false);
+    TEST_ASSERT_EQUAL(CA_OK, mcp_tx(&drv[0], &post));
+    advance(1000);
+    TEST_ASSERT_EQUAL(1, mcp_rx(&drv[1], &r));
+    TEST_ASSERT_EQUAL_HEX32(0x555, r.id);
+}
+
+/* ERRATA-07: TX abort (ABAT) & FIFO reset (FRESET) pending-queue / TEF coherence. */
+static void test_errata_07_tx_abort_and_fifo_reset_coherence(void) {
+    configure(0, 500000, 0, false, MCP_OP_NORMAL);
+    configure(1, 500000, 0, false, MCP_OP_NORMAL);
+
+    /* Queue 4 frames without advancing bus, then abort */
+    for (int i = 0; i < 4; i++) {
+        ca_frame_t f = mk((uint32_t)(0x600 + i), false, 8, false, false);
+        TEST_ASSERT_EQUAL(CA_OK, mcp_tx(&drv[0], &f));
+    }
+    TEST_ASSERT_EQUAL(CA_OK, mcp_abort_tx(&drv[0]));
+    advance(2000);
+    /* No aborted frames should have reached the bus */
+    ca_frame_t r, echo;
+    TEST_ASSERT_EQUAL(0, mcp_rx(&drv[1], &r));
+    uint32_t txqsta = 0;
+    TEST_ASSERT_EQUAL(CA_OK, mcp_read32(&drv[0], MCP_C1TXQSTA, &txqsta));
+    TEST_ASSERT_TRUE(txqsta & MCP_STA_TXABT);
+
+    /* Subsequent TX + TEF echo works cleanly after abort */
+    ca_frame_t okf = mk(0x610, false, 6, false, false);
+    TEST_ASSERT_EQUAL(CA_OK, mcp_tx(&drv[0], &okf));
+    advance(1000);
+    TEST_ASSERT_EQUAL(1, mcp_rx(&drv[1], &r));
+    TEST_ASSERT_EQUAL_HEX32(0x610, r.id);
+    TEST_ASSERT_EQUAL(1, mcp_tef(&drv[0], &echo));
+    TEST_ASSERT_EQUAL_HEX32(0x610, echo.id);
+    TEST_ASSERT_TRUE(echo.flags & CA_F_TX);
+
+    /* FRESET on RX FIFO discards unread frames cleanly without breaking next RX */
+    ca_frame_t dropf = mk(0x620, false, 8, false, false);
+    TEST_ASSERT_EQUAL(CA_OK, mcp_tx(&drv[0], &dropf));
+    advance(1000);
+    uint8_t freset = (uint8_t)(MCP_FIFO_FRESET >> 8);
+    TEST_ASSERT_EQUAL(CA_OK, mcp_write(&drv[1], (uint16_t)(MCP_C1FIFOCON(1) + 1), &freset, 1));
+    TEST_ASSERT_EQUAL(0, mcp_rx(&drv[1], &r));
+    ca_frame_t after = mk(0x621, false, 8, false, false);
+    TEST_ASSERT_EQUAL(CA_OK, mcp_tx(&drv[0], &after));
+    advance(1000);
+    TEST_ASSERT_EQUAL(1, mcp_rx(&drv[1], &r));
+    TEST_ASSERT_EQUAL_HEX32(0x621, r.id);
+}
+
+/* ERRATA-08: Message RAM budget accounts for all 31 silicon-allocated FIFOs (<= 2048 B). */
+static void test_errata_08_ram_allocation_all_31_fifos(void) {
+    configure(0, 500000, 0, false, MCP_OP_NORMAL);
+    TEST_ASSERT_FALSE(emu[0].ram_overflow);
+    TEST_ASSERT_EQUAL_UINT32(1520u, emu[0].ram_used);
+    TEST_ASSERT_TRUE(emu[0].ram_used <= MCP_RAM_SIZE);
+
+    configure(1, 500000, 2000000, true, MCP_OP_NORMAL);
+    TEST_ASSERT_FALSE(emu[1].ram_overflow);
+    TEST_ASSERT_EQUAL_UINT32(1996u, emu[1].ram_used);
+    TEST_ASSERT_TRUE(emu[1].ram_used <= MCP_RAM_SIZE);
+}
+
 int main(void) {
     UNITY_BEGIN();
     RUN_TEST(test_reset_values);
@@ -341,5 +553,13 @@ int main(void) {
     RUN_TEST(test_filter_ext_only);
     RUN_TEST(test_arbitration_order);
     RUN_TEST(test_timestamps_monotonic);
+    RUN_TEST(test_errata_01_spi_clock_limit);
+    RUN_TEST(test_errata_02_crc_protected_config_and_write_crc);
+    RUN_TEST(test_errata_03_ram_ecc_init_and_ded_fault);
+    RUN_TEST(test_errata_04_osc_startup_oscrdy_delay);
+    RUN_TEST(test_errata_05_fifo_single_byte_uinc_txreq);
+    RUN_TEST(test_errata_06_rx_overflow_sticky_clear_and_drain);
+    RUN_TEST(test_errata_07_tx_abort_and_fifo_reset_coherence);
+    RUN_TEST(test_errata_08_ram_allocation_all_31_fifos);
     return UNITY_END();
 }

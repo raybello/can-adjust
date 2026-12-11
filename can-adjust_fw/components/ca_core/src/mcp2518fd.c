@@ -77,6 +77,21 @@ int mcp_read_crc(mcp_t *m, uint16_t addr, uint8_t *buf, uint8_t n) {
     return CA_OK;
 }
 
+/* WRITE_CRC: cmd(2) + len(1) + data(n) + crc(2). CRC covers cmd, len and data. */
+int mcp_write_crc(mcp_t *m, uint16_t addr, const uint8_t *buf, uint8_t n) {
+    uint8_t tx[MAX_XFER] = {0}, rx[MAX_XFER];
+    if ((size_t)n + 5 > sizeof tx || n == 0) return CA_ERR_INVALID;
+    bool ram = addr >= MCP_RAM_START && addr < MCP_RAM_START + MCP_RAM_SIZE;
+    if (ram && (n & 3)) return CA_ERR_INVALID;
+    cmd(tx, MCP_INS_WRITE_CRC, addr);
+    tx[2] = ram ? (uint8_t)(n / 4) : n; /* N: words for RAM, bytes for SFRs */
+    memcpy(tx + 3, buf, n);
+    uint16_t crc = ca_crc16_mcp(tx, (size_t)3 + n, 0xFFFF);
+    tx[3 + n] = (uint8_t)(crc >> 8);
+    tx[4 + n] = (uint8_t)crc;
+    return xfer(m, tx, rx, (size_t)3 + n + 2);
+}
+
 /* WRITE_SAFE: cmd(2) + data(4) + crc(2); chip drops the write on CRC mismatch. */
 int mcp_write_safe32(mcp_t *m, uint16_t addr, uint32_t v) {
     uint8_t tx[8], rx[8];
@@ -91,6 +106,11 @@ int mcp_write_safe32(mcp_t *m, uint16_t addr, uint32_t v) {
 int mcp_reset(mcp_t *m) {
     uint8_t tx[2] = {0, 0}, rx[2];
     return xfer(m, tx, rx, 2);
+}
+
+uint32_t mcp_max_spi_hz(uint32_t sysclk_hz) {
+    /* DS80000789 / DS20006027: SPI SCK <= 0.85 * (SYSCLK / 2) */
+    return (uint32_t)(((uint64_t)sysclk_hz * 85u) / 200u);
 }
 
 /* ------------------------------------------------------------- bit timing */
@@ -373,6 +393,10 @@ int mcp_tef(mcp_t *m, ca_frame_t *echo) {
     int r = mcp_read(m, MCP_C1TEFCON, regs, sizeof regs);
     if (r) return r;
     uint32_t sta = ca_rd_u32le(regs + 4);
+    if (sta & MCP_STA_RXOVIF) {
+        uint8_t clr = (uint8_t)(sta & ~MCP_STA_RXOVIF);
+        mcp_write(m, MCP_C1TEFSTA, &clr, 1);
+    }
     if (!(sta & MCP_STA_TFNRFNIF)) return 0;
     uint16_t ua = (uint16_t)(ca_rd_u32le(regs + 8) & 0xFFF);
     uint8_t obj[12];
@@ -417,6 +441,16 @@ int mcp_poll_status(mcp_t *m) {
     if (inten & MCP_INT_IVMIF) {
         m->stats.can_errors++;
         clear |= MCP_INT_IVMIF;
+    }
+    if (inten & MCP_INT_ECCIF) {
+        m->stats.sys_errors++;
+        uint8_t clr = 0; /* clear SECIF (bit 1) and DEDIF (bit 2) */
+        mcp_write(m, MCP_ECCSTAT, &clr, 1);
+    }
+    if (inten & MCP_INT_SPICRCIF) {
+        m->stats.spi_crc_errors++;
+        uint8_t clr = 0; /* clear CRCERRIF (bit 16) and FERRIF (bit 17) */
+        mcp_write(m, MCP_CRC + 2, &clr, 1);
     }
     if (clear) {
         uint8_t lo[2] = {(uint8_t)(~clear), (uint8_t)(~clear >> 8)};

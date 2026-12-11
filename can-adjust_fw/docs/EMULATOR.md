@@ -24,16 +24,20 @@ it run against it — on the host, in CI and on the ESP32-S3 dev kit.
   recovery after 128 × 11 bit times; ISO 11898 ACK-error exception (a lone
   error-passive transmitter does not reach bus-off).
 - Listen-only (no ACK, no TX), internal and external loopback, one-shot (RTXAT/TXAT).
-- Faults: corrupt next SPI read; bus-level no-ACK, random corruption.
+- Faults: corrupt next SPI read; bus-level no-ACK, random corruption; errata
+  injection and conformance checks (`ERRATA-01`..`ERRATA-08`: SPI clock limit,
+  CRC-protected config writes, RAM ECC uninitialized/DED detection, OSC startup
+  delay, single-byte FIFO UINC/TXREQ check, RX overflow, TX abort/FRESET, and
+  31-FIFO RAM budget — see [`ERRATA.md`](ERRATA.md)).
 
 ## Deviations / simplifications (to validate in phase 3)
 
 - TX priority inside the TXQ is FIFO order (the chip orders by ID).
 - Bit-level behaviour (stuffing, error frames, TDC measurement) is modelled at
   frame granularity; TDCV reads a constant in auto mode.
-- Sleep/low-power, GPIO mode of INT pins, ECC error injection are not modelled.
-- Silicon errata (DS80000789) are not reproduced; the driver uses the
-  recommended SCK ≤ 0.85 × SYSCLK/2 and CRC-protected configuration writes.
+- Sleep/low-power and GPIO mode of INT pins are not modelled.
+- Silicon errata workarounds and emulator errata-injection hooks are tracked
+  with per-erratum test IDs in [`ERRATA.md`](ERRATA.md).
 
 ## Virtual bus (`vbus.c`)
 
