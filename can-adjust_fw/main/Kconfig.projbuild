@@ -9,6 +9,8 @@ choice CA_VARIANT
         bool "devkit-sim: ESP32-S3 dev kit, MCP2518FD emulator + simulated vehicle/tool"
     config CA_VARIANT_PCB_SIM
         bool "pcb-sim: can-adjust PCB, simulator instead of CAN hardware"
+    config CA_VARIANT_SIM_ECU
+        bool "sim-ecu: bench vehicle running vecu on a physical MCP2518FD bus"
 endchoice
 
 config CA_SIM
@@ -19,6 +21,17 @@ config CA_SIM_SCENARIO
     string "Simulator start-up scenario"
     depends on CA_SIM
     default "idle"
+
+config CA_SIM_ECU_SCENARIO
+    string "Bench vehicle (sim-ecu) scenario"
+    depends on CA_VARIANT_SIM_ECU
+    default "drive_cycle"
+
+config CA_SIM_ECU_BUS
+    int "Bench vehicle physical CAN channel (0 = CAN1, 1 = CAN2)"
+    depends on CA_VARIANT_SIM_ECU
+    range 0 1
+    default 0
 
 menu "PCB pin map (from can-adjust.net)"
     config CA_PIN_SCK

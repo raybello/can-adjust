@@ -173,6 +173,9 @@ enum {
 #define MCP_CRC_FERRIF (1u << 17)
 /* ECC */
 #define MCP_ECCCON_ECCEN (1u << 0)
+#define MCP_ECCSTAT_SECIF (1u << 1)
+#define MCP_ECCSTAT_DEDIF (1u << 2)
+#define MCP_ECCSTAT_ERRADDR_SHIFT 16
 
 /* Message object header fields */
 #define MCP_OBJ_ID_SID_MASK 0x7FFu

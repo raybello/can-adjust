@@ -47,6 +47,20 @@ typedef struct {
     bool pin_state[2];
     /* faults */
     bool fault_corrupt_next_read;
+    /* errata modelling & checking hooks (see docs/ERRATA.md) */
+    uint32_t spi_hz;                   /* ERRATA-01: SPI SCK rate in Hz (0 = unchecked) */
+    bool errata_check_spi_clk;         /* ERRATA-01: corrupt SPI reads when spi_hz > 0.85 * sysclk / 2 */
+    uint32_t errata_spi_clk_violations;
+    bool errata_require_safe_cfg;      /* ERRATA-02: flag plain WRITE to IOCON/NBTCFG/DBTCFG */
+    uint32_t errata_unsafe_cfg_writes;
+    bool errata_ram_ecc;               /* ERRATA-03: flag ECC DED on uninitialised RAM read when ECCEN=1 */
+    bool errata_inject_ecc_ded;        /* ERRATA-03: inject one ECC DED error on next RAM read */
+    uint8_t ram_init_mask[MCP_RAM_SIZE / 32]; /* 1 bit per 32-bit RAM word */
+    uint16_t errata_osc_delay_reads;   /* ERRATA-04: OSCRDY stays 0 for this many MCP_OSC reads after reset */
+    uint16_t osc_delay_rem;
+    bool errata_check_fifo_byte1;      /* ERRATA-05: flag multi-byte writes setting UINC/TXREQ outside config */
+    uint32_t errata_fifo_wide_writes;
+    uint32_t ram_used;                 /* ERRATA-08: bytes allocated in Message RAM */
     /* statistics */
     uint32_t spi_transactions;
     uint32_t rx_dropped;

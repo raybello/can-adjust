@@ -36,9 +36,15 @@ static void reset_regs(mcp_emu_t *e) {
     sreg_set(e, MCP_OSC, 0x00000460u);
     sreg_set(e, MCP_IOCON, 0x03000003u);
     sreg_set(e, MCP_DEVID, 0x00000010u); /* ID=1 (MCP2518FD), REV=0 */
+    memset(e->ram_init_mask, 0, sizeof e->ram_init_mask);
+    e->osc_delay_rem = e->errata_osc_delay_reads;
+    if (e->osc_delay_rem > 0) {
+        sreg_set(e, MCP_OSC, sreg(e, MCP_OSC) & ~(MCP_OSC_OSCRDY | MCP_OSC_SCLKRDY));
+    }
     e->tec = e->rec = 0;
     e->busoff = false;
     e->ram_overflow = false;
+    e->ram_used = 0;
     e->tbc_frozen = 0;
     e->tbc_origin = e->now;
     e->node.online = false;
@@ -93,6 +99,7 @@ static bool allocate(mcp_emu_t *e) {
         f->base = (uint16_t)off;
         off += (uint32_t)f->depth * f->obj_size;
     }
+    e->ram_used = off;
     e->ram_overflow = off > MCP_RAM_SIZE;
     return !e->ram_overflow;
 }
@@ -175,12 +182,15 @@ static void refresh(mcp_emu_t *e) {
     creg_set(e, MCP_C1TEFCON, tcon & ~(MCP_FIFO_UINC | MCP_FIFO_FRESET));
     /* C1INT summary flags */
     uint32_t in = creg(e, MCP_C1INT);
-    in &= ~(MCP_INT_TXIF | MCP_INT_RXIF | MCP_INT_TEFIF | MCP_INT_RXOVIF | MCP_INT_TXATIF);
+    in &= ~(MCP_INT_TXIF | MCP_INT_RXIF | MCP_INT_TEFIF | MCP_INT_RXOVIF | MCP_INT_TXATIF | MCP_INT_ECCIF |
+            MCP_INT_SPICRCIF);
     if (txif) in |= MCP_INT_TXIF;
     if (rxif) in |= MCP_INT_RXIF;
     if (tefif) in |= MCP_INT_TEFIF;
     if (rxovif) in |= MCP_INT_RXOVIF;
     if (txatif) in |= MCP_INT_TXATIF;
+    if (sreg(e, MCP_ECCSTAT) & (MCP_ECCSTAT_SECIF | MCP_ECCSTAT_DEDIF)) in |= MCP_INT_ECCIF;
+    if (sreg(e, MCP_CRC) & (MCP_CRC_CRCERRIF | MCP_CRC_FERRIF)) in |= MCP_INT_SPICRCIF;
     creg_set(e, MCP_C1INT, in);
     /* error counters */
     uint32_t trec = (uint32_t)CA_MIN(e->rec, 255) | ((uint32_t)CA_MIN(e->tec, 255) << 8);
@@ -671,17 +681,82 @@ static void write_sfr_byte(mcp_emu_t *e, uint16_t a, uint8_t v) {
     }
 }
 
+static void ram_mark_word(mcp_emu_t *e, uint32_t off) {
+    uint32_t w = off >> 2;
+    if (w < MCP_RAM_SIZE / 4) e->ram_init_mask[w >> 3] |= (uint8_t)(1u << (w & 7));
+}
+
+static bool ram_word_inited(const mcp_emu_t *e, uint32_t off) {
+    uint32_t w = off >> 2;
+    return w < MCP_RAM_SIZE / 4 && (e->ram_init_mask[w >> 3] & (1u << (w & 7))) != 0;
+}
+
 static void write_byte(mcp_emu_t *e, uint16_t a, uint8_t v) {
     if (a < MCP_CTRL_END) write_ctrl_byte(e, a, v);
-    else if (a >= MCP_RAM_START && a < MCP_RAM_START + MCP_RAM_SIZE) e->ram[a - MCP_RAM_START] = v;
-    else if (a >= MCP_SFR_START && a < MCP_SFR_END) write_sfr_byte(e, a, v);
+    else if (a >= MCP_RAM_START && a < MCP_RAM_START + MCP_RAM_SIZE) {
+        uint32_t off = (uint32_t)(a - MCP_RAM_START);
+        e->ram[off] = v;
+        ram_mark_word(e, off);
+    } else if (a >= MCP_SFR_START && a < MCP_SFR_END) write_sfr_byte(e, a, v);
 }
 
 static uint8_t read_byte(mcp_emu_t *e, uint16_t a) {
     if (a < MCP_CTRL_END) return e->ctrl[a];
-    if (a >= MCP_RAM_START && a < MCP_RAM_START + MCP_RAM_SIZE) return e->ram[a - MCP_RAM_START];
+    if (a >= MCP_RAM_START && a < MCP_RAM_START + MCP_RAM_SIZE) {
+        uint32_t off = (uint32_t)(a - MCP_RAM_START);
+        if (e->errata_ram_ecc && (sreg(e, MCP_ECCCON) & MCP_ECCCON_ECCEN)) {
+            if (!ram_word_inited(e, off) || e->errata_inject_ecc_ded) {
+                uint32_t st = sreg(e, MCP_ECCSTAT);
+                st = (st & 0x0000FFFFu) | MCP_ECCSTAT_DEDIF | (((uint32_t)a & 0xFFFu) << MCP_ECCSTAT_ERRADDR_SHIFT);
+                sreg_set(e, MCP_ECCSTAT, st);
+                creg_set(e, MCP_C1INT, creg(e, MCP_C1INT) | MCP_INT_ECCIF);
+                e->errata_inject_ecc_ded = false;
+            }
+        }
+        return e->ram[off];
+    }
     if (a >= MCP_SFR_START && a < MCP_SFR_END) return e->sfr[a - MCP_SFR_START];
     return 0;
+}
+
+static bool spi_clk_violated(mcp_emu_t *e) {
+    if (!e->errata_check_spi_clk || e->spi_hz == 0) return false;
+    uint32_t max_hz = (uint32_t)(((uint64_t)e->sysclk * 85u) / 200u);
+    return e->spi_hz > max_hz;
+}
+
+static void osc_check_delay(mcp_emu_t *e, uint16_t addr, size_t len) {
+    if (e->osc_delay_rem == 0) return;
+    if (addr < MCP_OSC + 4 && addr + len > MCP_OSC) {
+        if (--e->osc_delay_rem == 0) {
+            sreg_set(e, MCP_OSC, sreg(e, MCP_OSC) | MCP_OSC_OSCRDY | MCP_OSC_SCLKRDY);
+        }
+    }
+}
+
+static void check_write_errata(mcp_emu_t *e, uint8_t ins, uint16_t addr, const uint8_t *data, size_t len) {
+    if (e->errata_require_safe_cfg && ins == MCP_INS_WRITE) {
+        for (size_t i = 0; i < len; i++) {
+            uint16_t r = (uint16_t)((addr + i) & ~3u);
+            if (r == MCP_IOCON || r == MCP_C1NBTCFG || r == MCP_C1DBTCFG) {
+                e->errata_unsafe_cfg_writes++;
+                break;
+            }
+        }
+    }
+    if (e->errata_check_fifo_byte1 && !in_config(e) && len > 1) {
+        for (size_t i = 0; i < len; i++) {
+            uint16_t a = (uint16_t)(addr + i);
+            uint16_t r = a & ~3u;
+            unsigned b = a & 3u;
+            bool is_fifo_con = (r == MCP_C1TEFCON) ||
+                               (r >= MCP_C1TXQCON && r < MCP_C1FLTCON(0) && (((r - MCP_C1TXQCON) % 12) == 0));
+            if (is_fifo_con && b == 1 && (data[i] & 0x03u)) {
+                e->errata_fifo_wide_writes++;
+                break;
+            }
+        }
+    }
 }
 
 static void crc_error(mcp_emu_t *e, bool format) {
@@ -704,12 +779,18 @@ int mcp_emu_spi(mcp_emu_t *e, const uint8_t *tx, uint8_t *rx, size_t n) {
         break;
     case MCP_INS_READ:
         for (size_t i = 2; i < n; i++) rx[i] = read_byte(e, (uint16_t)(addr + (i - 2)));
+        osc_check_delay(e, addr, n - 2);
+        if (spi_clk_violated(e) && n > 2) {
+            rx[2] ^= 0x01;
+            e->errata_spi_clk_violations++;
+        }
         if (e->fault_corrupt_next_read && n > 2) {
             rx[2] ^= 0x01;
             e->fault_corrupt_next_read = false;
         }
         break;
     case MCP_INS_WRITE:
+        check_write_errata(e, ins, addr, tx + 2, n - 2);
         for (size_t i = 2; i < n; i++) write_byte(e, (uint16_t)(addr + (i - 2)), tx[i]);
         break;
     case MCP_INS_READ_CRC: {
@@ -723,7 +804,12 @@ int mcp_emu_spi(mcp_emu_t *e, const uint8_t *tx, uint8_t *rx, size_t n) {
         uint8_t buf[3 + 256];
         memcpy(buf, tx, 3);
         for (size_t i = 0; i < len; i++) buf[3 + i] = rx[3 + i] = read_byte(e, (uint16_t)(addr + i));
+        osc_check_delay(e, addr, len);
         uint16_t crc = ca_crc16_mcp(buf, 3 + len, 0xFFFF);
+        if (spi_clk_violated(e) && len > 0) {
+            rx[3] ^= 0x01;
+            e->errata_spi_clk_violations++;
+        }
         if (e->fault_corrupt_next_read) {
             rx[3] ^= 0x01;
             e->fault_corrupt_next_read = false;
@@ -745,6 +831,7 @@ int mcp_emu_spi(mcp_emu_t *e, const uint8_t *tx, uint8_t *rx, size_t n) {
             crc_error(e, false);
             break;
         }
+        check_write_errata(e, ins, addr, tx + 3, len);
         for (size_t i = 0; i < len; i++) write_byte(e, (uint16_t)(addr + i), tx[3 + i]);
         break;
     }
@@ -758,6 +845,7 @@ int mcp_emu_spi(mcp_emu_t *e, const uint8_t *tx, uint8_t *rx, size_t n) {
             crc_error(e, false);
             break;
         }
+        check_write_errata(e, ins, addr, tx + 2, 4);
         for (size_t i = 0; i < 4; i++) write_byte(e, (uint16_t)(addr + i), tx[2 + i]);
         break;
     }
