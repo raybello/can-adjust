@@ -249,6 +249,8 @@ int rtn_vm_start(rtn_vm_t *vm, const uint8_t *img, uint32_t len, uint64_t now) {
     vm->pc = 0;
     vm->phase = 0;
     vm->pre_step = 0;
+    vm->pre_recheck = false;
+    vm->next_pre_check = 0;
     vm->waiting_diag = vm->waiting_time = vm->waiting_input = false;
     vm->started = now;
     vm->deadline = now + (uint64_t)(info.max_runtime_s ? info.max_runtime_s : 600) * 1000000u;
@@ -266,8 +268,12 @@ int rtn_vm_start(rtn_vm_t *vm, const uint8_t *img, uint32_t len, uint64_t now) {
     return CA_OK;
 }
 
+void rtn_vm_abort_reason(rtn_vm_t *vm, const char *reason) {
+    if (rtn_vm_active(vm)) begin_cleanup(vm, RTN_RES_ABORTED, (reason && *reason) ? reason : "aborted by user");
+}
+
 void rtn_vm_abort(rtn_vm_t *vm) {
-    if (rtn_vm_active(vm)) begin_cleanup(vm, RTN_RES_ABORTED, "aborted by user");
+    rtn_vm_abort_reason(vm, "aborted by user");
 }
 
 int rtn_vm_input(rtn_vm_t *vm, uint32_t choice) {
@@ -284,7 +290,7 @@ void rtn_vm_on_diag_done(rtn_vm_t *vm, int status) {
     if (!vm->waiting_diag) return;
     vm->waiting_diag = false;
     vm->diag_status = status;
-    vm->req_done = vm->phase == 1;
+    vm->req_done = (vm->phase == 1 && !vm->pre_recheck);
     vm->last_len = 0;
     if (status == CA_OK) {
         uint32_t n = 0;
@@ -412,6 +418,23 @@ static void step(rtn_vm_t *vm, uint64_t now) {
                           "this step needs SecurityAccess (0x27); the seed changes every time, so it cannot be replayed");
             return;
         }
+        /* Auto-register physical target for guaranteed 0x10 01 cleanup on exit/abort/disconnect. */
+        if (!(fl & RTN_REQ_FUNCTIONAL)) {
+            bool ext = (fl & RTN_REQ_EXT) != 0;
+            bool seen = false;
+            for (int ci = 0; ci < vm->n_cleanup; ci++) {
+                if (vm->cleanup[ci].tx == tx && vm->cleanup[ci].ext == ext) {
+                    seen = true;
+                    break;
+                }
+            }
+            if (!seen && vm->n_cleanup < 4) {
+                vm->cleanup[vm->n_cleanup].tx = tx;
+                vm->cleanup[vm->n_cleanup].rx = rx;
+                vm->cleanup[vm->n_cleanup].ext = ext;
+                vm->n_cleanup++;
+            }
+        }
         vm->req_flags = fl;
         vm->req_expect = ca_rd_u16le(o + 11);
         vm->req_fail = ca_rd_u16le(o + 15);
@@ -524,13 +547,42 @@ static void step(rtn_vm_t *vm, uint64_t now) {
     }
 }
 
-/* Preconditions: read speed (01 0D) and RPM (01 0C) via functional OBD request. */
-static void preconditions(rtn_vm_t *vm) {
+static bool needs_preconditions(uint32_t f) {
+    return (f & (RTN_FLAG_REQUIRE_STATIONARY | RTN_FLAG_REQUIRE_ENGINE_OFF | RTN_FLAG_REQUIRE_ENGINE_ON)) != 0;
+}
+
+static bool eval_preconditions(rtn_vm_t *vm) {
     uint32_t f = vm->info.flags;
     bool need_speed = f & RTN_FLAG_REQUIRE_STATIONARY;
-    bool need_rpm = f & (RTN_FLAG_REQUIRE_ENGINE_OFF | RTN_FLAG_REQUIRE_ENGINE_ON);
+    uint32_t n = 0;
+    const uint8_t *d = diag_resp_data(vm->dc, 0, &n, NULL);
+    const uint8_t *spd = NULL, *rpm = NULL;
+    uint32_t k;
+    if (vm->diag_status == CA_OK && d) {
+        spd = diag_parse_pid(d, n, 0x0D, &k);
+        rpm = diag_parse_pid(d, n, 0x0C, &k);
+    }
+    if (need_speed && (!spd || spd[0] != 0)) {
+        begin_cleanup(vm, RTN_RES_PRECONDITION, spd ? "vehicle must be stationary" : "could not confirm vehicle is stationary");
+        return false;
+    }
+    uint32_t r = rpm ? (uint32_t)((rpm[0] << 8) | rpm[1]) / 4u : 0xFFFFFFFFu;
+    if ((f & RTN_FLAG_REQUIRE_ENGINE_OFF) && rpm && r > 0) {
+        begin_cleanup(vm, RTN_RES_PRECONDITION, "engine must be off (ignition on)");
+        return false;
+    }
+    if ((f & RTN_FLAG_REQUIRE_ENGINE_ON) && (!rpm || r < 300)) {
+        begin_cleanup(vm, RTN_RES_PRECONDITION, "engine must be running");
+        return false;
+    }
+    return true;
+}
+
+/* Preconditions: read speed (01 0D) and RPM (01 0C) via functional OBD request. */
+static void preconditions(rtn_vm_t *vm, uint64_t now) {
+    uint32_t f = vm->info.flags;
     if (vm->pre_step == 0) {
-        if (!need_speed && !need_rpm) {
+        if (!needs_preconditions(f)) {
             vm->phase = 1;
             return;
         }
@@ -542,29 +594,9 @@ static void preconditions(rtn_vm_t *vm) {
         snprintf(vm->text, sizeof vm->text, "checking vehicle state");
         return;
     }
-    /* evaluate */
-    uint32_t n = 0;
-    const uint8_t *d = diag_resp_data(vm->dc, 0, &n, NULL);
-    const uint8_t *spd = NULL, *rpm = NULL;
-    uint32_t k;
-    if (vm->diag_status == CA_OK && d) {
-        spd = diag_parse_pid(d, n, 0x0D, &k);
-        rpm = diag_parse_pid(d, n, 0x0C, &k);
-    }
-    if (need_speed && (!spd || spd[0] != 0)) {
-        begin_cleanup(vm, RTN_RES_PRECONDITION, spd ? "vehicle must be stationary" : "could not confirm vehicle is stationary");
-        return;
-    }
-    uint32_t r = rpm ? (uint32_t)((rpm[0] << 8) | rpm[1]) / 4u : 0xFFFFFFFFu;
-    if ((f & RTN_FLAG_REQUIRE_ENGINE_OFF) && rpm && r > 0) {
-        begin_cleanup(vm, RTN_RES_PRECONDITION, "engine must be off (ignition on)");
-        return;
-    }
-    if ((f & RTN_FLAG_REQUIRE_ENGINE_ON) && (!rpm || r < 300)) {
-        begin_cleanup(vm, RTN_RES_PRECONDITION, "engine must be running");
-        return;
-    }
+    if (!eval_preconditions(vm)) return;
     vm->phase = 1;
+    vm->next_pre_check = now + 1000000u; /* re-check live preconditions every 1 s during run */
 }
 
 static uint64_t replay_poll(rtn_vm_t *vm, uint64_t now) {
@@ -597,18 +629,41 @@ uint64_t rtn_vm_poll(rtn_vm_t *vm, uint64_t now) {
         return UINT64_MAX;
     }
     for (int i = 0; i < MAX_STEPS_PER_POLL && rtn_vm_active(vm); i++) {
-        if (vm->waiting_input) return vm->deadline;
         if (vm->waiting_diag) return CA_MIN(vm->deadline, now + 1000);
+        if (vm->pre_recheck) {
+            vm->pre_recheck = false;
+            if (!eval_preconditions(vm)) return UINT64_MAX;
+            vm->next_pre_check = now + 1000000u;
+        }
+        /* Live precondition re-check during run (including while waiting or at prompt). */
+        if (vm->phase == 1 && needs_preconditions(vm->info.flags) && !vm->req_done &&
+            now >= vm->next_pre_check && !diag_busy(vm->dc)) {
+            uint8_t q[3] = {0x01, 0x0D, 0x0C};
+            if (diag_request_func(vm->dc, false, q, 3) == CA_OK) {
+                vm->waiting_diag = true;
+                vm->pre_recheck = true;
+                return CA_MIN(vm->deadline, now + 1000);
+            }
+        }
+        if (vm->waiting_input) {
+            uint64_t next = vm->deadline;
+            if (needs_preconditions(vm->info.flags) && vm->next_pre_check) next = CA_MIN(next, vm->next_pre_check);
+            return next;
+        }
         if (vm->rp) {
             uint64_t t = replay_poll(vm, now);
             if (vm->rp) return t;
         }
         if (vm->waiting_time) {
-            if (now < vm->wake_at) return vm->wake_at;
+            if (now < vm->wake_at) {
+                uint64_t next = vm->wake_at;
+                if (needs_preconditions(vm->info.flags) && vm->next_pre_check) next = CA_MIN(next, vm->next_pre_check);
+                return next;
+            }
             vm->waiting_time = false;
         }
         if (vm->phase == 0) {
-            preconditions(vm);
+            preconditions(vm, now);
             continue;
         }
         if (vm->steps_executed > MAX_TOTAL_STEPS) {

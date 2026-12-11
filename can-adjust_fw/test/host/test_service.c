@@ -572,6 +572,180 @@ static void test_sim_control_and_learn(void) {
     TEST_ASSERT_TRUE(r->body.learn_frames.count >= 6);
 }
 
+static void test_sgw_detection_vs_silent(void) {
+    /* CADJ-52: SGW vehicle returns NRC 0x33 for non-OBD modules and sets gateway_suspected */
+    boot("sgw");
+    pair_and_auth();
+    PB(HostMsg) *m = REQ(scan_modules);
+    PB(Response) *r = call(m, false, 15000000);
+    TEST_ASSERT_EQUAL(PB(OK), r->status);
+    TEST_ASSERT_TRUE(r->body.modules.gateway_suspected);
+    TEST_ASSERT_NOT_NULL(strstr(r->body.modules.gateway_note, "0x33"));
+    int blocked = 0, accessible = 0;
+    for (pb_size_t i = 0; i < r->body.modules.modules_count; i++) {
+        if (r->body.modules.modules[i].blocked) {
+            TEST_ASSERT_EQUAL(0x33, r->body.modules.modules[i].nrc);
+            blocked++;
+        } else {
+            accessible++;
+        }
+    }
+    TEST_ASSERT_TRUE(accessible >= 1); /* ENGINE/TRANS OBD modules still respond */
+    TEST_ASSERT_TRUE(blocked >= 4);    /* ABS, EPB, BCM, SRS blocked by SGW */
+
+    /* Silent bus ("no response") must NOT be misclassified as gateway blocking */
+    TEST_ASSERT_EQUAL(CA_OK, sim_world_set_scenario(&world, "silent"));
+    m = REQ(scan_modules);
+    r = call(m, false, 15000000);
+    TEST_ASSERT_EQUAL(PB(OK), r->status);
+    TEST_ASSERT_EQUAL(0, r->body.modules.modules_count);
+    TEST_ASSERT_FALSE(r->body.modules.gateway_suspected);
+}
+
+static void test_routine_disconnect_aborts_and_cleans_up(void) {
+    /* CADJ-53: transport disconnect mid-routine aborts and runs guaranteed cleanup (TP_STOP + 0x10 01) */
+    boot("idle");
+    pair_and_auth();
+    static uint8_t img[RTN_MAX_IMAGE];
+    rb_t b;
+    rb_init(&b);
+    uint8_t s3[] = {0x10, 0x03};
+    rb_req_bytes(&b, 0x760, 0x768, s3, 2); /* auto-registered for cleanup even without explicit rb_cleanup */
+    rb_tp(&b, 0x760, 500);
+    rb_u32op(&b, RTN_OP_WAIT, 5000);
+    uint32_t n = rb_build(&b, img, RTN_FLAG_MODIFIES_VEHICLE | RTN_FLAG_REQUIRE_STATIONARY, RTN_SYS_ABS, "ABS bleed", NULL);
+    put_routine(img, n, "1HGCM82633ASIM001");
+
+    PB(HostMsg) *m = REQ(run_routine);
+    snprintf(m->body.run_routine.vin, 18, "1HGCM82633ASIM001");
+    memcpy(m->body.run_routine.uuid.bytes, img + 12, 16);
+    m->body.run_routine.uuid.size = 16;
+    m->body.run_routine.skip_vin_check = true;
+    TEST_ASSERT_EQUAL(PB(OK), call(m, false, 100000)->status);
+
+    /* Let precondition check and 10 03 complete, entering the 5s wait */
+    tick(400000);
+    eng_status_t st;
+    engine_status(eng, &st);
+    TEST_ASSERT_TRUE(st.routine_active);
+
+    /* Simulate BLE/Wi-Fi transport drop mid-routine */
+    svc_link_close(svc, g_link);
+    g_link = NULL;
+    tick(200000);
+    engine_status(eng, &st);
+    TEST_ASSERT_FALSE(st.routine_active);
+}
+
+static void test_routine_live_precondition_mid_run(void) {
+    /* CADJ-53: live preconditions checked before AND during the run */
+    boot("idle");
+    pair_and_auth();
+    static uint8_t img[RTN_MAX_IMAGE];
+    rb_t b;
+    rb_init(&b);
+    uint8_t s3[] = {0x10, 0x03};
+    rb_req_bytes(&b, 0x760, 0x768, s3, 2);
+    rb_u32op(&b, RTN_OP_WAIT, 4000);
+    uint32_t n = rb_build(&b, img, RTN_FLAG_MODIFIES_VEHICLE | RTN_FLAG_REQUIRE_STATIONARY, RTN_SYS_ABS, "EPB service", NULL);
+    put_routine(img, n, "1HGCM82633ASIM001");
+
+    PB(HostMsg) *m = REQ(run_routine);
+    snprintf(m->body.run_routine.vin, 18, "1HGCM82633ASIM001");
+    memcpy(m->body.run_routine.uuid.bytes, img + 12, 16);
+    m->body.run_routine.uuid.size = 16;
+    m->body.run_routine.skip_vin_check = true;
+    TEST_ASSERT_EQUAL(PB(OK), call(m, false, 100000)->status);
+
+    /* Passes initial stationary check and enters 4s wait */
+    tick(400000);
+    eng_status_t st;
+    engine_status(eng, &st);
+    TEST_ASSERT_TRUE(st.routine_active);
+
+    /* Vehicle starts moving mid-routine */
+    TEST_ASSERT_EQUAL(CA_OK, sim_world_set_scenario(&world, "drive_cycle"));
+    bool pre_failed = false;
+    for (int i = 0; i < 200 && !pre_failed; i++) {
+        tick(10000);
+        while (next_dm()) {
+            if (dm.which_m == PB(DeviceMsg_evt_tag) && dm.m.evt.which_body == PB(Event_routine_tag) &&
+                dm.m.evt.body.routine.state == RTN_ST_FAILED &&
+                dm.m.evt.body.routine.result == RTN_RES_PRECONDITION) {
+                pre_failed = true;
+            }
+        }
+    }
+    TEST_ASSERT_TRUE(pre_failed);
+}
+
+static void test_routine_nrc_and_security_gate(void) {
+    /* CADJ-53: fault-injection (ECU NRC) and 0x27 security step never replayed */
+    boot("idle");
+    pair_and_auth();
+    static uint8_t img[RTN_MAX_IMAGE];
+
+    /* 1. Write DID without extended session -> ECU returns NRC 0x7F */
+    rb_t b;
+    rb_init(&b);
+    uint8_t wr[] = {0x2E, 0x01, 0x01, 100};
+    rb_req_bytes(&b, 0x726, 0x72E, wr, 4);
+    uint32_t n = rb_build(&b, img, RTN_FLAG_MODIFIES_VEHICLE, RTN_SYS_BCM, "Bad write", NULL);
+    put_routine(img, n, "1HGCM82633ASIM001");
+
+    PB(HostMsg) *m = REQ(run_routine);
+    snprintf(m->body.run_routine.vin, 18, "1HGCM82633ASIM001");
+    memcpy(m->body.run_routine.uuid.bytes, img + 12, 16);
+    m->body.run_routine.uuid.size = 16;
+    m->body.run_routine.skip_vin_check = true;
+    TEST_ASSERT_EQUAL(PB(OK), call(m, false, 100000)->status);
+
+    bool saw_nrc = false;
+    uint32_t got_nrc = 0;
+    for (int i = 0; i < 200 && !saw_nrc; i++) {
+        tick(10000);
+        while (next_dm()) {
+            if (dm.which_m == PB(DeviceMsg_evt_tag) && dm.m.evt.which_body == PB(Event_routine_tag) &&
+                dm.m.evt.body.routine.state == RTN_ST_FAILED &&
+                dm.m.evt.body.routine.result == RTN_RES_NRC) {
+                saw_nrc = true;
+                got_nrc = dm.m.evt.body.routine.nrc;
+            }
+        }
+    }
+    TEST_ASSERT_TRUE(saw_nrc);
+    TEST_ASSERT_EQUAL(0x7F, got_nrc);
+
+    /* 2. Routine containing raw 0x27 SecurityAccess stops with RTN_RES_SECURITY */
+    rb_init(&b);
+    uint8_t sec[] = {0x27, 0x01};
+    rb_req_bytes(&b, 0x752, 0x75A, sec, 2);
+    n = rb_build(&b, img, RTN_FLAG_SECURITY_ACCESS | RTN_FLAG_MODIFIES_VEHICLE, RTN_SYS_ABS, "EPB 0x27", NULL);
+    img[12] ^= 0x55; /* distinct UUID */
+    rtn_seal(img, n);
+    put_routine(img, n, "1HGCM82633ASIM001");
+
+    m = REQ(run_routine);
+    snprintf(m->body.run_routine.vin, 18, "1HGCM82633ASIM001");
+    memcpy(m->body.run_routine.uuid.bytes, img + 12, 16);
+    m->body.run_routine.uuid.size = 16;
+    m->body.run_routine.skip_vin_check = true;
+    TEST_ASSERT_EQUAL(PB(OK), call(m, false, 100000)->status);
+
+    bool saw_sec = false;
+    for (int i = 0; i < 200 && !saw_sec; i++) {
+        tick(10000);
+        while (next_dm()) {
+            if (dm.which_m == PB(DeviceMsg_evt_tag) && dm.m.evt.which_body == PB(Event_routine_tag) &&
+                dm.m.evt.body.routine.state == RTN_ST_FAILED &&
+                dm.m.evt.body.routine.result == RTN_RES_SECURITY) {
+                saw_sec = true;
+            }
+        }
+    }
+    TEST_ASSERT_TRUE(saw_sec);
+}
+
 int main(void) {
     setenv("CA_QUIET", "1", 1);
     UNITY_BEGIN();
@@ -589,5 +763,9 @@ int main(void) {
     RUN_TEST(test_ota_bad_signature_rejected);
     RUN_TEST(test_profile_and_wifi);
     RUN_TEST(test_sim_control_and_learn);
+    RUN_TEST(test_sgw_detection_vs_silent);
+    RUN_TEST(test_routine_disconnect_aborts_and_cleans_up);
+    RUN_TEST(test_routine_live_precondition_mid_run);
+    RUN_TEST(test_routine_nrc_and_security_gate);
     return UNITY_END();
 }

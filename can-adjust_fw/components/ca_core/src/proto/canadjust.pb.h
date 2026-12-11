@@ -386,11 +386,15 @@ typedef struct _canadjust_v1_Module {
     uint32_t tx_id;
     uint32_t rx_id;
     bool ext;
+    uint32_t nrc;
+    bool blocked;
 } canadjust_v1_Module;
 
 typedef struct _canadjust_v1_Modules {
     pb_size_t modules_count;
     canadjust_v1_Module modules[48];
+    bool gateway_suspected;
+    char gateway_note[160];
 } canadjust_v1_Modules;
 
 typedef struct _canadjust_v1_ReadVinRsp {
@@ -875,8 +879,8 @@ extern "C" {
 #define canadjust_v1_RawRequest_init_default     {0, 0, 0, 0, {0, {0}}, 0}
 #define canadjust_v1_RawResult_init_default      {_canadjust_v1_Status_MIN, 0, {canadjust_v1_DiagResponse_init_default, canadjust_v1_DiagResponse_init_default, canadjust_v1_DiagResponse_init_default, canadjust_v1_DiagResponse_init_default, canadjust_v1_DiagResponse_init_default, canadjust_v1_DiagResponse_init_default, canadjust_v1_DiagResponse_init_default, canadjust_v1_DiagResponse_init_default}}
 #define canadjust_v1_ScanModules_init_default    {0}
-#define canadjust_v1_Module_init_default         {0, 0, 0}
-#define canadjust_v1_Modules_init_default        {0, {canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default}}
+#define canadjust_v1_Module_init_default         {0, 0, 0, 0, 0}
+#define canadjust_v1_Modules_init_default        {0, {canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default, canadjust_v1_Module_init_default}, 0, ""}
 #define canadjust_v1_ReadVinRsp_init_default     {""}
 #define canadjust_v1_Dtc_init_default            {0, 0, 0, 0, ""}
 #define canadjust_v1_ReadDtc_init_default        {0, 0, 0, 0}
@@ -948,8 +952,8 @@ extern "C" {
 #define canadjust_v1_RawRequest_init_zero        {0, 0, 0, 0, {0, {0}}, 0}
 #define canadjust_v1_RawResult_init_zero         {_canadjust_v1_Status_MIN, 0, {canadjust_v1_DiagResponse_init_zero, canadjust_v1_DiagResponse_init_zero, canadjust_v1_DiagResponse_init_zero, canadjust_v1_DiagResponse_init_zero, canadjust_v1_DiagResponse_init_zero, canadjust_v1_DiagResponse_init_zero, canadjust_v1_DiagResponse_init_zero, canadjust_v1_DiagResponse_init_zero}}
 #define canadjust_v1_ScanModules_init_zero       {0}
-#define canadjust_v1_Module_init_zero            {0, 0, 0}
-#define canadjust_v1_Modules_init_zero           {0, {canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero}}
+#define canadjust_v1_Module_init_zero            {0, 0, 0, 0, 0}
+#define canadjust_v1_Modules_init_zero           {0, {canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero, canadjust_v1_Module_init_zero}, 0, ""}
 #define canadjust_v1_ReadVinRsp_init_zero        {""}
 #define canadjust_v1_Dtc_init_zero               {0, 0, 0, 0, ""}
 #define canadjust_v1_ReadDtc_init_zero           {0, 0, 0, 0}
@@ -1145,7 +1149,11 @@ extern "C" {
 #define canadjust_v1_Module_tx_id_tag            1
 #define canadjust_v1_Module_rx_id_tag            2
 #define canadjust_v1_Module_ext_tag              3
+#define canadjust_v1_Module_nrc_tag              4
+#define canadjust_v1_Module_blocked_tag          5
 #define canadjust_v1_Modules_modules_tag         1
+#define canadjust_v1_Modules_gateway_suspected_tag 2
+#define canadjust_v1_Modules_gateway_note_tag    3
 #define canadjust_v1_ReadVinRsp_vin_tag          1
 #define canadjust_v1_Dtc_code_tag                1
 #define canadjust_v1_Dtc_status_tag              2
@@ -1642,12 +1650,16 @@ X(a, STATIC,   SINGULAR, BOOL,     include_29bit,     1)
 #define canadjust_v1_Module_FIELDLIST(X, a) \
 X(a, STATIC,   SINGULAR, UINT32,   tx_id,             1) \
 X(a, STATIC,   SINGULAR, UINT32,   rx_id,             2) \
-X(a, STATIC,   SINGULAR, BOOL,     ext,               3)
+X(a, STATIC,   SINGULAR, BOOL,     ext,               3) \
+X(a, STATIC,   SINGULAR, UINT32,   nrc,               4) \
+X(a, STATIC,   SINGULAR, BOOL,     blocked,           5)
 #define canadjust_v1_Module_CALLBACK NULL
 #define canadjust_v1_Module_DEFAULT NULL
 
 #define canadjust_v1_Modules_FIELDLIST(X, a) \
-X(a, STATIC,   REPEATED, MESSAGE,  modules,           1)
+X(a, STATIC,   REPEATED, MESSAGE,  modules,           1) \
+X(a, STATIC,   SINGULAR, BOOL,     gateway_suspected,   2) \
+X(a, STATIC,   SINGULAR, STRING,   gateway_note,      3)
 #define canadjust_v1_Modules_CALLBACK NULL
 #define canadjust_v1_Modules_DEFAULT NULL
 #define canadjust_v1_Modules_modules_MSGTYPE canadjust_v1_Module
@@ -2195,8 +2207,8 @@ extern const pb_msgdesc_t canadjust_v1_DeviceMsg_msg;
 #define canadjust_v1_LearnFetch_size             6
 #define canadjust_v1_ListRoutines_size           19
 #define canadjust_v1_ModeChanged_size            2
-#define canadjust_v1_Module_size                 14
-#define canadjust_v1_Modules_size                768
+#define canadjust_v1_Module_size                 22
+#define canadjust_v1_Modules_size                1316
 #define canadjust_v1_OpenPairing_size            6
 #define canadjust_v1_OtaBegin_size               139
 #define canadjust_v1_OtaChunk_size               2057

@@ -40,8 +40,15 @@ shape Ecu
   tx: number
   rx: number
   ext: bool
+  blocked: bool
+  nrc: string
   name: string
   address: string
+
+shape ScanReply
+  gatewaySuspected: bool
+  gatewayNote: string
+  modules: Ecu[]
 
 shape Code
   key: string
@@ -85,7 +92,7 @@ component ScannerScreen
   mutation vehicle as shape Vehicle
   mutation vpic as shape VpicDecode
   mutation readiness as shape ReadinessReply
-  mutation ecus as shape Ecu[]
+  mutation ecus as shape ScanReply
   mutation codes as shape CodesReply
   mutation cleared as shape Reply then afterClear
   mutation defined as shape Reply then afterDefine
@@ -96,7 +103,8 @@ component ScannerScreen
   resource polling = pollList(floor(tick / 3)) as shape PolledPid[] else empty() transient
   derive v = match vehicle { case some(x) => x, case none => Vehicle(ok=false, error="", vin="", valid=false, maker="", year="") }
   derive r = match readiness { case some(x) => x, case none => ReadinessReply(ok=false, error="", mil=false, dtcCount=0, compression=false, monitors=[]) }
-  derive moduleList = match ecus { case some(x) => x, case none => [] }
+  derive scanResult = match ecus { case some(x) => x, case none => ScanReply(gatewaySuspected=false, gatewayNote="", modules=[]) }
+  derive moduleList = scanResult.modules
   derive codeReply = match codes { case some(x) => x, case none => CodesReply(ok=true, error="", codes=[]) }
   derive freezeRows = match freeze { case some(x) => x, case none => [] }
   derive pidOptions = match supported { case some(x) => x, case none => [] }
@@ -213,6 +221,10 @@ component ScannerScreen
               row gap=6 align-items="center"
                 input type="checkbox" switch checked=include29 change=set29 aria-label="Include 29-bit addressing"
                 text "Include 29-bit" class=Dim
+            if scanResult.gatewaySuspected
+              column gap=4 padding=10 border="1px solid tint.warn" border-radius=6 testId="sgw-notice"
+                text "Security gateway (SGW) detected" font-weight=600 color="tint.warn"
+                text scanResult.gatewayNote class=Dim
             row gap=12 flex-wrap="wrap" align-items="flex-start"
               column flex="0 1 260px" min-width=0 gap=2
                 button press=pickObd testId="ecu-obd" background-color=(ecuTx == 0 ? "surface.chip" : "transparent") justify-content="flex-start"
@@ -220,8 +232,11 @@ component ScannerScreen
                 for m in moduleList key=m.key
                   button press=pickEcu(m.tx, m.rx, m.ext, m.name) testId=`ecu-${m.key}` background-color=(ecuTx == m.tx ? "surface.chip" : "transparent") justify-content="flex-start"
                     column align-items="flex-start"
-                      text m.name
-                      text m.address class=Mono color="text.dim"
+                      row gap=6 align-items="center"
+                        text m.name
+                        if m.blocked
+                          Chip(label="SGW blocked", tone="warn")
+                      text (m.nrc != "" ? `${m.address} · ${m.nrc}` : m.address) class=Mono color="text.dim"
               column flex="1 1 400px" min-width=0 gap=8
                 row gap=8 align-items="center" flex-wrap="wrap"
                   text ecuName font-weight=600 flex=1

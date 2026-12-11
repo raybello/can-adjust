@@ -2,7 +2,7 @@
 // record a scan tool's procedure, analyze it into steps, edit, compile to
 // RTN1, upload; sign/verify .cadj packages; browse the community catalog.
 import {
-  analyze, buildPackage, decodeBatch, toCandump, type CadjPackage, CATALOG_BASE, compile, describe, flagText, FLAG, type Frame, fromHex, Mode, newAuthorKey, parseCatalog,
+  analyze, buildPackage, classifyRoutineSafety, decodeBatch, toCandump, type CadjPackage, CATALOG_BASE, compile, describe, flagText, FLAG, type Frame, fromHex, Mode, newAuthorKey, parseCatalog,
   readHeader, type RoutineSource, sha256, type Step, SYSTEMS, type SystemName, toHex, verifyPackage,
 } from '../core/index.ts';
 import type { Sources, Store, Storage } from '../app.contract.d.ts';
@@ -89,10 +89,14 @@ export const routineSources: Pick<
     if (!vin) return [];
     const r = await client().routines(vin);
     const local = await readJson<Record<string, string>>(storage, `${LIB}/index.json`, {});
-    return r.routines.map((x) => ({
-      uuid: hexUuid(x.uuid), name: x.name, system: SYSTEMS[x.system] ?? 'OTHER', flags: flagChips(x.flags), security: (x.flags & FLAG.SECURITY_ACCESS) !== 0,
-      modifies: (x.flags & FLAG.MODIFIES_VEHICLE) !== 0, size: x.size, vin: x.vin || vin, local: !!local[hexUuid(x.uuid)],
-    }));
+    return r.routines.map((x) => {
+      const system = SYSTEMS[x.system] ?? 'OTHER';
+      const safety = classifyRoutineSafety({ name: x.name, system, flags: x.flags });
+      return {
+        uuid: hexUuid(x.uuid), name: x.name, system, flags: flagChips(x.flags), security: safety.securityAccess,
+        modifies: safety.modifiesVehicle, safetyCritical: safety.safetyCritical, size: x.size, vin: x.vin || vin, local: !!local[hexUuid(x.uuid)],
+      };
+    });
   },
 
   runRoutineOn: async ([vin, uuid, skipVin]) => {
