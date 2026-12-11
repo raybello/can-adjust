@@ -1,0 +1,63 @@
+name: ble-desktop
+on:
+  push:
+    paths:
+      - "can-adjust_app/native/ble-desktop/**"
+      - "can-adjust_app/packages/core/test/ble-desktop.test.ts"
+      - ".github/workflows/ble-desktop.yml"
+  pull_request:
+    paths:
+      - "can-adjust_app/native/ble-desktop/**"
+      - "can-adjust_app/packages/core/test/ble-desktop.test.ts"
+      - ".github/workflows/ble-desktop.yml"
+  workflow_dispatch:
+
+jobs:
+  prebuilt:
+    name: "ble-desktop (${{ matrix.os }})"
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+            shell: bash
+          - os: windows-2022
+            target: x86_64-pc-windows-msvc
+            shell: pwsh
+          - os: macos-14
+            target: aarch64-apple-darwin
+            shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.4.2 }
+      - name: Install Linux BlueZ / D-Bus headers
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libdbus-1-dev pkg-config
+      - name: Rust unit tests
+        working-directory: can-adjust_app/native/ble-desktop
+        run: cargo test --locked
+      - name: Build prebuilt cdylib & Exact package (Unix)
+        if: runner.os != 'Windows'
+        working-directory: can-adjust_app/native/ble-desktop
+        run: ./scripts/build-prebuilt.sh --target ${{ matrix.target }}
+      - name: Build prebuilt cdylib & Exact package (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: can-adjust_app/native/ble-desktop
+        run: ./scripts/build-prebuilt.ps1 -Target ${{ matrix.target }}
+      - name: Install @canadjust/core dependencies
+        working-directory: can-adjust_app
+        run: bun install --frozen-lockfile --filter @canadjust/core
+      - name: Verify live Bun FFI dlopen against prebuilt cdylib
+        working-directory: can-adjust_app/packages/core
+        run: bun test test/ble-desktop.test.ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: canadjust-ble-${{ matrix.target }}
+          path: can-adjust_app/native/ble-desktop/dist
