@@ -1,7 +1,7 @@
 // Scanner: the device is the tester (vehicle side). VIN, readiness, modules
 // and their trouble codes, freeze frame, clear with confirmation, live PIDs.
 use Live, Reply, Opt, Kv, replyText, replyFailed, linkReady from "../shapes.contract"
-use Card, Heading, Empty, Chip, KvList, Dim, Mono, Panel from "../parts.contract"
+use Card, Heading, Empty, Chip, KvList, Dim, Mono, Panel, BtnPrimary, BtnSecondary, BtnDanger, BtnIcon from "../parts.contract"
 
 shape Vehicle
   ok: bool
@@ -179,7 +179,7 @@ component ScannerScreen
             column flex="1 1 320px" min-width=0
               Card(title="Vehicle")
                 row gap=8 align-items="center" flex-wrap="wrap"
-                  button press=readVin buttonStyle="filled" disabled=pending(vehicle) testId="read-vin"
+                  button press=readVin class=BtnPrimary disabled=pending(vehicle) testId="read-vin"
                     text (pending(vehicle) ? "Reading…" : "Read VIN")
                   row gap=6 align-items="center"
                     input type="checkbox" switch checked=online change=setOnline aria-label="Decode online with NHTSA vPIC" testId="vpic-online"
@@ -194,14 +194,14 @@ component ScannerScreen
                     if v.year != ""
                       Chip(label=`model year ${v.year}`, tone="")
                   if online
-                    button press=lookup disabled=pending(vpic) testId="vpic"
+                    button press=lookup disabled=pending(vpic) testId="vpic" class=BtnSecondary
                       text (pending(vpic) ? "Looking up…" : "Look up with NHTSA")
                     if decoded.error != ""
                       text decoded.error color="tint.warn" font-size=12
                     KvList(rows=vpicRows(decoded))
             column flex="1 1 320px" min-width=0
               Card(title="Readiness monitors")
-                button press=readMonitors disabled=pending(readiness) testId="read-readiness"
+                button press=readMonitors disabled=pending(readiness) testId="read-readiness" class=BtnSecondary
                   text (pending(readiness) ? "Reading…" : "Read readiness")
                 if r.error != ""
                   text r.error color="tint.bad" font-size=12
@@ -216,7 +216,7 @@ component ScannerScreen
                       text (m.complete ? "complete" : "incomplete") color=(m.complete ? "tint.ok" : "tint.warn") testId=`mon-${m.name}`
           Card(title="Modules and trouble codes")
             row gap=8 align-items="center" flex-wrap="wrap"
-              button press=scan disabled=pending(ecus) testId="scan-modules"
+              button press=scan disabled=pending(ecus) testId="scan-modules" class=BtnPrimary
                 text (pending(ecus) ? "Scanning…" : "Scan modules")
               row gap=6 align-items="center"
                 input type="checkbox" switch checked=include29 change=set29 aria-label="Include 29-bit addressing"
@@ -244,7 +244,7 @@ component ScannerScreen
                     for k in [0, 1, 2] key=k
                       button role="radio" aria-checked=(kind == k) press=pickKind(k) testId=`dtc-kind-${k}`
                         text (k == 0 ? "Stored" : k == 1 ? "Pending" : "Permanent")
-                  button commandfor="confirm-clear" command="show-modal" destructive=true testId="clear-open"
+                  button commandfor="confirm-clear" command="show-modal" destructive=true testId="clear-open" class=BtnDanger
                     text "Clear codes"
                 if pending(codes)
                   text "Reading codes…" class=Dim
@@ -268,21 +268,21 @@ component ScannerScreen
           row gap=12 flex-wrap="wrap" align-items="flex-start"
             column flex="1 1 320px" min-width=0
               Card(title="Freeze frame")
-                button press=readFreeze disabled=pending(freeze) testId="read-freeze"
+                button press=readFreeze disabled=pending(freeze) testId="read-freeze" class=BtnSecondary
                   text (pending(freeze) ? "Reading…" : "Read freeze frame")
                 KvList(rows=freezeRows)
             column flex="1 1 420px" min-width=0
               Card(title="Live data (OBD-II PIDs)")
                 row gap=8 align-items="center" flex-wrap="wrap"
-                  button press=loadPids disabled=pending(supported) testId="load-pids"
+                  button press=loadPids disabled=pending(supported) testId="load-pids" class=BtnSecondary
                     text (pending(supported) ? "Asking…" : "Supported PIDs")
                   row role="radiogroup" aria-label="Poll interval"
                     for n in [100, 250, 1000] key=n
                       button role="radio" aria-checked=(interval == n) press=pickInterval(n)
                         text `${n} ms`
-                  button press=startPoll disabled=(pids.length == 0) buttonStyle="filled" testId="poll-start"
+                  button press=startPoll disabled=(pids.length == 0) class=BtnPrimary testId="poll-start"
                     text "Poll"
-                  button press=stopPoll testId="poll-stop"
+                  button press=stopPoll testId="poll-stop" class=BtnSecondary
                     text "Stop"
                 row gap=4 flex-wrap="wrap"
                   for o in pidOptions key=o.value

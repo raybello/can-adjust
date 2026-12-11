@@ -3,7 +3,7 @@
 // optionally give it a Wi-Fi network. Pairing is always possible over any link;
 // the device decides whether its pairing window is open.
 use Live, Reply, replyText, replyFailed, transportLabel from "../shapes.contract"
-use Card, Chip, Heading, Empty, Dim, Mono, Panel from "../parts.contract"
+use Card, Chip, Heading, Empty, Dim, Mono, Panel, BtnPrimary, BtnSecondary, BtnDanger from "../parts.contract"
 use browseServices, LocalServices, localNetworkStatus, LocalNetworkStatus from "@exact/local-network"
 use serialStatus, SerialStatus, attachedPorts, getPorts, requestPort, SerialPortRecord, open as openSerial, SerialOpened from "@exact/serial"
 
@@ -126,7 +126,7 @@ component ConnectScreen
               if live.sim
                 Chip(label="Simulator", tone="info")
               row flex=1
-              button press=disconnect testId="disconnect"
+              button press=disconnect testId="disconnect" class=BtnSecondary
                 text "Disconnect"
             if live.error != ""
               text live.error color="tint.bad" font-size=12 testId="link-error"
@@ -145,7 +145,7 @@ component ConnectScreen
                 text "Bluetooth only"
             text (profile == "connected" ? "The device may join your Wi-Fi network and download firmware updates itself. Bluetooth stays available." : "The Wi-Fi radio never starts. Firmware updates are pushed from this app over Bluetooth.") class=Dim
             row gap=8
-              button press=pair buttonStyle="filled" disabled=pending(paired) testId="pair"
+              button press=pair class=BtnPrimary disabled=pending(paired) testId="pair"
                 text (pending(paired) ? "Pairing…" : "Pair")
             if replyText(paired) != ""
               text replyText(paired) color=(replyFailed(paired) ? "tint.bad" : "tint.ok") testId="pair-reply"
@@ -158,12 +158,12 @@ component ConnectScreen
               row gap=8 align-items="center" padding="4px 0" border-bottom="1px solid line"
                 text n.ssid flex=1 testId=`wifi-${n.ssid}`
                 text `priority ${n.priority}` class=Dim
-                button press=forgetWifi(n.ssid) aria-label=`Forget ${n.ssid}` destructive=true
+                button press=forgetWifi(n.ssid) aria-label=`Forget ${n.ssid}` destructive=true class=BtnDanger
                   text "Forget"
             if nets.length == 0
               text "No networks configured." class=Dim
             row gap=8 align-items="center" flex-wrap="wrap"
-              button press=scanWifi disabled=pending(scannedWifi) testId="wifi-scan"
+              button press=scanWifi disabled=pending(scannedWifi) testId="wifi-scan" class=BtnSecondary
                 text (pending(scannedWifi) ? "Scanning…" : "Scan from the device")
               for w in wifiScan key=w.ssid
                 button press=pickSsid(w.ssid) class=Mono
@@ -171,7 +171,7 @@ component ConnectScreen
             row gap=8 flex-wrap="wrap"
               input value=ssid input=editSsid placeholder="Network name (SSID)" aria-label="SSID" testId="wifi-ssid" flex="1 1 12rem" min-width=0
               input type="password" value=psk input=editPsk placeholder="Password" aria-label="Wi-Fi password" testId="wifi-psk" flex="1 1 12rem" min-width=0 autocomplete="off"
-              button press=addWifi disabled=(ssid.trim() == "") testId="wifi-add"
+              button press=addWifi disabled=(ssid.trim() == "") testId="wifi-add" class=BtnPrimary
                 text "Add network"
             if replyText(wifiAdded) != ""
               text replyText(wifiAdded) color=(replyFailed(wifiAdded) ? "tint.bad" : "tint.ok")
@@ -181,7 +181,7 @@ component ConnectScreen
           column flex="1 1 280px" min-width=0
             Card(title="Bluetooth")
               row gap=8 align-items="center"
-                button press=toggleScan testId="ble-scan"
+                button press=toggleScan testId="ble-scan" class=BtnPrimary
                   text (scanning ? "Stop scanning" : "Scan")
                 if scanning
                   text (ble.adapter == "on" ? "Looking for can-adjust devices…" : ble.adapter == "unavailable" ? "Bluetooth is not available on this platform build." : `Bluetooth is ${ble.adapter}.`) class=Dim testId="ble-status"
@@ -189,14 +189,14 @@ component ConnectScreen
                 row gap=8 align-items="center" padding="4px 0" border-bottom="1px solid line"
                   text d.name class=Mono flex=1
                   text `${d.rssi} dBm` class=Dim
-                  button press=connectBle(d.id, d.name) testId=`ble-${d.name}`
+                  button press=connectBle(d.id, d.name) testId=`ble-${d.name}` class=BtnPrimary
                     text "Connect"
           column flex="1 1 280px" min-width=0
             Card(title="Wi-Fi / network")
               for s in found.services key=s.name
                 row gap=8 align-items="center" padding="4px 0" border-bottom="1px solid line"
                   text s.name class=Mono flex=1
-                  button press=connectLan(s.name) testId=`lan-${s.name}`
+                  button press=connectLan(s.name) testId=`lan-${s.name}` class=BtnPrimary
                     text "Connect"
               if not lan.available
                 text "Network discovery isn't available here; enter the device's address (shown in Device → Connectivity, or ca-xxxxxx.local)." class=Dim
@@ -204,9 +204,9 @@ component ConnectScreen
                 text "Local Network access is off for this app. Turn it on in System Settings → Privacy & Security → Local Network, or enter an address." color="tint.warn" font-size=12
               row gap=8
                 input value=url input=editUrl submit=connectUrl placeholder="ws://ca-xxxxxx.local:8730/v1" aria-label="Device address" testId="ws-url" flex=1 min-width=0 class=Mono
-                button press=connectUrl testId="ws-connect"
+                button press=connectUrl testId="ws-connect" class=BtnPrimary
                   text "Connect"
-              button press=connectSim testId="connect-sim"
+              button press=connectSim testId="connect-sim" class=BtnSecondary
                 text "Simulator on this computer"
           column flex="1 1 280px" min-width=0
             Card(title="USB")
@@ -219,9 +219,9 @@ component ConnectScreen
                     for p in ports key=p.id
                       option p.name value=p.id
                 else
-                  button press=choosePort testId="serial-choose"
+                  button press=choosePort testId="serial-choose" class=BtnSecondary
                     text "Choose port…"
-                button press=openPort testId="serial-open"
+                button press=openPort testId="serial-open" class=BtnSecondary
                   text "Connect over USB"
                 if serialError != ""
                   text serialError color="tint.bad" font-size=12
@@ -235,7 +235,7 @@ component ConnectScreen
               text k.deviceId class=Mono testId=`known-${k.deviceId}`
               Chip(label=transportLabel(k.transport), tone="")
               text k.when class=Dim flex=1
-              button press=reconnect(k.transport, k.target, k.name) disabled=(k.transport == "serial") testId=`reconnect-${k.deviceId}`
+              button press=reconnect(k.transport, k.target, k.name) disabled=(k.transport == "serial") testId=`reconnect-${k.deviceId}` class=BtnPrimary
                 text "Connect"
-              button press=forget(k.deviceId) destructive=true testId=`forget-${k.deviceId}`
+              button press=forget(k.deviceId) destructive=true testId=`forget-${k.deviceId}` class=BtnDanger
                 text "Forget"
