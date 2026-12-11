@@ -1,0 +1,11 @@
+{
+  "name": "@canadjust/ble-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Exact native-module package for can-adjust desktop BLE (btleplug prebuilt cdylib + std-only Rust shim)",
+  "license": "MIT",
+  "files": [
+    "exact.json",
+    "shim/lib.rs"
+  ]
+}

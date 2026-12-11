@@ -107,22 +107,298 @@ export function dtcStatus(s: number): string[] {
   return bits.filter((_, i) => s & (1 << i));
 }
 
+/** Standard OBD-II (5-char, e.g. P0300/U0100/C0035/B0001) or UDS 24-bit (e.g. B1000-11) DTC code pattern. */
+export const DTC_CODE_RE = /^[PCBU][0-9A-F]{4}(-[0-9A-F]{2})?$/;
+
+export function normalizeDtcCode(code: string): string {
+  return code.trim().toUpperCase();
+}
+
+export function isValidDtcCode(code: string): boolean {
+  return DTC_CODE_RE.test(normalizeDtcCode(code));
+}
+
+export interface DtcImportResult {
+  entries: Record<string, string>;
+  imported: number;
+  skipped: number;
+  errors: string[];
+}
+
+export interface DtcLookupResult {
+  code: string;
+  description: string;
+  source: "user" | "bundled";
+}
+
+function collectDtcEntry(
+  rawCode: unknown,
+  rawDesc: unknown,
+  label: string,
+  entries: Record<string, string>,
+  errors: string[],
+): boolean {
+  if (typeof rawCode !== "string" || typeof rawDesc !== "string") {
+    errors.push(`${label}: code and description must be strings`);
+    return false;
+  }
+  const code = normalizeDtcCode(rawCode);
+  const desc = rawDesc.trim();
+  if (!isValidDtcCode(code)) {
+    errors.push(`${label}: invalid DTC code "${rawCode.trim()}"`);
+    return false;
+  }
+  if (!desc) {
+    errors.push(`${label}: empty description for ${code}`);
+    return false;
+  }
+  entries[code] = desc;
+  return true;
+}
+
 /**
- * DTC description lookup. `library` is the JSON object { "P0301": "...", ... }
- * (bundled with the apps); user definitions override and extend it.
+ * Parse a user-supplied JSON DTC dictionary.
+ * Accepts:
+ * - flat object: `{ "P0300": "Random/Multiple Cylinder Misfire Detected" }`
+ * - wrapped object: `{ "codes": { ... } }` or `{ "dtc": { ... } }` or `{ "entries": [...] }`
+ * - array of objects: `[ { "code": "P0300", "description": "..." } ]`
+ */
+export function parseDtcJson(text: string): DtcImportResult {
+  const cleaned = text.replace(/^\uFEFF/, "").trim();
+  const parsed: unknown = JSON.parse(cleaned);
+  const entries: Record<string, string> = {};
+  const errors: string[] = [];
+  let skipped = 0;
+
+  const consumeArray = (arr: unknown[]) => {
+    arr.forEach((item, idx) => {
+      if (!item || typeof item !== "object" || Array.isArray(item)) {
+        errors.push(`item ${idx}: expected object with code and description`);
+        skipped++;
+        return;
+      }
+      const rec = item as Record<string, unknown>;
+      const rawCode = rec.code ?? rec.dtc;
+      const rawDesc = rec.description ?? rec.text ?? rec.desc;
+      if (!collectDtcEntry(rawCode, rawDesc, `item ${idx}`, entries, errors)) skipped++;
+    });
+  };
+
+  const consumeRecord = (rec: Record<string, unknown>) => {
+    for (const [k, v] of Object.entries(rec)) {
+      if (!collectDtcEntry(k, v, `key "${k}"`, entries, errors)) skipped++;
+    }
+  };
+
+  if (Array.isArray(parsed)) {
+    consumeArray(parsed);
+  } else if (parsed && typeof parsed === "object") {
+    const obj = parsed as Record<string, unknown>;
+    if (Array.isArray(obj.entries)) {
+      consumeArray(obj.entries);
+    } else if (Array.isArray(obj.codes)) {
+      consumeArray(obj.codes);
+    } else if (obj.codes && typeof obj.codes === "object" && !Array.isArray(obj.codes)) {
+      consumeRecord(obj.codes as Record<string, unknown>);
+    } else if (obj.dtc && typeof obj.dtc === "object" && !Array.isArray(obj.dtc)) {
+      consumeRecord(obj.dtc as Record<string, unknown>);
+    } else {
+      consumeRecord(obj);
+    }
+  } else {
+    throw new Error("DTC JSON must be an object or array");
+  }
+
+  return { entries, imported: Object.keys(entries).length, skipped, errors };
+}
+
+function parseCsvRow(line: string): string[] {
+  const fields: string[] = [];
+  let cur = "";
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i]!;
+    if (inQuotes) {
+      if (ch === '"') {
+        if (line[i + 1] === '"') {
+          cur += '"';
+          i++;
+        } else {
+          inQuotes = false;
+        }
+      } else {
+        cur += ch;
+      }
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ",") {
+      fields.push(cur);
+      cur = "";
+    } else {
+      cur += ch;
+    }
+  }
+  fields.push(cur);
+  return fields;
+}
+
+/**
+ * Parse a user-supplied CSV DTC dictionary (`code,description`).
+ * Supports RFC 4180 quoting, UTF-8 BOM, `#` comment lines, and optional header rows.
+ */
+export function parseDtcCsv(text: string): DtcImportResult {
+  const cleaned = text.replace(/^\uFEFF/, "");
+  const lines = cleaned.split(/\r?\n/);
+  const entries: Record<string, string> = {};
+  const errors: string[] = [];
+  let skipped = 0;
+  let sawDataRow = false;
+
+  lines.forEach((rawLine, idx) => {
+    const line = rawLine.trim();
+    if (!line || line.startsWith("#")) return;
+    const cols = parseCsvRow(rawLine);
+    const col0 = (cols[0] ?? "").trim();
+    const col1 = (cols[1] ?? "").trim();
+
+    if (!sawDataRow && /^(code|dtc|trouble[_\s-]?code)$/i.test(col0)) {
+      sawDataRow = true;
+      return;
+    }
+    sawDataRow = true;
+
+    if (cols.length < 2) {
+      errors.push(`line ${idx + 1}: expected "code,description"`);
+      skipped++;
+      return;
+    }
+    if (!collectDtcEntry(col0, col1, `line ${idx + 1}`, entries, errors)) skipped++;
+  });
+
+  return { entries, imported: Object.keys(entries).length, skipped, errors };
+}
+
+/** Auto-detect JSON or CSV and parse a user-supplied DTC library file. */
+export function parseDtcLibrary(text: string, format?: "json" | "csv"): DtcImportResult {
+  const fmt = format ?? (/^\s*[\[{]/.test(text.replace(/^\uFEFF/, "")) ? "json" : "csv");
+  return fmt === "json" ? parseDtcJson(text) : parseDtcCsv(text);
+}
+
+function csvEscape(value: string): string {
+  return /[",\r\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
+}
+
+/**
+ * DTC description lookup. `library` is an optional bundled JSON object
+ * `{ "P0301": "...", ... }` (empty `{}` in distributable builds); user
+ * definitions always take precedence over bundled entries.
  */
 export class DtcDatabase {
+  private readonly bundled = new Map<string, string>();
   private user = new Map<string, string>();
-  constructor(private readonly library: Record<string, string> = {}) {}
+
+  constructor(library: Record<string, string> = {}) {
+    for (const [k, v] of Object.entries(library)) {
+      const code = normalizeDtcCode(k);
+      const desc = typeof v === "string" ? v.trim() : "";
+      if (isValidDtcCode(code) && desc) this.bundled.set(code, desc);
+    }
+  }
+
   define(code: string, text: string): void {
-    this.user.set(code.toUpperCase(), text);
+    const c = normalizeDtcCode(code);
+    if (!isValidDtcCode(c)) throw new Error(`Invalid DTC code "${code}"`);
+    const desc = text.trim();
+    if (!desc) {
+      this.user.delete(c);
+    } else {
+      this.user.set(c, desc);
+    }
   }
+
+  remove(code: string): boolean {
+    return this.user.delete(normalizeDtcCode(code));
+  }
+
+  clearUser(): void {
+    this.user.clear();
+  }
+
+  importUser(entries: Record<string, string>, options?: { replace?: boolean }): DtcImportResult {
+    const validated: Record<string, string> = {};
+    const errors: string[] = [];
+    let skipped = 0;
+    for (const [k, v] of Object.entries(entries)) {
+      if (!collectDtcEntry(k, v, `key "${k}"`, validated, errors)) skipped++;
+    }
+    if (options?.replace) this.user.clear();
+    for (const [k, v] of Object.entries(validated)) this.user.set(k, v);
+    return { entries: validated, imported: Object.keys(validated).length, skipped, errors };
+  }
+
+  importUserText(text: string, options?: { format?: "json" | "csv"; replace?: boolean }): DtcImportResult {
+    const res = parseDtcLibrary(text, options?.format);
+    if (options?.replace) this.user.clear();
+    for (const [k, v] of Object.entries(res.entries)) this.user.set(k, v);
+    return res;
+  }
+
+  lookup(code: string): DtcLookupResult | undefined {
+    const exact = normalizeDtcCode(code);
+    const base = exact.slice(0, 5);
+    const userExact = this.user.get(exact);
+    if (userExact !== undefined) return { code: exact, description: userExact, source: "user" };
+    const userBase = this.user.get(base);
+    if (userBase !== undefined) return { code: base, description: userBase, source: "user" };
+    const bundledExact = this.bundled.get(exact);
+    if (bundledExact !== undefined) return { code: exact, description: bundledExact, source: "bundled" };
+    const bundledBase = this.bundled.get(base);
+    if (bundledBase !== undefined) return { code: base, description: bundledBase, source: "bundled" };
+    return undefined;
+  }
+
   describe(code: string): string | undefined {
-    const k = code.toUpperCase().slice(0, 5);
-    return this.user.get(code.toUpperCase()) ?? this.user.get(k) ?? this.library[k];
+    return this.lookup(code)?.description;
   }
+
+  isUserDefined(code: string): boolean {
+    return this.lookup(code)?.source === "user";
+  }
+
+  userDefinitions(): Record<string, string> {
+    const out: Record<string, string> = {};
+    for (const k of [...this.user.keys()].sort()) out[k] = this.user.get(k)!;
+    return out;
+  }
+
+  exportUserJson(): string {
+    return JSON.stringify(this.userDefinitions(), null, 2) + "\n";
+  }
+
+  exportUserCsv(): string {
+    const rows = ["code,description"];
+    for (const [code, desc] of Object.entries(this.userDefinitions())) {
+      rows.push(`${code},${csvEscape(desc)}`);
+    }
+    return rows.join("\n") + "\n";
+  }
+
+  get bundledSize(): number {
+    return this.bundled.size;
+  }
+
+  get userSize(): number {
+    return this.user.size;
+  }
+
   get size(): number {
-    return Object.keys(this.library).length + this.user.size;
+    if (this.user.size === 0) return this.bundled.size;
+    if (this.bundled.size === 0) return this.user.size;
+    let total = this.bundled.size;
+    for (const k of this.user.keys()) {
+      if (!this.bundled.has(k)) total++;
+    }
+    return total;
   }
 }
 

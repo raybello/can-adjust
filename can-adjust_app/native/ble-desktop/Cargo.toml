@@ -2,10 +2,12 @@
 name = "canadjust-ble"
 version = "0.1.0"
 edition = "2021"
+rust-version = "1.77"
 description = "can-adjust BLE link for Linux and Windows (btleplug), with a C ABI for the Exact native-module shim"
 license = "MIT"
 
 [lib]
+name = "canadjust_ble"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]

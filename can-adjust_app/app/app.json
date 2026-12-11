@@ -40,6 +40,7 @@
     }
   },
   "env": [
-    "CANADJUST_REAL_BLE"
+    "CANADJUST_REAL_BLE",
+    "CANADJUST_DISTRIBUTABLE"
   ]
 }
