@@ -11,7 +11,8 @@ import { readJson, writeJson } from './files.ts';
 export const scannerGrants = ['net.fetch https://vpic.nhtsa.dot.gov'];
 
 /** Distributable builds set CANADJUST_DISTRIBUTABLE=1 to exclude the dev-only DTC gist. */
-const DISTRIBUTABLE = (import.meta.env.CANADJUST_DISTRIBUTABLE ?? '0') === '1';
+const DISTRIBUTABLE_ENV = import.meta.env.CANADJUST_DISTRIBUTABLE ?? '0';
+const DISTRIBUTABLE = DISTRIBUTABLE_ENV === '1';
 
 const USER_DTC = 'app:/data/dtc-user.json';
 const db = new DtcDatabase(DISTRIBUTABLE ? {} : (dtcLibrary as Record<string, string>));
