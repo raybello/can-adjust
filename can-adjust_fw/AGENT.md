@@ -60,15 +60,24 @@ can-adjust/
 | Power | SY8303 buck, TLV75733 LDO |
 | Crystals | 40 MHz (ESP32-S3 and each MCP2518FD) |
 | Buttons | BOOT = GPIO0 (pairing: hold 3 s), EN |
-| CAN2 termination | being added to the schematic; firmware drives `CONFIG_CA_PIN_CAN2_TERM` (default GPIO3) |
-| Spare | GPIO3–6, I2C (SDA 1 / SCL 2), UART0 |
+| CAN2 termination | Switchable 120 Ω on **GPIO3** (`CONFIG_CA_PIN_CAN2_TERM`, default ON at boot, toggle via `ca_hal_set_can2_term` / console `term` / protocol) |
+| Spare | GPIO4–6 (GPIO3–6 on `can-adjust.net` test points; GPIO3 designated for CAN2 termination per H1), I2C (SDA 1 / SCL 2), UART0 |
 
 There are **no LEDs**: all status goes to the USB serial console and to the apps.
 The MCP2518FD main `INT` pin is not wired; INT0/INT1 are configured as TX/RX
 interrupt outputs (`IOCON.PM0 = PM1 = 0`).
 
-Dev board: **Freenove ESP32-S3-WROOM (N8R8, octal PSRAM)** runs the
-`devkit-sim` variant (emulated controllers, simulated vehicle + tool).
+### Reserved GPIOs by target
+
+| Target | Flash / PSRAM | Reserved GPIOs | Notes |
+|---|---|---|---|
+| **PCB (`ESP32-S3FH4R2`)** | 4 MB in-package flash + 2 MB **quad** PSRAM | **GPIO26–32** (SPI0/1 flash & quad PSRAM) | **GPIO33–37 are NOT reserved** for quad PSRAM (unlike octal-PSRAM modules). GPIO3–6 are brought out as spare test points, with **GPIO3** designated for switchable CAN2 termination (H1). |
+| **Devkit (`ESP32-S3-WROOM-1 N8R8`)** | 8 MB flash + 8 MB **octal** PSRAM | **GPIO26–32** (SPI flash/PSRAM) **and GPIO33–37** (octal PSRAM `SPIIO4–7` / `SPIDQS`) | Runs the `devkit-sim` variant (emulated controllers, simulated vehicle + tool). |
+
+> Rationale: Avoid the stale generic "don't use GPIO 35–42" rule. On ESP32-S3,
+> SPI0/1 occupies GPIO26–32 on all variants, and octal PSRAM additionally
+> occupies GPIO33–37 on N8R8/N16R8 modules only — not on the quad-PSRAM
+> `ESP32-S3FH4R2` used on the production PCB.
 
 ---
 
@@ -140,7 +149,7 @@ with SID 0x27 stops the VM with `RTN_RES_SECURITY` — never try to "replay" a k
 
 - Don't bridge CAN1/CAN2 in hardware or cross the isolation barrier with copper.
 - Don't add termination on CAN1 (vehicle side is terminated by the car).
-- Don't use GPIO 26–32 (in-package flash/PSRAM on FH4R2) or GPIO 33–37 (octal PSRAM on the dev kit) for user signals.
+- Don't use **GPIO26–32** on any target (in-package SPI0/1 flash + quad PSRAM on `ESP32-S3FH4R2`; SPI flash on devkit), and don't use **GPIO33–37** on the `ESP32-S3-WROOM-1 N8R8` devkit (octal PSRAM). On the `ESP32-S3FH4R2` PCB, GPIO33–37 are not reserved for PSRAM.
 - Don't change `partitions.csv` offsets without a migration plan (OTA devices in the field).
 - Don't weaken: OTA signature verification, record sealing, replay counters, the pairing window, the 0x27 stop.
 - Don't commit production signing keys. `keys/dev_ota_private.pem` is deliberately public and dev-only.

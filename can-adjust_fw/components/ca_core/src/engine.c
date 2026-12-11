@@ -742,6 +742,7 @@ int engine_create(engine_t **out, const engine_cfg_t *cfg) {
     for (int b = 0; b < CA_BUS_COUNT; b++) {
         port_t *p = &e->port[b];
         p->cfg = cfg->bus[b];
+        if (b == CA_BUS_VEHICLE) p->cfg.termination = false; /* CAN1 is never terminated */
         if (!p->cfg.nominal_bps) p->cfg.nominal_bps = 500000;
         if (!p->cfg.data_bps) p->cfg.data_bps = p->cfg.fd ? 2000000 : p->cfg.nominal_bps;
         int ir = mcp_init(&p->mcp, &cfg->spi[b], (uint8_t)b);
@@ -827,8 +828,10 @@ int engine_set_bus_cfg(engine_t *e, int b, const eng_bus_cfg_t *cfg) {
     port_t *p = &e->port[b];
     p->ab_running = false;
     p->cfg = *cfg;
+    if (b == CA_BUS_VEHICLE) p->cfg.termination = false; /* CAN1 is never terminated */
     if (!p->cfg.fd) p->cfg.data_bps = p->cfg.nominal_bps;
     int r = port_configure(e, b, &p->cfg, desired_op(e, b));
+    if (r == CA_OK && b == CA_BUS_TOOL) ca_hal_set_can2_term(p->cfg.termination);
     ca_mutex_unlock(e->mu);
     return r;
 }

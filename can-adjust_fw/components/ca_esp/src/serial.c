@@ -102,14 +102,32 @@ static void console(char *line) {
     sscanf(line, "%23s %47s", cmd, arg);
     if (!cmd[0]) return;
     if (!strcmp(cmd, "help")) {
-        out("commands: status | mode <idle|pass|learn|scanner> | pair [seconds] | clients | log <e|w|i|d> |\n"
-            "          scenario <name> | scenarios | tool <script> | fault <spec> | reboot | factory-reset\n");
+        out("commands: status | mode <idle|pass|learn|scanner> | term [on|off|status] | pair [seconds] | clients |\n"
+            "          log <e|w|i|d> | scenario <name> | scenarios | tool <script> | fault <spec> | reboot | factory-reset\n");
     } else if (!strcmp(cmd, "status")) {
         cmd_status();
     } else if (!strcmp(cmd, "mode")) {
         eng_mode_t m = !strcmp(arg, "pass") ? ENG_MODE_PASS_THROUGH : !strcmp(arg, "learn") ? ENG_MODE_LEARN
                      : !strcmp(arg, "scanner") ? ENG_MODE_SCANNER : ENG_MODE_IDLE;
         out("%s\n", ca_err_str(engine_set_mode(s_eng, m)));
+    } else if (!strcmp(cmd, "term")) {
+        if (!arg[0] || !strcmp(arg, "status")) {
+            out("can2 termination: %s\n", ca_hal_get_can2_term() ? "on" : "off");
+        } else if (!strcmp(arg, "on") || !strcmp(arg, "off")) {
+            bool en = !strcmp(arg, "on");
+            eng_bus_cfg_t c;
+            if (engine_get_bus_cfg(s_eng, CA_BUS_TOOL, &c) == CA_OK) {
+                c.termination = en;
+                int r = engine_set_bus_cfg(s_eng, CA_BUS_TOOL, &c);
+                if (r != CA_OK) out("%s\n", ca_err_str(r));
+                else out("can2 termination: %s\n", ca_hal_get_can2_term() ? "on" : "off");
+            } else {
+                ca_hal_set_can2_term(en);
+                out("can2 termination: %s\n", ca_hal_get_can2_term() ? "on" : "off");
+            }
+        } else {
+            out("usage: term [on|off|status]\n");
+        }
     } else if (!strcmp(cmd, "pair")) {
         svc_open_pairing(s_svc, arg[0] ? (uint32_t)atoi(arg) : 120);
     } else if (!strcmp(cmd, "clients")) {

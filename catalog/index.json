@@ -15,11 +15,12 @@
       "flags": 6,
       "security_access": false,
       "modifies_vehicle": true,
+      "safety_tier": "safety_critical",
       "author": "can-adjust maintainers",
-      "author_key": "jlXOp1Hee1mjrir7D5wudZL+aR9hHZ/DD6Y7kPoX90w=",
+      "author_key": "uQgEJkXmlW9tHGz44WvgRweusKWNaOUHHoljupm07eQ=",
       "verified": true,
       "created": "2026-12-07T00:53:30.519Z",
-      "sha256": "e9a7fb6e5f7648a8d661867416d5c7483f19c69463db3a36bb8af6f396e75081",
+      "sha256": "5a479624e04ac62d699b921bf18dd94ed68fa9c8980592d693f2fecee0dd82eb",
       "size": 981
     },
     {
@@ -35,11 +36,12 @@
       "flags": 6,
       "security_access": false,
       "modifies_vehicle": true,
+      "safety_tier": "service",
       "author": "can-adjust maintainers",
-      "author_key": "jlXOp1Hee1mjrir7D5wudZL+aR9hHZ/DD6Y7kPoX90w=",
+      "author_key": "uQgEJkXmlW9tHGz44WvgRweusKWNaOUHHoljupm07eQ=",
       "verified": true,
       "created": "2026-12-07T00:53:30.525Z",
-      "sha256": "678ee799dea06dcbd10a94ce5650aadda3a1f649a339a02195898212c84b1680",
+      "sha256": "51ccbdb2cbfd7659933860edae8da50d4b8d0ffdb1bfea55672ebdba77bdc7ef",
       "size": 309
     }
   ]

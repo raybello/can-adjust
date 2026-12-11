@@ -5,6 +5,7 @@
  */
 import { create, fromBinary, type MessageInitShape, toBinary } from "@bufbuild/protobuf";
 import {
+  type BusConfig,
   DeviceMsgSchema,
   type Event,
   HostMsgSchema,
@@ -22,6 +23,33 @@ import type { RecordTransport } from "./transport.ts";
 export * from "./gen/canadjust_pb.ts";
 
 export const PROTOCOL_VERSION = 1;
+
+/** H1/Q1 switchable 120-ohm CAN2 (scan-tool side) termination model helpers. */
+export interface Can2TerminationConfig {
+  bus: Bus;
+  nominalBps: number;
+  dataBps?: number;
+  fd?: boolean;
+  autoBaud?: boolean;
+  termination: boolean;
+}
+
+export function getCan2TerminationState(configs: readonly BusConfig[]): boolean {
+  const tool = configs.find((c) => c.bus === Bus.TOOL);
+  return tool ? Boolean(tool.termination) : true;
+}
+
+export function buildCan2TerminationConfig(configs: readonly BusConfig[], enable: boolean): Can2TerminationConfig {
+  const tool = configs.find((c) => c.bus === Bus.TOOL);
+  return {
+    bus: Bus.TOOL,
+    nominalBps: tool?.nominalBps || 500000,
+    dataBps: tool?.dataBps || (tool?.fd ? 2000000 : tool?.nominalBps || 500000),
+    fd: tool?.fd ?? false,
+    autoBaud: tool?.autoBaud ?? true,
+    termination: enable,
+  };
+}
 
 export class DeviceError extends Error {
   constructor(
@@ -218,6 +246,15 @@ export class DeviceClient {
   }
   setBusConfig(config: { bus: Bus; nominalBps: number; dataBps?: number; fd?: boolean; autoBaud?: boolean; termination?: boolean }) {
     return this.request({ case: "setBusConfig", value: { config } });
+  }
+  async getCan2Termination(): Promise<boolean> {
+    const cfgs = await this.busConfig();
+    return getCan2TerminationState(cfgs.buses);
+  }
+  async setCan2Termination(enable: boolean): Promise<boolean> {
+    const cfgs = await this.busConfig();
+    await this.setBusConfig(buildCan2TerminationConfig(cfgs.buses, enable));
+    return this.getCan2Termination();
   }
   setAutoPass(autoPass: boolean) {
     return this.request({ case: "setBusConfig", value: { setAutoPass: true, autoPass } });

@@ -63,13 +63,13 @@ static void engine_task(void *arg) {
 }
 
 static void service_task(void *arg) {
-    bool term = true;
+    bool term = ca_hal_get_can2_term();
     for (;;) {
         svc_poll(s_svc, (uint64_t)esp_timer_get_time());
         eng_bus_cfg_t c;
         if (engine_get_bus_cfg(s_eng, CA_BUS_TOOL, &c) == CA_OK && c.termination != term) {
             term = c.termination;
-            ca_esp_set_termination(term);
+            ca_hal_set_can2_term(term);
         }
         vTaskDelay(pdMS_TO_TICKS(5));
     }
