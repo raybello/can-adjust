@@ -20,6 +20,8 @@ jobs:
       - working-directory: can-adjust_app
         # core only: the app's @exact/* packages come from an Exact checkout (the exact job)
         run: bun install --frozen-lockfile --filter @canadjust/core
+      - working-directory: can-adjust_app
+        run: bun tools/check-exact-boundary.ts
       - working-directory: can-adjust_app/packages/core
         run: bun run typecheck
       - working-directory: can-adjust_app/packages/core
