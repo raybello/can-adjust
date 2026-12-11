@@ -67,6 +67,8 @@ typedef struct {
 
 /* Pure bit-timing calculator. Returns CA_OK or CA_ERR_INVALID. */
 int mcp_bittiming_calc(uint32_t sysclk, uint32_t bps, uint16_t sp_permille, bool data_phase, mcp_bt_t *out);
+/* Maximum safe SPI SCK frequency for a given SYSCLK (0.85 x SYSCLK/2, ERRATA-01). */
+uint32_t mcp_max_spi_hz(uint32_t sysclk_hz);
 
 /* Raw register access (used by driver, tests, and HIL checks). */
 int mcp_read(mcp_t *m, uint16_t addr, uint8_t *buf, size_t n);
@@ -74,6 +76,7 @@ int mcp_write(mcp_t *m, uint16_t addr, const uint8_t *buf, size_t n);
 int mcp_read32(mcp_t *m, uint16_t addr, uint32_t *v);
 int mcp_write32(mcp_t *m, uint16_t addr, uint32_t v);
 int mcp_read_crc(mcp_t *m, uint16_t addr, uint8_t *buf, uint8_t n); /* CA_ERR_CRC on mismatch */
+int mcp_write_crc(mcp_t *m, uint16_t addr, const uint8_t *buf, uint8_t n);
 int mcp_write_safe32(mcp_t *m, uint16_t addr, uint32_t v);
 
 int mcp_reset(mcp_t *m);

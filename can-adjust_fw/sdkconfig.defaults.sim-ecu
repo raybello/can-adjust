@@ -1,0 +1,8 @@
+# Bench vehicle (sim-ecu): runs vecu on a real MCP2518FD CAN bus (default CAN1)
+# Defaults match the can-adjust PCB (ESP32-S3FH4R2, 2 MB quad PSRAM).
+# For an octal-PSRAM devkit + external MCP2518FD, append CONFIG_SPIRAM_MODE_OCT=y.
+CONFIG_CA_VARIANT_SIM_ECU=y
+CONFIG_CA_SIM_ECU_SCENARIO="drive_cycle"
+CONFIG_CA_SIM_ECU_BUS=0
+CONFIG_SPIRAM_MODE_QUAD=y
+CONFIG_SPIRAM_SPEED_80M=y

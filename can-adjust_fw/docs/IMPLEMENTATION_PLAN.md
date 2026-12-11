@@ -88,7 +88,9 @@ Status: draft v1 · 2026-12-06 · supersedes the firmware/app sections of `AGENT
 | CAN1 INT1 (RX) / INT0 (TX) | GPIO17 / GPIO8 | U2 GPIO1/INT1, GPIO0/INT0 |
 | CAN2 (scan tool) CS | GPIO9 | U3 MCP2518FD |
 | CAN2 INT1 (RX) / INT0 (TX) | GPIO14 / GPIO7 | U3 GPIO1/INT1, GPIO0/INT0 |
-| Spare | GPIO3–6, I2C SDA=GPIO1 / SCL=GPIO2 | unused (reserved) |
+| CAN2 termination (H1) | GPIO3 | Switchable 120 Ω termination (`CONFIG_CA_PIN_CAN2_TERM`, default ON at boot) |
+| Spare | GPIO4–6 (GPIO3–6 on netlist test points), I2C SDA=GPIO1 / SCL=GPIO2 | unused (reserved) |
+| Reserved (flash/PSRAM) | PCB (`ESP32-S3FH4R2`, quad PSRAM): GPIO26–32; Devkit (`WROOM-1 N8R8`, octal PSRAM): GPIO26–32 & GPIO33–37 | GPIO33–37 are NOT reserved on quad-PSRAM FH4R2 |
 | Console / flashing | USB D−/D+ (GPIO19/20), UART0 | USB-Serial-JTAG primary |
 | Buttons | GPIO0 (BOOT, SW2), CHIP_PU (EN, SW1) | BOOT is reused at runtime as the **pairing button** |
 

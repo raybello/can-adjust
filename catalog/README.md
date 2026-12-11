@@ -14,13 +14,18 @@ onto your device per vehicle.
    `bun can-adjust_app/packages/core/src/cli.ts package …`). Packages are signed
    with your author key (Ed25519). Keep that key: updates must be signed by it.
 3. Add it under `routines/<make>/<short-slug>.cadj` with a manifest that has:
-   * `description` — what the routine does and any preconditions
-     (engine off, vehicle on a lift, brake fluid topped up…);
-   * `make`, and `model` / `years` / `vin_pattern` where known.
+   * `author` and `created` (ISO-8601 timestamp) for provenance;
+   * `description` — what the routine does (at least 10 characters);
+   * `make`, and `model` / `years` / `vin_pattern` where known;
+   * `safety` (required for `MODIFIES_VEHICLE` and all brake/EPB routines):
+     * `tier`: `"read_only"`, `"service"`, or `"safety_critical"` (brake/EPB routines must be `"safety_critical"`);
+     * `preconditions`: non-empty list of explicit preconditions (e.g. engine off, vehicle on a lift, brake fluid topped up);
+     * `cleanup_steps`: non-empty list of cleanup steps (and `source.steps` must include a `"cleanup"` op);
+     * `warning`: human-readable warning text (at least 20 characters).
 4. Run `bun can-adjust_app/packages/core/src/cli.ts catalog index catalog` and
-   commit the regenerated `index.json`.
-5. Open a pull request. CI verifies every signature, every RTN1 image and that
-   the index is current.
+   `bun catalog/validate.ts`, then commit the regenerated `index.json`.
+5. Open a pull request. CI verifies every signature, safety policy metadata,
+   every RTN1 image and that the index is current.
 
 ## Safety
 

@@ -102,10 +102,11 @@ struct svc {
     size_t ota_sig_len;
     mbedtls_sha256_context ota_ctx;
     const char *ota_pem;
-    /* routine upload */
+    /* routine upload & active owner */
     FILE *put_f;
     char put_path[192];
     uint32_t put_total, put_off;
+    uint32_t rtn_link_id;
 };
 
 /* ================================================================ helpers */
@@ -825,6 +826,7 @@ static void h_run_routine(svc_t *s, svc_link_t *l, uint32_t id, const PB(RunRout
     const char *why = r == CA_ERR_STATE ? "routine was recorded on a different vehicle (VIN mismatch)"
                       : r == CA_ERR_BUSY ? "busy: disconnect the scan tool or wait for the current job" : NULL;
     if (r) return rsp_err(s, l, id, r, why);
+    s->rtn_link_id = l->id;
     h_ok(s, l, id, CA_OK);
 }
 
@@ -1284,11 +1286,35 @@ static void job_response(svc_t *s, const eng_evt_t *ev, const uint8_t *pl, int n
     switch (p->kind) {
     case K_SCAN: {
         r->which_body = PB(Response_modules_tag);
+        int blocked_cnt = 0;
+        int accessible_non_obd = 0;
+        int obd_cnt = 0;
         for (int o = 0; o + 10 <= n && r->body.modules.modules_count < 48; o += 10) {
             PB(Module) *m = &r->body.modules.modules[r->body.modules.modules_count++];
             m->tx_id = ca_rd_u32le(pl + o);
             m->rx_id = ca_rd_u32le(pl + o + 4);
             m->ext = pl[o + 8];
+            m->nrc = pl[o + 9];
+            m->blocked = (m->nrc == 0x33);
+            bool is_obd = (!m->ext && m->tx_id >= 0x7E0 && m->tx_id <= 0x7E7) ||
+                          (m->ext && (m->rx_id & 0x1FFFFF00u) == 0x18DAF100u &&
+                           ((m->rx_id & 0xFFu) == 0x10u || (m->rx_id & 0xFFu) == 0x18u));
+            if (m->blocked) blocked_cnt++;
+            else if (is_obd) obd_cnt++;
+            else accessible_non_obd++;
+        }
+        if (blocked_cnt > 0) {
+            r->body.modules.gateway_suspected = true;
+            snprintf(r->body.modules.gateway_note, sizeof r->body.modules.gateway_note,
+                     "Security gateway (SGW) detected: %d non-OBD module%s returned NRC 0x33 (access denied). "
+                     "OBD-II remains available; connect behind the gateway for full UDS access.",
+                     blocked_cnt, blocked_cnt == 1 ? "" : "s");
+        } else if (obd_cnt > 0 && accessible_non_obd == 0) {
+            r->body.modules.gateway_suspected = true;
+            snprintf(r->body.modules.gateway_note, sizeof r->body.modules.gateway_note,
+                     "Only OBD-II powertrain module%s responded (0x7E8+). A security gateway (SGW) may be "
+                     "blocking non-OBD module access from the OBD port.",
+                     obd_cnt == 1 ? "" : "s");
         }
         break;
     }
@@ -1405,6 +1431,8 @@ static void engine_events(svc_t *s) {
             break;
         }
         case ENG_EV_ROUTINE: {
+            if (ev.rtn.state == RTN_ST_DONE || ev.rtn.state == RTN_ST_FAILED || ev.rtn.state == RTN_ST_ABORTED)
+                s->rtn_link_id = 0;
             PB(Event) *e = evt_begin(s);
             e->which_body = PB(Event_routine_tag);
             PB(RoutineEvent) *r = &e->body.routine;
@@ -1541,11 +1569,20 @@ svc_link_t *svc_link_open(svc_t *s, ca_transport_t t, svc_send_fn send, void *tc
 
 void svc_link_close(svc_t *s, svc_link_t *l) {
     if (!l) return;
+    bool abort_rtn = false;
     ca_mutex_lock(s->mu);
     CA_LOGI(TAG, "link %u closed", (unsigned)l->id);
+    if (s->rtn_link_id && s->rtn_link_id == l->id) {
+        s->rtn_link_id = 0;
+        abort_rtn = true;
+    }
     memset(&l->sess, 0, sizeof l->sess);
     l->used = false;
     ca_mutex_unlock(s->mu);
+    if (abort_rtn) {
+        CA_LOGW(TAG, "client disconnected mid-routine; aborting and running cleanup");
+        engine_routine_abort_reason(s->eng, "client disconnected mid-routine");
+    }
 }
 
 void svc_open_pairing(svc_t *s, uint32_t seconds) {

@@ -14,6 +14,7 @@ shape RoutineRow
   flags: string[]
   security: bool
   modifies: bool
+  safetyCritical: bool
   size: number
   vin: string
   local: bool
@@ -30,7 +31,9 @@ component FunctionsScreen
   state chosenName = ""
   state chosenSecurity = false
   state chosenModifies = false
+  state chosenSafetyCritical = false
   state understood = false
+  state safetyConfirmed = false
   state skipVin = false
   resource vehicles = deviceVehicles(live.deviceId, live.routine.state) when linkReady(live) as shape VehicleRow[] else empty()
   resource list = deviceRoutines(vin, live.routine.state) when linkReady(live) and vin != "" as shape RoutineRow[] else empty()
@@ -50,11 +53,15 @@ component FunctionsScreen
     chosenName = r.name
     chosenSecurity = r.security
     chosenModifies = r.modifies
+    chosenSafetyCritical = r.safetyCritical
     understood = false
+    safetyConfirmed = false
   action close
     chosen = ""
   action setUnderstood(b: bool)
     understood = b
+  action setSafetyConfirmed(b: bool)
+    safetyConfirmed = b
   action setSkip(b: bool)
     skipVin = b
   action run
@@ -79,6 +86,13 @@ component FunctionsScreen
       scroll flex=1 min-width=0 min-height=0
         column gap=12 padding=16
           Heading(title="Functions", detail="Procedures learned from a scan tool or installed from packages, stored on the device per vehicle. They run without the scan tool.")
+          if live.routine.active
+            row gap=10 align-items="center" padding=10 border="1px solid tint.bad" border-radius=6 testId="active-routine-abort"
+              column flex=1 min-width=0 gap=2
+                text "Routine active on vehicle" font-weight=600 color="tint.bad"
+                text `${live.routine.text} (${live.routine.progress}%)` class=Dim
+              button press=abort destructive=true testId="abort-banner"
+                text "Abort now"
           if not linkReady(live)
             Empty(title="No device connected", message="Connect a device to see its routines.")
           else
@@ -103,6 +117,8 @@ component FunctionsScreen
                   column flex="1 1 14rem" min-width=0 gap=4
                     text r.name font-weight=600
                     row gap=4 flex-wrap="wrap"
+                      if r.safetyCritical
+                        Chip(label="Safety-critical", tone="bad")
                       if r.modifies
                         Chip(label="Modifies vehicle", tone="warn")
                       if r.security
@@ -126,6 +142,10 @@ component FunctionsScreen
             column gap=4 padding=10 border="1px solid tint.bad" border-radius=6 testId="security-note"
               text "Stops at SecurityAccess (0x27)" font-weight=600 color="tint.bad"
               text "This procedure unlocks a module with a seed and key. The module sends a new seed every time, so a recorded key cannot work. The routine runs up to that step, then stops and returns every module to its default session." class=Dim
+          if chosenSafetyCritical
+            column gap=4 padding=10 border="1px solid tint.bad" border-radius=6 testId="safety-critical-note"
+              text "Safety-critical brake / EPB procedure" font-weight=600 color="tint.bad"
+              text "Verify wheel chocks and that the vehicle is stationary. Live preconditions (speed = 0, engine state) are checked before and during the run. Abort or disconnect immediately stops tester present and sends 0x10 01 to every touched module." class=Dim
           if chosenModifies
             column gap=4 padding=10 border="1px solid tint.warn" border-radius=6
               text "Changes how the vehicle behaves" font-weight=600 color="tint.warn"
@@ -133,11 +153,15 @@ component FunctionsScreen
           row gap=8 align-items="center"
             input type="checkbox" checked=understood change=setUnderstood aria-label="I understand" testId="understood"
             text "I understand and the vehicle is safe to work on"
+          if chosenSafetyCritical
+            row gap=8 align-items="center"
+              input type="checkbox" checked=safetyConfirmed change=setSafetyConfirmed aria-label="Safety-critical preconditions confirmed" testId="safety-confirmed"
+              text "Brakes/EPB safe: wheels chocked, vehicle stationary, ready to abort"
           row gap=8 align-items="center"
             input type="checkbox" switch checked=skipVin change=setSkip aria-label="Skip the VIN check"
             text "Skip the VIN check" class=Dim
           row gap=8
-            button press=run buttonStyle="filled" disabled=(not understood or live.routine.active) testId="run"
+            button press=run buttonStyle="filled" disabled=(not understood or (chosenSafetyCritical and not safetyConfirmed) or live.routine.active) testId="run"
               text "Run"
             button press=abort destructive=true disabled=(not live.routine.active) testId="abort"
               text "Abort"

@@ -209,14 +209,108 @@ describe("routine learning", () => {
   });
 });
 
+describe("CAN2 termination helpers", () => {
+  test("reads default-on state and builds toggle payload preserving bus settings", async () => {
+    const { Bus, buildCan2TerminationConfig, getCan2TerminationState } = await import("../src/client.ts");
+    // Defaults to true if tool bus config is absent
+    expect(getCan2TerminationState([])).toBe(true);
+    const configs = [
+      { bus: Bus.VEHICLE, nominalBps: 500000, dataBps: 2000000, fd: true, autoBaud: false, termination: false },
+      { bus: Bus.TOOL, nominalBps: 250000, dataBps: 2000000, fd: true, autoBaud: false, termination: true },
+    ] as any;
+    expect(getCan2TerminationState(configs)).toBe(true);
+    const offCfg = buildCan2TerminationConfig(configs, false);
+    expect(offCfg).toEqual({
+      bus: Bus.TOOL,
+      nominalBps: 250000,
+      dataBps: 2000000,
+      fd: true,
+      autoBaud: false,
+      termination: false,
+    });
+    configs[1].termination = false;
+    expect(getCan2TerminationState(configs)).toBe(false);
+    expect(buildCan2TerminationConfig(configs, true).termination).toBe(true);
+  });
+});
+
 describe("catalog", () => {
   test("repository catalog verifies and its index is current", async () => {
-    const { buildIndex, serializeIndex } = await import("../src/catalog.ts");
+    const { buildIndex, serializeIndex, validateCatalog } = await import("../src/catalog.ts");
     const { readFileSync } = await import("node:fs");
     const dir = new URL("../../../../catalog", import.meta.url).pathname;
     const { index, errors } = buildIndex(dir);
     expect(errors).toEqual([]);
     expect(index.count).toBeGreaterThanOrEqual(2);
     expect(readFileSync(`${dir}/index.json`, "utf8")).toBe(serializeIndex(index));
+    const res = validateCatalog(dir);
+    expect(res.ok).toBe(true);
+    expect(res.errors).toEqual([]);
+  });
+
+  test("safety policy validator accepts valid and rejects unsigned, missing-provenance, and unsafe/unclassified routines", async () => {
+    const { validateCatalogPackage } = await import("../src/catalog.ts");
+    const a = analyze(transcript());
+    const key = newAuthorKey();
+    const absSrc = { name: "ABS brake bleed", system: "ABS" as const, flags: a.flags, steps: a.steps };
+    const absImg = compile(absSrc);
+    const validSafety = {
+      tier: "safety_critical" as const,
+      preconditions: ["Vehicle stationary on lift", "Brake fluid reservoir topped up"],
+      cleanup_steps: ["Return ABS module to default session", "Verify firm brake pedal"],
+      warning: "Safety-critical brake bleed routine: verify firm brake pedal before driving.",
+    };
+    const validMeta = {
+      description: "Bleeds all four ABS hydraulic channels on a stationary vehicle.",
+      author: "test-author",
+      make: "TestMake",
+      safety: validSafety,
+    };
+
+    // Valid safety_critical brake routine passes
+    const validPkg = buildPackage(absImg, absSrc, validMeta, key.secret);
+    expect(validateCatalogPackage(validPkg).manifest.safety?.tier).toBe("safety_critical");
+
+    // Unsigned / missing signature is rejected
+    const unsigned = { ...validPkg, signature: { alg: "ed25519" as const, pub: "", sig: "" } };
+    expect(() => validateCatalogPackage(unsigned)).toThrow(/signature/i);
+    const noSig = { ...validPkg, signature: undefined as any };
+    expect(() => validateCatalogPackage(noSig)).toThrow(/signature/i);
+
+    // Provenance checks: missing author / invalid created timestamp
+    const badAuthor = buildPackage(absImg, absSrc, { ...validMeta, author: " " }, key.secret);
+    expect(() => validateCatalogPackage(badAuthor)).toThrow(/provenance.*author/i);
+    const badCreated = buildPackage(absImg, absSrc, { ...validMeta, created: "not-a-date" }, key.secret);
+    expect(() => validateCatalogPackage(badCreated)).toThrow(/provenance.*created/i);
+
+    // Unclassified (missing safety metadata) MODIFIES_VEHICLE / brake routine is rejected
+    const noSafety = buildPackage(absImg, absSrc, { ...validMeta, safety: undefined }, key.secret);
+    expect(() => validateCatalogPackage(noSafety)).toThrow(/manifest\.safety/i);
+
+    // Brake/EPB routine classified only as 'service' instead of 'safety_critical' is rejected
+    const wrongTier = buildPackage(absImg, absSrc, { ...validMeta, safety: { ...validSafety, tier: "service" } }, key.secret);
+    expect(() => validateCatalogPackage(wrongTier)).toThrow(/safety_critical/);
+
+    // Missing preconditions, cleanup_steps, or short warning is rejected
+    const noPre = buildPackage(absImg, absSrc, { ...validMeta, safety: { ...validSafety, preconditions: [] } }, key.secret);
+    expect(() => validateCatalogPackage(noPre)).toThrow(/preconditions/);
+    const noCleanupMeta = buildPackage(absImg, absSrc, { ...validMeta, safety: { ...validSafety, cleanup_steps: [] } }, key.secret);
+    expect(() => validateCatalogPackage(noCleanupMeta)).toThrow(/cleanup_steps/);
+    const shortWarn = buildPackage(absImg, absSrc, { ...validMeta, safety: { ...validSafety, warning: "Careful" } }, key.secret);
+    expect(() => validateCatalogPackage(shortWarn)).toThrow(/warning/);
+
+    // Missing executable cleanup step in source.steps is rejected
+    const noCleanupSrc = { ...absSrc, steps: absSrc.steps.filter((s) => s.op !== "cleanup") };
+    const noCleanupImg = compile(noCleanupSrc);
+    const noCleanupPkg = buildPackage(noCleanupImg, noCleanupSrc, validMeta, key.secret);
+    expect(() => validateCatalogPackage(noCleanupPkg)).toThrow(/cleanup.*source\.steps/i);
+
+    // Non-brake MODIFIES_VEHICLE routine passes with tier = 'service', fails with 'read_only'
+    const bcmSrc = { name: "Oil life reset", system: "BCM" as const, flags: a.flags, steps: a.steps };
+    const bcmImg = compile(bcmSrc);
+    const bcmValid = buildPackage(bcmImg, bcmSrc, { ...validMeta, safety: { ...validSafety, tier: "service" } }, key.secret);
+    expect(validateCatalogPackage(bcmValid).manifest.safety?.tier).toBe("service");
+    const bcmReadOnly = buildPackage(bcmImg, bcmSrc, { ...validMeta, safety: { ...validSafety, tier: "read_only" } }, key.secret);
+    expect(() => validateCatalogPackage(bcmReadOnly)).toThrow(/read_only/);
   });
 });

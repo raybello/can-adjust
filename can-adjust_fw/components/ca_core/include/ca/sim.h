@@ -37,6 +37,7 @@ typedef struct {
     bool abs_fault;      /* ABS DTC + warning */
     bool broadcast;      /* background traffic */
     uint32_t nominal_bps, data_bps;
+    bool sgw;            /* security gateway blocks non-OBD UDS access with NRC 0x33 */
 } sim_vehicle_cfg_t;
 
 sim_vehicle_t *sim_vehicle_create(vbus_t *bus, const sim_vehicle_cfg_t *cfg);

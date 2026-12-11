@@ -78,7 +78,7 @@ static void console_line(char *line) {
     sscanf(line, "%31s %63s", cmd, arg);
     if (!cmd[0]) return;
     if (!strcmp(cmd, "help")) {
-        printf("status | mode <idle|pass|learn|scanner> | scenario <name> | scenarios | tool <script> | fault <spec> | pair [s] | quit\n");
+        printf("status | mode <idle|pass|learn|scanner> | term [on|off|status] | scenario <name> | scenarios | tool <script> | fault <spec> | pair [s] | quit\n");
     } else if (!strcmp(cmd, "status")) {
         char b[512];
         svc_status_line(g_svc, b, sizeof b);
@@ -89,6 +89,24 @@ static void console_line(char *line) {
         eng_mode_t m = !strcmp(arg, "pass") ? ENG_MODE_PASS_THROUGH : !strcmp(arg, "learn") ? ENG_MODE_LEARN
                      : !strcmp(arg, "scanner") ? ENG_MODE_SCANNER : ENG_MODE_IDLE;
         printf("%s\n", ca_err_str(engine_set_mode(g_eng, m)));
+    } else if (!strcmp(cmd, "term")) {
+        if (!arg[0] || !strcmp(arg, "status")) {
+            printf("can2 termination: %s\n", ca_hal_get_can2_term() ? "on" : "off");
+        } else if (!strcmp(arg, "on") || !strcmp(arg, "off")) {
+            bool en = !strcmp(arg, "on");
+            eng_bus_cfg_t c;
+            if (engine_get_bus_cfg(g_eng, CA_BUS_TOOL, &c) == CA_OK) {
+                c.termination = en;
+                int r = engine_set_bus_cfg(g_eng, CA_BUS_TOOL, &c);
+                if (r != CA_OK) printf("%s\n", ca_err_str(r));
+                else printf("can2 termination: %s\n", ca_hal_get_can2_term() ? "on" : "off");
+            } else {
+                ca_hal_set_can2_term(en);
+                printf("can2 termination: %s\n", ca_hal_get_can2_term() ? "on" : "off");
+            }
+        } else {
+            printf("usage: term [on|off|status]\n");
+        }
     } else if (!strcmp(cmd, "scenario")) {
         printf("%s\n", ca_err_str(sim_world_set_scenario(&g_world, arg)));
     } else if (!strcmp(cmd, "scenarios")) {
@@ -144,6 +162,7 @@ int main(int argc, char **argv) {
     for (int b = 0; b < 2; b++) {
         ec.bus[b].nominal_bps = 500000;
         ec.bus[b].auto_baud = true;
+        ec.bus[b].termination = (b == CA_BUS_TOOL);
     }
     ec.auto_pass = true;
     if (engine_create(&g_eng, &ec)) return 1;

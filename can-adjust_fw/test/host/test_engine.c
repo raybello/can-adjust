@@ -471,9 +471,46 @@ static void test_bus_off_event(void) {
     TEST_ASSERT_TRUE(off);
 }
 
+static void test_can2_termination_policy_and_toggle(void) {
+    /* H1/Q1 default-on policy at boot before any setter is invoked */
+    TEST_ASSERT_TRUE(ca_hal_get_can2_term());
+
+    /* Direct HAL runtime toggle */
+    ca_hal_set_can2_term(false);
+    TEST_ASSERT_FALSE(ca_hal_get_can2_term());
+    ca_hal_set_can2_term(true);
+    TEST_ASSERT_TRUE(ca_hal_get_can2_term());
+
+    /* Engine bus config drives the HAL on CAN2 (TOOL), never on CAN1 (VEHICLE) */
+    boot("idle", false, false, 500000);
+    eng_bus_cfg_t tool_cfg = {0};
+    TEST_ASSERT_EQUAL(CA_OK, engine_get_bus_cfg(eng, CA_BUS_TOOL, &tool_cfg));
+    tool_cfg.termination = false;
+    TEST_ASSERT_EQUAL(CA_OK, engine_set_bus_cfg(eng, CA_BUS_TOOL, &tool_cfg));
+    TEST_ASSERT_FALSE(ca_hal_get_can2_term());
+    TEST_ASSERT_EQUAL(CA_OK, engine_get_bus_cfg(eng, CA_BUS_TOOL, &tool_cfg));
+    TEST_ASSERT_FALSE(tool_cfg.termination);
+
+    tool_cfg.termination = true;
+    TEST_ASSERT_EQUAL(CA_OK, engine_set_bus_cfg(eng, CA_BUS_TOOL, &tool_cfg));
+    TEST_ASSERT_TRUE(ca_hal_get_can2_term());
+    TEST_ASSERT_EQUAL(CA_OK, engine_get_bus_cfg(eng, CA_BUS_TOOL, &tool_cfg));
+    TEST_ASSERT_TRUE(tool_cfg.termination);
+
+    /* CAN1 (vehicle side) must never enable termination */
+    eng_bus_cfg_t veh_cfg = {0};
+    TEST_ASSERT_EQUAL(CA_OK, engine_get_bus_cfg(eng, CA_BUS_VEHICLE, &veh_cfg));
+    veh_cfg.termination = true;
+    TEST_ASSERT_EQUAL(CA_OK, engine_set_bus_cfg(eng, CA_BUS_VEHICLE, &veh_cfg));
+    TEST_ASSERT_EQUAL(CA_OK, engine_get_bus_cfg(eng, CA_BUS_VEHICLE, &veh_cfg));
+    TEST_ASSERT_FALSE(veh_cfg.termination);
+    TEST_ASSERT_TRUE(ca_hal_get_can2_term());
+}
+
 int main(void) {
     setenv("CA_QUIET", "1", 1);
     UNITY_BEGIN();
+    RUN_TEST(test_can2_termination_policy_and_toggle);
     RUN_TEST(test_autobaud_500k);
     RUN_TEST(test_autobaud_250k);
     RUN_TEST(test_autobaud_fd);

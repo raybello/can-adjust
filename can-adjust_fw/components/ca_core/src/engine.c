@@ -87,6 +87,7 @@ struct engine {
     struct {
         uint32_t tx, rx;
         bool ext;
+        uint8_t nrc;
     } found[48];
     int nfound;
 
@@ -549,7 +550,10 @@ static void scan_check(engine_t *e, const ca_frame_t *f) {
     if (f->flags & CA_F_TX) return;
     bool ext = f->flags & CA_F_EXT;
     if (ext != e->scan_ext_phase || f->len < 3 || (f->data[0] >> 4) != 0) return;
-    if (!(f->data[1] == 0x7E || (f->data[1] == 0x7F && f->data[2] == 0x3E))) return;
+    bool pos = (f->data[1] == 0x7E);
+    bool neg = (f->data[1] == 0x7F && f->data[2] == 0x3E);
+    if (!pos && !neg) return;
+    uint8_t nrc = (neg && f->len >= 4) ? f->data[3] : 0;
     for (int i = 0; i < e->scan_batch_n; i++) {
         uint32_t tx = e->scan_batch[i];
         if (diag_resp_for_req(tx, ext) != f->id) continue;
@@ -559,6 +563,7 @@ static void scan_check(engine_t *e, const ca_frame_t *f) {
             e->found[e->nfound].tx = tx;
             e->found[e->nfound].rx = f->id;
             e->found[e->nfound].ext = ext;
+            e->found[e->nfound].nrc = nrc;
             e->nfound++;
         }
         return;
@@ -566,7 +571,8 @@ static void scan_check(engine_t *e, const ca_frame_t *f) {
 }
 
 static void scan_poll(engine_t *e) {
-    if (!e->scanning || e->now < e->scan_deadline || e->port[CA_BUS_VEHICLE].txn) return;
+    if (!e->scanning || e->now < e->scan_deadline) return;
+    if (e->port[CA_BUS_VEHICLE].txn && e->now < e->scan_deadline + 200000u) return;
     bool exhausted = e->scan_ext_phase ? e->scan_next > 0xFF : e->scan_next > 0xF7;
     if (exhausted && !e->scan_ext_phase && e->scan_include_29) {
         e->scan_ext_phase = true;
@@ -584,7 +590,7 @@ static void scan_poll(engine_t *e) {
         ca_wr_u32le(out + o, e->found[i].tx);
         ca_wr_u32le(out + o + 4, e->found[i].rx);
         out[o + 8] = e->found[i].ext;
-        out[o + 9] = 0;
+        out[o + 9] = e->found[i].nrc;
         o += 10;
     }
     eng_evt_t ev = {0};
@@ -742,6 +748,7 @@ int engine_create(engine_t **out, const engine_cfg_t *cfg) {
     for (int b = 0; b < CA_BUS_COUNT; b++) {
         port_t *p = &e->port[b];
         p->cfg = cfg->bus[b];
+        if (b == CA_BUS_VEHICLE) p->cfg.termination = false; /* CAN1 is never terminated */
         if (!p->cfg.nominal_bps) p->cfg.nominal_bps = 500000;
         if (!p->cfg.data_bps) p->cfg.data_bps = p->cfg.fd ? 2000000 : p->cfg.nominal_bps;
         int ir = mcp_init(&p->mcp, &cfg->spi[b], (uint8_t)b);
@@ -827,8 +834,10 @@ int engine_set_bus_cfg(engine_t *e, int b, const eng_bus_cfg_t *cfg) {
     port_t *p = &e->port[b];
     p->ab_running = false;
     p->cfg = *cfg;
+    if (b == CA_BUS_VEHICLE) p->cfg.termination = false; /* CAN1 is never terminated */
     if (!p->cfg.fd) p->cfg.data_bps = p->cfg.nominal_bps;
     int r = port_configure(e, b, &p->cfg, desired_op(e, b));
+    if (r == CA_OK && b == CA_BUS_TOOL) ca_hal_set_can2_term(p->cfg.termination);
     ca_mutex_unlock(e->mu);
     return r;
 }
@@ -952,12 +961,16 @@ int engine_routine_input(engine_t *e, uint32_t choice) {
     return r;
 }
 
-int engine_routine_abort(engine_t *e) {
+int engine_routine_abort_reason(engine_t *e, const char *reason) {
     ca_mutex_lock(e->mu);
     int r = rtn_vm_active(&e->vm) ? CA_OK : CA_ERR_STATE;
-    rtn_vm_abort(&e->vm);
+    rtn_vm_abort_reason(&e->vm, reason);
     ca_mutex_unlock(e->mu);
     return r;
+}
+
+int engine_routine_abort(engine_t *e) {
+    return engine_routine_abort_reason(e, NULL);
 }
 
 int engine_send(engine_t *e, int b, const ca_frame_t *f) {

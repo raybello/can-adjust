@@ -52,7 +52,17 @@ idf.py -B build-devkit -D SDKCONFIG=build-devkit/sdkconfig \
 idf.py -B build-devkit -p /dev/cu.usbmodemXXXX flash monitor
 # the can-adjust PCB
 idf.py -B build-pcb -D SDKCONFIG=build-pcb/sdkconfig -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.pcb" build
+# bench vehicle (runs vecu on a real MCP2518FD bus, default CAN1, scenario drive_cycle)
+idf.py -B build-sim-ecu -D SDKCONFIG=build-sim-ecu/sdkconfig \
+       -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.sim-ecu" build
+idf.py -B build-sim-ecu -p /dev/cu.usbmodemXXXX flash monitor
 ```
+
+> **`sim-ecu` hardware note:** `sdkconfig.defaults.sim-ecu` targets a second
+> `can-adjust` PCB (2 MB quad PSRAM) running `vecu` on CAN1. To run on an
+> octal-PSRAM dev kit wired to an external MCP2518FD + transceiver, override
+> `CONFIG_SPIRAM_MODE_OCT=y` (and pin map / `CONFIG_CA_SIM_ECU_SCENARIO` in
+> `menuconfig` if needed).
 
 > **First boot burns one eFuse key block** (BLOCK_KEY5) to derive the NVS
 > encryption key that protects Wi-Fi credentials and pairing keys. This is
@@ -69,7 +79,7 @@ tools/.venv/bin/python tools/ca_client.py --ws ws://ca-xxxxxx.local:8730/v1 stat
 tools/.venv/bin/python tools/ca_client.py --serial /dev/cu.usbmodemXXXX status
 ```
 
-Serial console commands: `help status mode pair clients log scenario scenarios tool fault reboot factory-reset`.
+Serial console commands: `help status mode term pair clients log scenario scenarios tool fault reboot factory-reset`.
 
 ## Layout
 

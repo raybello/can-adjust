@@ -279,6 +279,14 @@ describe("configuration", () => {
     expect(r.nominalBps).toBe(500000);
   }, 20000);
 
+  test("CAN2 switchable 120-ohm termination default-on and runtime toggle", async () => {
+    expect(await c.getCan2Termination()).toBe(true);
+    expect(await c.setCan2Termination(false)).toBe(false);
+    expect(await c.getCan2Termination()).toBe(false);
+    expect(await c.setCan2Termination(true)).toBe(true);
+    expect(await c.getCan2Termination()).toBe(true);
+  }, 15000);
+
   test("profile + encrypted Wi-Fi credentials", async () => {
     await c.setProfile(2 /* BT only */);
     await expect(c.addWifi("HomeNetwork", "secret-pass")).rejects.toBeInstanceOf(DeviceError);

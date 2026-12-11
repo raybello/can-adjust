@@ -12,6 +12,7 @@
 #include "ca/engine.h"
 #include "ca/service.h"
 #include "ca/sim.h"
+#include "ca/sim_ecu.h"
 #include "ca_esp/ca_esp.h"
 #include "driver/gpio.h"
 #include "esp_app_desc.h"
@@ -27,11 +28,33 @@
 #define VARIANT "pcb"
 #elif CONFIG_CA_VARIANT_PCB_SIM
 #define VARIANT "pcb-sim"
+#elif CONFIG_CA_VARIANT_SIM_ECU
+#define VARIANT "sim-ecu"
 #else
 #define VARIANT "devkit-sim"
 #endif
 
 TaskHandle_t g_engine_task;
+#if CONFIG_CA_VARIANT_SIM_ECU
+static sim_ecu_t s_sim_ecu;
+static ca_platform_t s_plat;
+
+static void sim_ecu_task(void *arg) {
+    (void)arg;
+    uint64_t last_log = 0;
+    for (;;) {
+        ulTaskNotifyTake(pdTRUE, 1);
+        uint64_t now = (uint64_t)esp_timer_get_time();
+        sim_ecu_poll(&s_sim_ecu, now);
+        if (now - last_log >= 5000000ull) {
+            last_log = now;
+            CA_LOGI(TAG, "sim-ecu: rx=%u tx=%u drop=%u tec=%u rec=%u", (unsigned)s_sim_ecu.rx_from_bus,
+                    (unsigned)s_sim_ecu.tx_to_bus, (unsigned)s_sim_ecu.txq_dropped, (unsigned)s_sim_ecu.mcp.stats.tec,
+                    (unsigned)s_sim_ecu.mcp.stats.rec);
+        }
+    }
+}
+#else
 static engine_t *s_eng;
 static svc_t *s_svc;
 static ca_platform_t s_plat;
@@ -63,13 +86,13 @@ static void engine_task(void *arg) {
 }
 
 static void service_task(void *arg) {
-    bool term = true;
+    bool term = ca_hal_get_can2_term();
     for (;;) {
         svc_poll(s_svc, (uint64_t)esp_timer_get_time());
         eng_bus_cfg_t c;
         if (engine_get_bus_cfg(s_eng, CA_BUS_TOOL, &c) == CA_OK && c.termination != term) {
             term = c.termination;
-            ca_esp_set_termination(term);
+            ca_hal_set_can2_term(term);
         }
         vTaskDelay(pdMS_TO_TICKS(5));
     }
@@ -89,6 +112,7 @@ static void button_task(void *arg) {
         }
     }
 }
+#endif /* !CONFIG_CA_VARIANT_SIM_ECU */
 
 void app_main(void) {
     esp_err_t e = nvs_flash_init();
@@ -102,6 +126,23 @@ void app_main(void) {
     ca_esp_platform_init(&s_plat, app->version, VARIANT);
     CA_LOGI(TAG, "can-adjust %s (%s) device %s", app->version, VARIANT, s_plat.device_id);
 
+#if CONFIG_CA_VARIANT_SIM_ECU
+    mcp_spi_t spi[CA_BUS_COUNT];
+    ESP_ERROR_CHECK(ca_esp_spi_init(spi) == CA_OK ? ESP_OK : ESP_FAIL);
+    ca_esp_int_init(NULL);
+    ca_esp_set_termination(CONFIG_CA_SIM_ECU_BUS == CA_BUS_TOOL);
+    int sr = sim_ecu_init(&s_sim_ecu, &spi[CONFIG_CA_SIM_ECU_BUS], (uint8_t)CONFIG_CA_SIM_ECU_BUS,
+                          CONFIG_CA_SIM_ECU_SCENARIO, 40000000u, (uint64_t)esp_timer_get_time());
+    if (sr != CA_OK) {
+        CA_LOGE(TAG, "sim-ecu start failed (%d)", sr);
+        return;
+    }
+    xTaskCreatePinnedToCore(sim_ecu_task, "sim_ecu", 8192, NULL, 20, &g_engine_task, 1);
+    vTaskDelay(pdMS_TO_TICKS(2000));
+    if (s_sim_ecu.ready && s_sim_ecu.mcp.ready) ca_esp_ota_mark_valid();
+    else CA_LOGE(TAG, "sim-ecu self-test failed: image stays pending");
+    return;
+#else
     engine_cfg_t ec = {0};
     for (int b = 0; b < CA_BUS_COUNT; b++) {
         ec.bus[b].nominal_bps = 500000;
@@ -149,4 +190,5 @@ void app_main(void) {
     engine_status(s_eng, &st);
     if (st.bus[0].up && st.bus[1].up) ca_esp_ota_mark_valid();
     else CA_LOGE(TAG, "self-test failed (CAN controllers not up): image stays pending, rollback on next reset");
+#endif /* !CONFIG_CA_VARIANT_SIM_ECU */
 }

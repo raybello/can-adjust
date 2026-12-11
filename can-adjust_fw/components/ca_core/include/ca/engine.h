@@ -137,6 +137,7 @@ int engine_pid_poll(engine_t *e, uint32_t tx_id, bool ext, const uint8_t *pids, 
 int engine_routine_start(engine_t *e, const uint8_t *img, uint32_t len, const char *vin, uint64_t token);
 int engine_routine_input(engine_t *e, uint32_t choice);
 int engine_routine_abort(engine_t *e);
+int engine_routine_abort_reason(engine_t *e, const char *reason);
 int engine_send(engine_t *e, int bus, const ca_frame_t *f);
 
 void engine_status(engine_t *e, eng_status_t *st);

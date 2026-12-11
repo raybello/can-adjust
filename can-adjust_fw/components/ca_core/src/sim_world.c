@@ -19,7 +19,8 @@
 #define MAX_BACKLOG_US 1000000u
 #endif
 
-#define VEH(ext, fd_, drv, absf, nb, db) {ext, fd_, drv, absf, true, nb, db}
+#define VEH(ext, fd_, drv, absf, nb, db) {ext, fd_, drv, absf, true, nb, db, false}
+#define VEH_SGW(ext, fd_, drv, absf, nb, db) {ext, fd_, drv, absf, true, nb, db, true}
 
 static const sim_scenario_t k_scenarios[] = {
     {"idle", "Parked car, engine idling, no scan tool", VEH(false, false, false, false, 500000, 0), false, 0, 0, 0, false},
@@ -35,6 +36,7 @@ static const sim_scenario_t k_scenarios[] = {
     {"ext29", "29-bit diagnostic addressing (18DAxxF1)", VEH(true, false, false, false, 500000, 0), false, 0, 0, 0, false},
     {"baud250", "Vehicle bus at 250 kbit/s", VEH(false, false, false, false, 250000, 0), false, 0, 0, 0, false},
     {"bus_errors", "Noisy vehicle bus (30% frames corrupted)", VEH(false, false, false, false, 500000, 0), false, 0, 0, 300, false},
+    {"sgw", "Security gateway (SGW) blocks non-OBD UDS access (NRC 0x33)", VEH_SGW(false, false, false, false, 500000, 0), false, 0, 0, 0, false},
     {"silent", "No traffic on either bus", VEH(false, false, false, false, 500000, 0), false, 0, 0, 0, true},
 };
 
