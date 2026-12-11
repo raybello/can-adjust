@@ -56,9 +56,18 @@ bun exact.mjs mac --run                         # macOS
 DEVELOPMENT_TEAM=<team> bun exact.mjs ios --device --run   # iPhone
 ```
 
-**Signing.** A revoked Apple Development certificate in the keychain makes the macOS
-app fail to launch (`spctl`: `CSSMERR_TP_CERT_REVOKED`); remove it, or build with
-`EXACT_IDENTITY=-` (ad-hoc) for local runs. An iPhone build needs development profiles
+**Signing & XProtect (macOS).** A revoked Apple Development certificate in the keychain makes the macOS
+app fail to launch (`spctl`: `CSSMERR_TP_CERT_REVOKED`), and unsigned/quarantined artifacts can be
+blocked by XProtect. Use `tools/mac-run.sh` (which defaults to `EXACT_IDENTITY=-` ad-hoc signing and
+clears quarantine xattrs) for local runs and native tests:
+
+```bash
+./tools/mac-run.sh --test             # starts tools/sim.sh and runs all 6 native macOS contract tests
+./tools/mac-run.sh --run              # builds and launches can-adjust.app natively
+./tools/mac-run.sh --run --real-ble   # enables real CoreBluetooth radio
+```
+
+An iPhone build needs development profiles
 for `io.github.raybello.canadjust` and, for `test ios --device`, Exact's runner
 `com.exact.touches.xctrunner`: let Xcode create them (any project with that bundle ID,
 automatic signing, your team, run once on the phone), then trust the certificate on the
