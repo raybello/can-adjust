@@ -116,15 +116,23 @@ Deeper documentation:
 
 | Block | Part | Notes |
 |---|---|---|
-| MCU | ESP32-S3FH4R2 | dual-core 240 MHz, 4 MB in-package flash, 2 MB PSRAM, BLE 5 + Wi-Fi |
+| MCU | ESP32-S3FH4R2 | dual-core 240 MHz, 4 MB in-package flash, 2 MB quad PSRAM, BLE 5 + Wi-Fi |
 | CAN controllers | 2 × MCP2518FD | CAN FD, shared SPI (SCK 12, MOSI 11, MISO 13); CS 10 / 9; RX interrupts 17 / 14 |
 | Transceivers | TD501MCANFD (isolated) + MS4553S | galvanic isolation between each bus and the MCU |
 | Power | SY8303 buck, TLV75733 LDO | from the vehicle's 12 V |
 | User I/O | BOOT button (pairing), EN | no LEDs; status goes to the apps and the USB console |
+| Spare GPIOs | GPIO3–6, I2C (SDA 1 / SCL 2), UART0 | GPIO3 is designated for switchable CAN2 120 Ω termination (H1) |
 
 CAN1 (vehicle side) is not terminated, because the car already is. CAN2 (scan-tool side) is
-a point-to-point link and gets switchable termination (firmware drives GPIO3 by
-default; `CONFIG_CA_PIN_CAN2_TERM`).
+a point-to-point link and gets switchable 120 Ω termination on **GPIO3** (default ON at boot;
+`CONFIG_CA_PIN_CAN2_TERM`, configurable at runtime via `term [on|off|status]` or the app).
+
+**Reserved GPIOs by target** (supersedes the stale generic "GPIO 35–42" rule):
+
+| Target | PSRAM mode | Reserved GPIOs |
+|---|---|---|
+| **PCB (`ESP32-S3FH4R2`)** | 2 MB **quad** PSRAM (in-package) | **GPIO26–32** (SPI0/1 flash & quad PSRAM). **GPIO33–37 are NOT reserved** for quad PSRAM. |
+| **Devkit (`ESP32-S3-WROOM-1 N8R8`)** | 8 MB **octal** PSRAM | **GPIO26–32** (SPI flash/PSRAM) **and GPIO33–37** (octal PSRAM). |
 
 **Development board:** any ESP32-S3 with PSRAM runs the `devkit-sim` firmware,
 which replaces the CAN hardware with the emulator and simulated vehicle. It has
@@ -210,7 +218,7 @@ Afterwards, hold **BOOT for 3 s** (or type `pair` on the USB console) to open a
 - **Connected:** Wi-Fi allowed; OTA by app push or device pull.
 - **Bluetooth-only:** the Wi-Fi radio never starts; OTA is pushed over BLE by the app.
 
-USB console commands: `help status mode pair clients log scenario scenarios tool fault reboot factory-reset`.
+USB console commands: `help status mode term pair clients log scenario scenarios tool fault reboot factory-reset`.
 
 ---
 

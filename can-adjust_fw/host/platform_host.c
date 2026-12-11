@@ -74,3 +74,8 @@ void ca_random(void *buf, size_t n) {
     }
 #endif
 }
+
+static bool s_can2_term = true; /* H1/Q1: default-on 120 ohm CAN2 termination on boot */
+
+void ca_hal_set_can2_term(bool enable) { s_can2_term = enable; }
+bool ca_hal_get_can2_term(void) { return s_can2_term; }

@@ -16,6 +16,16 @@ import { sha256 } from "@noble/hashes/sha2.js";
 import { readHeader, type RoutineSource, SYSTEMS, type SystemName, toHex } from "./routine.ts";
 import { concat } from "./session.ts";
 
+export const SAFETY_TIERS = ["read_only", "service", "safety_critical"] as const;
+export type SafetyTier = (typeof SAFETY_TIERS)[number];
+
+export interface RoutineSafetyPolicy {
+  tier: SafetyTier;
+  preconditions: string[];
+  cleanup_steps: string[];
+  warning: string;
+}
+
 export interface RoutineManifest {
   name: string;
   system: SystemName;
@@ -30,6 +40,7 @@ export interface RoutineManifest {
   flags: number;
   min_fw?: string;
   tags?: string[];
+  safety?: RoutineSafetyPolicy;
 }
 
 export interface CadjPackage {
@@ -86,9 +97,14 @@ export interface VerifiedPackage {
 /** Verify signature + internal consistency. Throws with a user-readable reason. */
 export function verifyPackage(p: CadjPackage): VerifiedPackage {
   if (p.format !== "cadj/1") throw new Error(`unsupported package format ${p.format}`);
-  if (p.signature?.alg !== "ed25519") throw new Error("unsupported signature algorithm");
+  if (!p.signature || p.signature.alg !== "ed25519") throw new Error("missing or unsupported ed25519 signature");
+  if (!p.signature.pub || !p.signature.sig) throw new Error("missing ed25519 signature fields");
+  const pub = unb64(p.signature.pub);
+  const sig = unb64(p.signature.sig);
+  if (pub.length !== 32) throw new Error("invalid ed25519 public key length");
+  if (sig.length !== 64) throw new Error("invalid ed25519 signature length");
   const image = unb64(p.image);
-  const ok = ed25519.verify(unb64(p.signature.sig), digest(p.manifest, image, p.source), unb64(p.signature.pub));
+  const ok = ed25519.verify(sig, digest(p.manifest, image, p.source), pub);
   if (!ok) throw new Error("signature does not match the package contents");
   const manifest = JSON.parse(p.manifest) as RoutineManifest;
   const h = readHeader(image); // also checks the RTN1 CRC

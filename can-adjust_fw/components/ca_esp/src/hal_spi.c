@@ -23,6 +23,8 @@ typedef struct {
 
 static spi_ctx_t s_ctx[CA_BUS_COUNT];
 static engine_t **s_eng;
+static bool s_can2_term = true; /* H1/Q1: default-on 120 ohm CAN2 termination on boot */
+static bool s_can2_term_init;
 extern TaskHandle_t g_engine_task;
 
 static int xfer(void *ctx, const uint8_t *tx, uint8_t *rx, size_t n) {
@@ -95,18 +97,23 @@ int ca_esp_int_init(engine_t **eng) {
         gpio_config_t c = {.pin_bit_mask = 1ull << tx[b], .mode = GPIO_MODE_INPUT, .pull_up_en = GPIO_PULLUP_ENABLE};
         gpio_config(&c);
     }
-#if CONFIG_CA_PIN_CAN2_TERM >= 0
-    gpio_config_t t = {.pin_bit_mask = 1ull << CONFIG_CA_PIN_CAN2_TERM, .mode = GPIO_MODE_OUTPUT};
-    gpio_config(&t);
-    gpio_set_level(CONFIG_CA_PIN_CAN2_TERM, 1);
-#endif
+    ca_hal_set_can2_term(s_can2_term);
     return CA_OK;
 }
 
-void ca_esp_set_termination(bool on) {
-#if CONFIG_CA_PIN_CAN2_TERM >= 0
-    gpio_set_level(CONFIG_CA_PIN_CAN2_TERM, on ? 1 : 0);
-#else
-    (void)on;
+void ca_hal_set_can2_term(bool enable) {
+    s_can2_term = enable;
+#if CONFIG_CA_PIN_CAN2_TERM >= 0 && !CONFIG_CA_VARIANT_DEVKIT_SIM
+    if (!s_can2_term_init) {
+        gpio_config_t t = {.pin_bit_mask = 1ull << CONFIG_CA_PIN_CAN2_TERM, .mode = GPIO_MODE_OUTPUT};
+        gpio_config(&t);
+        s_can2_term_init = true;
+    }
+    gpio_set_level(CONFIG_CA_PIN_CAN2_TERM, enable ? 1 : 0);
 #endif
+    CA_LOGI(TAG, "CAN2 120-ohm termination %s", enable ? "ON" : "OFF");
 }
+
+bool ca_hal_get_can2_term(void) { return s_can2_term; }
+
+void ca_esp_set_termination(bool on) { ca_hal_set_can2_term(on); }

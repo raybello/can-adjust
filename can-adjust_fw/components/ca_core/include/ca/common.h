@@ -134,6 +134,11 @@ void ca_mutex_unlock(ca_mutex_t *m);
 /* Random bytes (hardware RNG on device, OS RNG on host). */
 void ca_random(void *buf, size_t n);
 
+/* -------------------------------------------------------------------- HAL */
+/* Switchable 120 ohm CAN2 (scan-tool side) termination (default ON at boot). */
+void ca_hal_set_can2_term(bool enable);
+bool ca_hal_get_can2_term(void);
+
 #ifdef __cplusplus
 }
 #endif

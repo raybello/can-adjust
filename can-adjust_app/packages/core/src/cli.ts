@@ -111,6 +111,19 @@ async function main(): Promise<void> {
       case "status":
         console.log(await c.status());
         break;
+      case "term": {
+        const arg = rest[0] ?? "status";
+        if (arg === "status") {
+          console.log(`can2 termination: ${(await c.getCan2Termination()) ? "on" : "off"}`);
+        } else if (arg === "on" || arg === "off") {
+          const on = await c.setCan2Termination(arg === "on");
+          console.log(`can2 termination: ${on ? "on" : "off"}`);
+        } else {
+          console.error("usage: term [on|off|status]");
+          process.exitCode = 2;
+        }
+        break;
+      }
       case "vin":
         console.log((await c.readVin()).vin);
         break;

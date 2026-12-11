@@ -69,7 +69,7 @@ tools/.venv/bin/python tools/ca_client.py --ws ws://ca-xxxxxx.local:8730/v1 stat
 tools/.venv/bin/python tools/ca_client.py --serial /dev/cu.usbmodemXXXX status
 ```
 
-Serial console commands: `help status mode pair clients log scenario scenarios tool fault reboot factory-reset`.
+Serial console commands: `help status mode term pair clients log scenario scenarios tool fault reboot factory-reset`.
 
 ## Layout
 
